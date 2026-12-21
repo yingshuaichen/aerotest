@@ -1,6 +1,8 @@
-# Ensure TypeScript SDK declarations & client are counted accurately and exclude static HTML demos
+# Ensure TypeScript SDK is recognized as the primary language and exclude install scripts, static HTML demos, and docs from language stats
 *.html linguist-detectable=false
-sdk/*.ts linguist-detectable=true
-docs-site/* linguist-documentation
-docs-site/*/* linguist-documentation
-docs-site/*/*/* linguist-documentation
+*.sh linguist-detectable=false
+*.ps1 linguist-detectable=false
+scripts/** linguist-vendored
+sdk/*.ts linguist-detectable=true linguist-language=TypeScript
+sdk/*.d.ts linguist-detectable=true linguist-language=TypeScript
+docs-site/** linguist-documentation

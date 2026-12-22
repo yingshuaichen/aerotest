@@ -4,6 +4,33 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.4.1
+
+**Theme: Next-Gen Adaptive Multi-Engine iOS Control Architecture, Zero-Signing HarmonyOS NEXT Deep Optimizations (Persistent Daemon Control / Smart FPS / Foldable Geometry / File Browser / Multi-Module `.app` Install) & Automatic Port Conflict Shifting**
+
+### Next-Gen Adaptive Multi-Engine iOS Control
+- **Unified `IOSController` Capability Router & Zero-WDA `CompositeSession`**:
+  - Delivered a tiered capability router that negotiates the fastest available control and streaming path per iOS device: pure-Go `axAuditDaemon` / `screenshotr` / `DVT`, iOS 27+ CoreDevice native screen & HID, zero-signing external HID touch bridge (`TCP` / `WebSocket` / `Serial` NDJSON v1), upgraded ATIA v2 agent (fast foreground UI hierarchy + priority discovery), and WDA fallback.
+  - Wired end-to-end across `agentcore`, HTTP `/api/v1/devices/{serial}/ios/control`, `aerotest doctor` checks, and the Web Studio iOS control engine selector modal.
+  - Paired with the MIT open-source ESP32-S3 zero-signing iOS HID hardware bridge firmware and guide in the public ecosystem repository.
+
+### Zero-Signing HarmonyOS NEXT Deep Optimizations
+- **Persistent `uitest start-daemon` TCP RPC Control & Fast UI Tree**:
+  - Automatically probes and attaches a persistent `uitest start-daemon` channel over `hdc fport` for low-latency touch, key, clipboard UTF-8 text injection, and fast layout retrieval — enabling 16ms-coalesced real-time drag tracking with automatic zero-downtime fallback to stateless CLI commands, **100% zero-signing with no companion app required**.
+- **True Quality Scaling, Smart FPS & Foldable Geometry Adaptation**:
+  - Wired `540p / 720p / 1080p` aspect-preserving downscaling and tiered JPEG compression into HarmonyOS capture sessions, paired with a **Smart FPS scheduler** (2.5s high-FPS interaction bursts, idle down-clocking, and duplicate-frame skipping to cut bandwidth and device thermals).
+  - Distinguished 90° rotation from foldable / tri-fold aspect-ratio changes so unfolding or folding updates `ScreenMeta` and touch coordinates with zero offset.
+- **Full Engineering & Diagnostics Parity**:
+  - Unlocked HarmonyOS device file browsing and bounded file downloads (up to 20 MiB) in the File Manager panel.
+  - Added multi-module `.app` ZIP unpacking and atomic directory `bm install -p` for `.hap` + `.hsp` bundles, alongside tailored self-healing diagnostics for common HarmonyOS install error codes (`9568289`, `9568347`, `9568260`, `9568332`, `9568320`).
+  - Added `RenderService` FPS / Jank / BigJank collection and consolidated 5 serial profiler shell calls into a single batched probe.
+  - Added wireless HDC helpers, `hdc rport` reverse forwarding, automatic `hdc kill -r` recovery watchdog after consecutive poll failures, and ArkUI layout-wrapper semantic promotion in the automation recorder.
+
+### Launch Ergonomics
+- **Automatic Default Port Shifting**: When default port `8080` is already in use, `aerotest up` automatically shifts to the first free port in `8081..8099` and prints the exact reachable URL.
+
+---
+
 ## v1.4.0
 
 **Theme: Unified 5-Category Plugin Marketplace, `ATDP v1` External Device Driver Host Engine, Playback & Install `device-quirks` Popup Auto-Dismissal, Diagnostic/AI Plugin Lookup Loop & Official Plugin Authoring Guide**

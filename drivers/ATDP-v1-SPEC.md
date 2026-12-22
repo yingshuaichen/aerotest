@@ -143,7 +143,7 @@ When AeroTest detects a device anomaly on the canvas or in `aerotest doctor`, it
 - **Encoding**: UTF-8 JSON objects terminated by `\n` (LF). One JSON-RPC message per line.
 - **Request (`Host -> Driver`, on `stdin`)**:
   ```json
-  {"jsonrpc":"2.0","id":1,"method":"handshake","params":{"protocol":"atdp/1","hostVersion":"1.4.0"}}
+  {"jsonrpc":"2.0","id":1,"method":"handshake","params":{"protocol":"atdp/1","hostVersion":"1.4.1"}}
   ```
 - **Success Response (`Driver -> Host`, on `stdout`)**:
   ```json
@@ -181,7 +181,7 @@ Called immediately after process launch to negotiate protocol version and confir
   ```json
   {
     "protocol": "atdp/1",
-    "hostVersion": "1.4.0",
+    "hostVersion": "1.4.1",
     "agentId": "local-agent"
   }
   ```

@@ -255,14 +255,14 @@ export default defineConfig({
           },
           { text: "API", link: "/reference/api-protocol" },
           {
-            text: "v1.4.0",
+            text: "v1.4.1",
             items: [
               {
-                text: "Changelog (v1.4.0)",
+                text: "Changelog (v1.4.1)",
                 link: "/guide/changelog",
               },
               {
-                text: "Download v1.4.0 Releases",
+                text: "Download v1.4.1 Releases",
                 link: "https://github.com/yingshuaichen/aerotest/releases",
               },
               {
@@ -285,7 +285,7 @@ export default defineConfig({
           level: [2, 3],
         },
         footer: {
-          message: 'Core-Closed, Ecosystem-Open (MIT) · AeroTest v1.4.0 · Contact: <a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
+          message: 'Core-Closed, Ecosystem-Open (MIT) · AeroTest v1.4.1 · Contact: <a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
           copyright: "Copyright © 2026 AeroTest Contributors",
         },
       },
@@ -362,14 +362,14 @@ export default defineConfig({
           },
           { text: "API 参考", link: "/zh/reference/api-protocol" },
           {
-            text: "v1.4.0",
+            text: "v1.4.1",
             items: [
               {
-                text: "更新日志（v1.4.0）",
+                text: "更新日志（v1.4.1）",
                 link: "/zh/guide/changelog",
               },
               {
-                text: "下载 v1.4.0 正式版",
+                text: "下载 v1.4.1 正式版",
                 link: "https://github.com/yingshuaichen/aerotest/releases",
               },
               {
@@ -399,7 +399,7 @@ export default defineConfig({
           text: "最后更新于",
         },
         footer: {
-          message: 'Core-Closed, Ecosystem-Open（MIT 开放生态）· AeroTest v1.4.0 · 联系邮箱：<a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
+          message: 'Core-Closed, Ecosystem-Open（MIT 开放生态）· AeroTest v1.4.1 · 联系邮箱：<a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
           copyright: "Copyright © 2026 AeroTest Contributors",
         },
       },

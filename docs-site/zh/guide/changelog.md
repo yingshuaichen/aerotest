@@ -4,6 +4,19 @@
 
 ---
 
+## v1.3.1
+
+**核心主题：`npx` 6 平台原生二进制双保险分发、CLI 服务未启动友好引导与官网/README 体验重构**
+
+### 分发与命令行体验升级
+- **`npx aerotest up` 全面可用（国内外双速秒启）**：
+  - 正式随主包发布 6 个全平台原生二进制子包（`aerotest-darwin-arm64`、`aerotest-darwin-x64`、`aerotest-linux-x64`、`aerotest-linux-arm64`、`aerotest-win32-x64`、`aerotest-win32-arm64`）并同步热推至 `npmmirror`，国内用户执行 `npx --registry=https://registry.npmmirror.com aerotest up` 即可直接从 `npmmirror` CDN 秒拉二进制启动，彻底告别缺失二进制包报错。
+  - 新增 **SHA-256 校验自动下载兜底**：即便用户使用 `--omit=optional` 跳过可选依赖，启动器也会自动缓存校验对应版本的 Release 归档（支持国内镜像加速回退）并无缝启动。
+- **CLI 服务未启动友好提示**：运行 `aerotest devices --json` 等命令时，若本机尚未启动服务，JSON 输出新增结构化 `"code": "SERVER_NOT_RUNNING"` 与可执行的 `"hint"` 引导，终端错误同步提示先运行 `aerotest up` 或打开桌面客户端。
+- **官网与 README 动线及版本对齐**：重构首页与中英文 README，改为「先 30 秒安装启动 → 再 60 秒接入 Mobile MCP 与双栖 Skill」的自然上手路径，首页命令卡片新增一键复制按钮，并全站统一同步版本号至 `v1.3.1`。
+
+---
+
 ## v1.3.0
 
 **核心主题：版本权益重磅升级、iOS 原生与真机文件管理增强、10 款官方插件 + 12 套双栖实战 Skill + 5 份机型兼容规则包全面落地**

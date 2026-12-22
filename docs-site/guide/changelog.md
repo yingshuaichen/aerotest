@@ -4,6 +4,19 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.3.1
+
+**Theme: 6-Platform Native `npx` Binary Distribution, Actionable CLI Server-Not-Running Hints & Streamlined Onboarding Docs**
+
+### Distribution & CLI Polish
+- **Out-of-the-Box `npx aerotest up` Across All 6 Platforms**:
+  - Published 6 native platform binary packages (`aerotest-darwin-arm64`, `aerotest-darwin-x64`, `aerotest-linux-x64`, `aerotest-linux-arm64`, `aerotest-win32-x64`, `aerotest-win32-arm64`) as `optionalDependencies` alongside `aerotest@1.3.1` and hot-synced all 7 packages to `npmmirror`, enabling fast CDN-backed `npx` launches worldwide and in China.
+  - Added an **automatic SHA-256 verified download & local cache fallback** (`~/.aerotest/cache/`) so `npx` continues to work seamlessly even when `--omit=optional` is enabled.
+- **Friendly CLI Guidance When Server Is Not Running**: Commands like `aerotest devices --json` now emit structured `"code": "SERVER_NOT_RUNNING"` with an actionable `"hint"` (and a clear stderr hint in text mode) reminding users to start `aerotest up` or AeroTest Desktop first.
+- **Streamlined Website & README Onboarding Flow**: Reordered the homepage and bilingual READMEs to guide new users through **30-Second Install & Launch** before **60-Second Mobile MCP Setup**, added 1-click copy buttons to homepage command cards, and synchronized all site-wide version references to `v1.3.1`.
+
+---
+
 ## v1.3.0
 
 **Theme: Major Edition Entitlement Upgrade, Enhanced Native iOS & File Manager, 10 Official MIT Plugins, 12 Dual-Habitat Skills & 5 Device-Quirks Rule Packs**

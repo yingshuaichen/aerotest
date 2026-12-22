@@ -1,6 +1,6 @@
 # CLI, MCP & Dual-Habitat Skills
 
-AeroTest v1.3.0 connects external AI coding agents (**Cursor, Claude Code, OpenAI Codex, Trae, Antigravity**) and CI pipelines to physical Android, iOS, and HarmonyOS NEXT devices through three unified interfaces:
+AeroTest v1.3.1 connects external AI coding agents (**Cursor, Claude Code, OpenAI Codex, Trae, Antigravity**) and CI pipelines to physical Android, iOS, and HarmonyOS NEXT devices through three unified interfaces:
 
 1. **Tiered Mobile MCP Server** (`34` built-in real-device & WebView CDP tools via Streamable HTTP or `aerotest mcp` stdio + inbound external connectors).
 2. **Unified `aerotest --json` CLI** for deterministic scripts and shell-capable agents.
@@ -10,7 +10,20 @@ AeroTest v1.3.0 connects external AI coding agents (**Cursor, Claude Code, OpenA
 
 ## 60-Second Quick Setup (Cursor / Claude Code / Antigravity)
 
-Keep `aerotest up` running with a phone connected over USB, then wire up Mobile MCP in **60 seconds**:
+### Step 0: Install & Launch AeroTest First (If Not Yet Installed)
+
+Install and start AeroTest using any option below (see [30-Second Quick Start](/guide/getting-started) for Desktop App installers and Windows PowerShell), then plug in a phone over USB:
+
+```bash
+# Option 1 (macOS / Linux 1-line install & launch)
+curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aerotest/main/scripts/install.sh | sh
+aerotest up
+
+# Or Option 2 (zero-install via npx)
+npx aerotest@latest up
+```
+
+> Keep AeroTest Desktop open (or keep `aerotest up` running in a terminal), then continue with Step 1 below.
 
 ### Step 1: Register AeroTest MCP (1 Command or Copy-Paste JSON)
 

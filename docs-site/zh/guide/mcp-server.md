@@ -1,6 +1,6 @@
 # CLI、MCP 与双栖 Skill 接入指南
 
-AeroTest v1.3.0 通过三套统一接口，将外部 AI 编程工具（**Cursor、Claude Code、OpenAI Codex、Trae、Antigravity**）与 CI 流水线无缝接入 Android、iOS 及 HarmonyOS NEXT 真机池：
+AeroTest v1.3.1 通过三套统一接口，将外部 AI 编程工具（**Cursor、Claude Code、OpenAI Codex、Trae、Antigravity**）与 CI 流水线无缝接入 Android、iOS 及 HarmonyOS NEXT 真机池：
 
 1. **三档安全门禁 Mobile MCP Server**：内置 **34 个** 真机与 WebView CDP 工具，支持 Streamable HTTP 直连与 `aerotest mcp` stdio 模式，并支持反向挂载外部 MCP 服务。
 2. **统一 `aerotest --json` CLI**：面向自动化脚本与具备 Shell 能力的 Agent。
@@ -10,7 +10,20 @@ AeroTest v1.3.0 通过三套统一接口，将外部 AI 编程工具（**Cursor�
 
 ## 60 秒快速上手（Cursor / Claude Code / Antigravity）
 
-保持本机 `aerotest up` 运行并插上真机，**60 秒**完成 Mobile MCP 接入：
+### 第 0 步：先安装并启动 AeroTest（尚未安装时必看）
+
+请先通过以下任一方式安装并启动本机服务（完整下载表见 [30 秒快速上手](/zh/guide/getting-started)），并插上真机：
+
+```bash
+# 方式一（macOS / Linux 一行安装并启动）
+curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aerotest/main/scripts/install.sh | sh
+aerotest up
+
+# 或方式二（npx 免安装直启 · 国内高速镜像）
+npx --registry=https://registry.npmmirror.com aerotest@latest up
+```
+
+> 保持桌面客户端打开，或在独立终端保持 `aerotest up` 运行后，继续下方第 1 步。
 
 ### 第 1 步：写入 MCP 配置（一行命令或直接复制 JSON）
 

@@ -285,7 +285,7 @@ export default defineConfig({
           level: [2, 3],
         },
         footer: {
-          message: "Core-Closed, Ecosystem-Open (MIT) · AeroTest v1.4.0",
+          message: 'Core-Closed, Ecosystem-Open (MIT) · AeroTest v1.4.0 · Contact: <a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
           copyright: "Copyright © 2026 AeroTest Contributors",
         },
       },
@@ -399,7 +399,7 @@ export default defineConfig({
           text: "最后更新于",
         },
         footer: {
-          message: "Core-Closed, Ecosystem-Open（MIT 开放生态）· AeroTest v1.4.0",
+          message: 'Core-Closed, Ecosystem-Open（MIT 开放生态）· AeroTest v1.4.0 · 联系邮箱：<a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
           copyright: "Copyright © 2026 AeroTest Contributors",
         },
       },

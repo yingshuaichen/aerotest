@@ -270,8 +270,17 @@ docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingsh
 
 ---
 
-## 问题反馈与社区
+## 联系我们、问题反馈与社区
 
 - **官方文档站**：[https://yingshuaichen.github.io/aerotest/zh/](https://yingshuaichen.github.io/aerotest/zh/)（[English Docs](https://yingshuaichen.github.io/aerotest/)）
+- **联系邮箱**：[yingshuai.chen@gmail.com](mailto:yingshuai.chen@gmail.com)
 - **缺陷与机型兼容反馈**：点击界面报错卡片上的 **`[复制异常信息]`** 或运行 `aerotest doctor --json`，前往 [GitHub Issues](https://github.com/yingshuaichen/aerotest/issues) 提交。
 - **参与共建**：欢迎通过 Pull Request 提交 `ATDP v1` 设备驱动（`drivers/`）、通用面板插件（`plugins/`）、高质量 `SKILL.md`（`skills/`）、机型规则（`device-quirks/`）或 CI 流水线示例（`examples/`），并同步登记到 [`registry.json`](./registry.json)。
+
+### 飞书交流群
+
+使用飞书扫描下方二维码加入 **Aerotest 沟通群**：
+
+<p>
+  <img src="./docs-site/public/community-qr.jpg" alt="Aerotest 沟通群二维码" width="220" />
+</p>

@@ -30,4 +30,11 @@ AeroTest v1.4.0 uses a transparent **Core-Closed, Ecosystem-Open** architecture:
 ## Request a Team / Enterprise License or POC
 
 - **Instant Trial**: Click **Start 14-Day Team Trial** directly inside AeroTest v1.4.0.
-- **Commercial Contact**: Email [chenyingshuaieric@gmail.com](mailto:chenyingshuaieric@gmail.com) with your approximate device count, deployment topology (LAN / on-prem / air-gapped), and target platforms.
+- **Commercial Contact**: Email [yingshuai.chen@gmail.com](mailto:yingshuai.chen@gmail.com) with your approximate device count, deployment topology (LAN / on-prem / air-gapped), and target platforms.
+- **Discussion Group**: Scan with Feishu (Lark) to join the AeroTest Discussion Group:
+
+<div class="at-qr-inline">
+
+![AeroTest Discussion Group QR Code](/community-qr.jpg)
+
+</div>

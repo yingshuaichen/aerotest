@@ -453,7 +453,38 @@ aerotest devices --json</code></pre>
         <strong>Open Ecosystem (MIT):</strong> <code>ATDP v1</code> open device drivers &amp; 3-language SDKs, TypeScript Plugin SDK, the 18-entry marketplace index (<code>registry.json</code>), 12 Dual-Habitat <code>SKILL.md</code> workflows, and CI/embed templates are open source at
         <a href="https://github.com/yingshuaichen/aerotest" target="_blank" rel="noreferrer">github.com/yingshuaichen/aerotest</a>.
         Compare tiers in <a :href="withBase('/guide/enterprise-ha')">Editions &amp; Enterprise HA</a> or email
-        <a href="mailto:chenyingshuaieric@gmail.com">chenyingshuaieric@gmail.com</a>.
+        <a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>.
+      </div>
+    </div>
+  </section>
+
+  <section class="at-section at-section-alt">
+    <div class="at-container">
+      <div class="at-section-header">
+        <span class="at-eyebrow">Contact &amp; Community</span>
+        <h2 class="at-section-title">Get in Touch &amp; Join the AeroTest Community</h2>
+        <p class="at-section-subtitle">
+          Questions about device compatibility, plugin authoring, Team / Enterprise licensing, or custom hardware lab deployments? Reach out directly.
+        </p>
+      </div>
+      <div class="at-contact-card">
+        <div class="at-contact-info">
+          <div class="at-contact-item">
+            <span class="at-contact-label">Email</span>
+            <a class="at-contact-value" href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>
+          </div>
+          <div class="at-contact-item">
+            <span class="at-contact-label">GitHub Issues &amp; Ecosystem</span>
+            <a class="at-contact-value" href="https://github.com/yingshuaichen/aerotest/issues" target="_blank" rel="noreferrer">github.com/yingshuaichen/aerotest</a>
+          </div>
+          <p class="at-contact-hint">
+            Scan the QR code with Feishu (Lark) to join the <strong>AeroTest Discussion Group</strong>, or email us directly for POC and technical support.
+          </p>
+        </div>
+        <div class="at-contact-qr">
+          <img :src="withBase('/community-qr.jpg')" alt="AeroTest Discussion Group QR Code" />
+          <span>AeroTest Discussion Group</span>
+        </div>
       </div>
     </div>
   </section>

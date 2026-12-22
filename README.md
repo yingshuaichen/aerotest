@@ -270,8 +270,17 @@ This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ec
 
 ---
 
-## Feedback & Community
+## Feedback, Contact & Community
 
 - **Official Docs**: [https://yingshuaichen.github.io/aerotest/](https://yingshuaichen.github.io/aerotest/) ([简体中文文档](https://yingshuaichen.github.io/aerotest/zh/))
+- **Email**: [yingshuai.chen@gmail.com](mailto:yingshuai.chen@gmail.com)
 - **Issues & Device Compatibility**: Click **Copy Diagnostics** on any in-app error card or run `aerotest doctor --json`, then open an issue at [GitHub Issues](https://github.com/yingshuaichen/aerotest/issues).
 - **Contributions**: Pull requests for `ATDP v1` device drivers (`drivers/`), studio panels (`plugins/`), `SKILL.md` workflows (`skills/`), device quirks (`device-quirks/`), and CI templates (`examples/`) are always welcome — register new entries in [`registry.json`](./registry.json).
+
+### Community Group
+
+Scan the QR code below with Feishu (Lark) to join the **AeroTest Discussion Group**:
+
+<p>
+  <img src="./docs-site/public/community-qr.jpg" alt="AeroTest Discussion Group QR Code" width="220" />
+</p>

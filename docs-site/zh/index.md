@@ -454,7 +454,38 @@ aerotest devices --json</code></pre>
         <strong>MIT 开放生态：</strong><code>ATDP v1</code> 开源设备驱动与三语言 SDK、TypeScript 插件 SDK、18 项官方市场索引（<code>registry.json</code>）、12 套双栖 <code>SKILL.md</code> 与 CI/嵌入示例全部开源于
         <a href="https://github.com/yingshuaichen/aerotest" target="_blank" rel="noreferrer">github.com/yingshuaichen/aerotest</a>。
         查看完整对比请阅读 <a :href="withBase('/zh/guide/enterprise-ha')">版本体系与企业高可用</a>，商业咨询请联系
-        <a href="mailto:chenyingshuaieric@gmail.com">chenyingshuaieric@gmail.com</a>。
+        <a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>。
+      </div>
+    </div>
+  </section>
+
+  <section class="at-section at-section-alt">
+    <div class="at-container">
+      <div class="at-section-header">
+        <span class="at-eyebrow">Contact &amp; Community</span>
+        <h2 class="at-section-title">联系我们与交流社区</h2>
+        <p class="at-section-subtitle">
+          无论是真机兼容适配、插件开发交流，还是 Team / Enterprise 商业授权与离线机房 POC，欢迎随时联系。
+        </p>
+      </div>
+      <div class="at-contact-card">
+        <div class="at-contact-info">
+          <div class="at-contact-item">
+            <span class="at-contact-label">联系邮箱</span>
+            <a class="at-contact-value" href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>
+          </div>
+          <div class="at-contact-item">
+            <span class="at-contact-label">GitHub 生态与反馈</span>
+            <a class="at-contact-value" href="https://github.com/yingshuaichen/aerotest/issues" target="_blank" rel="noreferrer">github.com/yingshuaichen/aerotest</a>
+          </div>
+          <p class="at-contact-hint">
+            使用飞书扫描右侧二维码加入 <strong>Aerotest 沟通群</strong>，或直接发送邮件沟通技术支持与商业合作。
+          </p>
+        </div>
+        <div class="at-contact-qr">
+          <img :src="withBase('/community-qr.jpg')" alt="Aerotest 沟通群二维码" />
+          <span>Aerotest 沟通群（飞书扫码）</span>
+        </div>
       </div>
     </div>
   </section>

@@ -914,6 +914,98 @@
   margin: 0 6px;
 }
 
+/* --------------------------------------------------------------------------
+   7. Contact & Community Card
+   -------------------------------------------------------------------------- */
+
+.at-contact-card {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 32px;
+  align-items: center;
+  padding: 28px 32px;
+  border-radius: 14px;
+  border: 1px solid var(--at-border);
+  background: var(--at-surface);
+  box-shadow: var(--at-shadow-card);
+}
+
+.at-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.at-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.at-contact-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--at-text-secondary);
+}
+
+.at-contact-value {
+  font-family: var(--vp-font-family-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--at-accent);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.at-contact-value:hover {
+  text-decoration: underline;
+}
+
+.at-contact-hint {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--at-text-secondary);
+}
+
+.at-contact-hint strong {
+  color: var(--at-text-primary);
+}
+
+.at-contact-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--at-border);
+  background: #ffffff;
+}
+
+.at-contact-qr img {
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.at-contact-qr span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  text-align: center;
+}
+
+.at-qr-inline {
+  max-width: 220px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  margin-top: 8px;
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -940,8 +1032,13 @@
   .at-downloads-grid,
   .at-trust-strip,
   .at-editions-grid,
+  .at-contact-card,
   .at-showcase-item {
     grid-template-columns: 1fr;
+  }
+
+  .at-contact-qr {
+    max-width: 240px;
   }
 
   .at-showcase-item.is-reversed .at-showcase-copy,

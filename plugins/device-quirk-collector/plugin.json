@@ -4,6 +4,13 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
+  "diagnosticTriggers": [
+    "UNKNOWN_ROM_QUIRK",
+    "POPUP_BLOCKING",
+    "UNSUPPORTED_DEVICE"
+  ],
   "description": "Collects active device metadata, screen resolution, foreground package, and clickable button signatures to assemble a standard device-quirks JSON rule draft.",
   "enabled": true,
   "exposeToMcp": false,

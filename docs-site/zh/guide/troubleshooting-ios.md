@@ -49,19 +49,21 @@ iOS 16 及以下版本启动调试、截图与 WDA 之前，需要先挂载对�
 
 ---
 
-## 4. iOS 17+ 免 Xcode 启动通道与 macOS 一键托管 WDA
+## 4. iOS 17–26 原生会话、Xcode 模拟器与 macOS 一键托管 WDA
 
-从 **iOS 17** 起，Apple 将底层调试协议升级为基于 `CoreDevice` / RSD 隧道的新架构，传统老旧启动方式会直接失效。AeroTest 原生兼容两类启动模式：
+从 **iOS 17 至 iOS 26**，Apple 将底层调试协议升级为基于 `CoreDevice` / RSD 隧道（`xcrun devicectl`）的新架构。AeroTest 原生支持 iOS 17–26 真机会话、**macOS Xcode iOS 模拟器**与两类 WDA 启动模式：
 
 ### 方式 A：macOS 一键托管启动 WDA（推荐）
 在已安装 Xcode 的 macOS 主机上：
-1. 在设备矩阵（`⌘1`）点击该 iOS 设备卡片上的 **WDA 配置**。
+1. 在 **设备（`⌘1`）** 视图点击该 iOS 设备卡片上的 **WDA 配置**。
 2. 点击 **「使用本机 Xcode 一键托管启动 WDA」**（对应接口 `POST /api/v1/devices/{serial}/ios/wda/launch`）。
-3. 首次启动时 Xcode 会完成构建与签名部署，等待状态切换为「已就绪」即可立即 60fps 远控与抓取控件树。
+3. 首次启动时 Xcode 会完成构建与签名部署，等待状态切换为「已就绪」即可立即 60fps 远控、使用真机文件管理面板与抓取控件树。
 
-### 方式 B：iOS 17+ 免 Xcode 通道与自定义 WDA 地址
-- 对于已经预装好签名 WDA 的设备（或 Linux / 远端 Mac 节点），AeroTest 支持通过 **iOS 17+ RSD 隧道通道**直接拉起已签名的 WDA，无需每次手工打开 Xcode。
-- 若团队有统一的远端 Mac WDA 节点，也可在设备的 **WDA 高级设置** 中直接填写自定义 WDA 端点地址。
+### 方式 B：iOS 17–26 免 Xcode 原生会话、Xcode 模拟器与自定义 WDA 地址
+- **iOS 17–26 免 Xcode 原生会话（`xcrun devicectl`）**：对已预装签名 WDA 的设备（含 Linux 主机或远端 Mac 节点），AeroTest 可通过 **iOS 17–26 原生 RSD / `devicectl` 通道**直接拉起 WDA，无需每次手工打开 Xcode。
+- **macOS Xcode 模拟器**：在 macOS 上通过 Xcode 或 `xcrun simctl boot <udid>` 启动任意 iOS 模拟器后，AeroTest 会将其与物理真机一并自动纳管。
+- **自定义远端 Mac WDA**：若团队使用独立 Mac 节点（例如作为 `Team` 的第 2 台副节点），可在设备的 **WDA 高级设置** 中填写自定义 WDA 端点地址。
+- **内置规则包与报错卡片自动寻插件**：触发 `WDA_LAUNCH_FAILED`、`DDI_MOUNT_FAILED` 或 `IOS_TRUST_COMPUTER` 时，三层报错卡片会自动推荐 **`quirks-ios-17-26`** 规则包与 **`ios-harmony-bridge-helper`** 面板（内置一键排障命令），也可点 **AI 自动诊断** 获取联合插件推荐与定制插件引导。
 
 ::: warning 注意：手机屏幕显示 `WebDriverAgent is running` ≠ 自动化就绪
 屏幕上的字样仅表示 WDA 进程已拉起。判断真正就绪的标准是：**设备卡片状态为在线，且能正常拉取画面与控件树**。如果显示运行中但远控连不上，请检查端口转发是否被占用或防火墙拦截。

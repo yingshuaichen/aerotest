@@ -4,6 +4,16 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
+  "diagnosticTriggers": [
+    "INSTALL_CONFIRM_POPUP",
+    "USB_INSTALL_BLOCKED",
+    "PERMISSION_POPUP",
+    "ROM_COMPAT_ISSUE",
+    "BLACK_SCREEN",
+    "TOUCH_INJECT_DENIED"
+  ],
   "description": "Matches domestic Android ROM, HarmonyOS NEXT, and iOS compatibility profiles, detects blocking system dialogs in the live UI tree, and fixes them with one click.",
   "enabled": true,
   "exposeToMcp": false,

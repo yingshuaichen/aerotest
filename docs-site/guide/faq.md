@@ -6,11 +6,11 @@ Quick answers to the most common questions on installation formats, offline edit
 
 ## 1. Single-File Binary vs. Desktop Installer: Which Should I Choose?
 
-AeroTest v1.3.1 ships both a **unified single-file binary (`aerotest`)** and **native desktop installers** powered by the exact same core engine:
+AeroTest v1.4.0 ships both a **unified single-file binary (`aerotest`)** and **native desktop installers** powered by the exact same core engine:
 
 | Format | Best For | Key Advantages |
 | :--- | :--- | :--- |
-| **Single-File Binary (`aerotest`)** | Developers, QA engineers, Linux lab hosts, CI/CD runners | One-command install (`install.sh` / `install.ps1` / `npx`), zero runtime dependencies, full CLI (`up`, `doctor`, `run`, `connect`, `mcp`, `skill`). |
+| **Single-File Binary (`aerotest`)** | Developers, QA engineers, Linux lab hosts, CI/CD runners | One-command install (`install.sh` / `install.ps1` / `npx`), zero runtime dependencies, full CLI (`up`, `doctor`, `run`, `connect`, `mcp`, `skill`, `plugin`, `auth`). |
 | **Desktop Installer (macOS / Windows / Linux)** | Engineers who prefer double-click launch and system tray access | Launches with a native window and tray icon — no terminal commands required. |
 | **Docker Image** | Linux lab servers and Enterprise Kubernetes clusters | Standardized containerized deployment with persistent `/data` volume storage. |
 
@@ -42,7 +42,7 @@ xattr -dr com.apple.quarantine "$(which aerotest)"
 
 `Personal`, `Team`, and `Enterprise` are all built into the **exact same `aerotest` binary** — no reinstall or database migration is ever needed:
 
-1. **Try Team Free for 14 Days**: Activate the built-in **14-day Team Free Trial** in one click from the UI to unlock LAN team collaboration (up to **2 nodes**, up to **15** online devices total), Cron patrols, alerts/advanced notifications, media & report share links, and intranet dual-mode embedding.
+1. **Try Team Free for 14 Days**: Activate the built-in **14-day Team Free Trial** in one click from the UI to unlock LAN team collaboration (**unlimited team member accounts**, instant session revocation on disable, up to **2 nodes** / **15** online devices total), Cron patrols, alerts/advanced notifications, media & report share links, and intranet dual-mode embedding.
 2. **Offline In-Place Activation**: Paste or import your offline-signed **Ed25519 `AERO1` license key** under **Settings → License** to unlock `Team` or `Enterprise` features immediately.
 3. **100% Air-Gapped Friendly**: License verification is purely cryptographic and local — zero outbound internet calls are required.
 
@@ -72,13 +72,17 @@ AeroTest includes atomic in-place self-updates verified against `SHA256SUMS.txt`
   ```bash
   aerotest up --listen 0.0.0.0:8080
   ```
-  Binding to a non-loopback interface automatically prompts you to set an admin password on first visit. Make sure your host firewall allows inbound TCP traffic on the chosen port.
+  Binding to a non-loopback interface automatically prompts you to set an admin password on first visit. Create **unlimited `admin` / `member` accounts** under **Extensions → Team Members (`⌘6`)** (disabling a member revokes their active sessions immediately). Make sure your host firewall allows inbound TCP traffic on the chosen port.
+- **Forgot your local LAN admin password?** Run the built-in emergency local SQLite reset command directly on the host machine (invalidates all previous sessions for that account):
+  ```bash
+  aerotest auth reset-password --user admin --password-stdin
+  ```
 
 ---
 
 ## 6. What Are the Capabilities and Quotas of `Personal` Edition?
 
-`Personal` is permanently free for local development on `127.0.0.1` with up to **5** local USB devices, and **fully unlocks** the AI Omni-Workbench, 60fps remote control, recording, page & multi-modal element library, single/multi-device concurrent playback, test suite execution, Diagnostics Lab, CLI, and MCP server. For LAN team collaboration, up to **2 nodes** (e.g., host + 1 Mac worker for iOS devices) and **15** online devices total, plus Cron patrols, alerts/advanced notifications, media & report share links, and intranet dual-mode embedding, start the built-in **1-click 14-day Team Free Trial** or upgrade to `Team` / `Enterprise`.
+`Personal` is permanently free for local development on `127.0.0.1` with up to **5** local USB devices, and **fully unlocks** the AI Omni-Workbench, 60fps remote control, recording, Page & Multi-Mode Element Library, single/multi-device concurrent playback, test suite execution, Diagnostics Lab, CLI, and MCP server. For LAN team collaboration (**unlimited team member accounts**, up to **2 nodes** such as a primary host + 1 Mac worker for iOS, and **15** online devices total), plus Cron patrols, alerts/advanced notifications, media & report share links, and intranet dual-mode embedding, start the built-in **1-click 14-day Team Free Trial** or upgrade to `Team` / `Enterprise`.
 
 ---
 
@@ -93,5 +97,5 @@ AeroTest includes atomic in-place self-updates verified against `SHA256SUMS.txt`
 ## 8. Can I Use AeroTest Without Configuring Any LLM API Key?
 
 Yes — in two zero-config ways:
-1. **Built-in Free Fallback Quota**: AeroTest v1.3.1 includes a free fallback model quota right out of the box for natural-language driving and 1-click AI auto-diagnosis.
+1. **Built-in Free Fallback Quota**: AeroTest v1.4.0 includes a free fallback model quota right out of the box for natural-language driving and 1-click AI auto-diagnosis.
 2. **Use Your Existing AI Coding IDE**: Run `aerotest skill install --target cursor` (or `claude-code`, `codex`, `trae`, `antigravity`) or connect via MCP to drive physical devices directly through your IDE's existing model subscription.

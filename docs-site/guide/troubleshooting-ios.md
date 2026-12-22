@@ -48,19 +48,21 @@ Devices running iOS 16 or earlier require mounting a version-matched **Developer
 
 ---
 
-## 4. iOS 17+ Xcode-Free Channel & macOS 1-Click Managed WDA
+## 4. iOS 17–26 Native Sessions, Xcode Simulators & macOS 1-Click Managed WDA
 
-Starting with **iOS 17**, Apple moved device debugging to the `CoreDevice` / RSD tunnel protocol. AeroTest natively supports both launch modes:
+Starting with **iOS 17 through iOS 26**, Apple moved device debugging to the `CoreDevice` / RSD tunnel protocol (`xcrun devicectl`). AeroTest natively supports physical iOS 17–26 sessions, **macOS Xcode iOS Simulators**, and both WDA launch modes:
 
 ### Option A: macOS 1-Click Managed WDA Launch (Recommended)
 On a macOS host with Xcode installed:
-1. Open **Device Hub (`⌘1`)** and click **WDA Config** on the iOS device card.
+1. Open **Devices (`⌘1`)** and click **WDA Config** on the iOS device card.
 2. Click **"Launch Managed WDA with Local Xcode"** (`POST /api/v1/devices/{serial}/ios/wda/launch`).
-3. On the first launch, Xcode builds and signs WDA automatically. Once the card turns Ready, 60fps remote control and UI tree inspection work immediately.
+3. On the first launch, Xcode builds and signs WDA automatically. Once the card turns Ready, 60fps remote control, Device File Manager, and UI tree inspection work immediately.
 
-### Option B: iOS 17+ Xcode-Free Launch & Custom WDA Endpoint
-- For devices that already have a signed WDA installed (including Linux hosts or remote Mac nodes), AeroTest launches WDA directly over the **iOS 17+ RSD tunnel channel** without needing Xcode open every time.
-- If your team runs a dedicated remote Mac WDA node, specify its custom WDA URL in the device's **Advanced WDA Settings**.
+### Option B: iOS 17–26 Xcode-Free Native Channel, Simulators & Custom WDA Endpoint
+- **iOS 17–26 Native Sessions (`xcrun devicectl`)**: For devices that already have a signed WDA installed (including Linux hosts or remote Mac nodes), AeroTest launches WDA directly over the native **iOS 17–26 RSD/`devicectl` channel** without needing Xcode open every time.
+- **macOS Xcode Simulators**: Boot any iOS Simulator via Xcode or `xcrun simctl boot <udid>` on macOS — AeroTest discovers and streams it automatically alongside physical iPhones/iPads.
+- **Custom Remote Mac WDA**: If your team runs a dedicated remote Mac WDA node (e.g., as a `Team` secondary node), specify its custom WDA URL in the device's **Advanced WDA Settings**.
+- **Built-In Rules & Diagnostic Plugin Recommendation**: When encountering `WDA_LAUNCH_FAILED`, `DDI_MOUNT_FAILED`, or `IOS_TRUST_COMPUTER`, the 3-Tier Error Card automatically recommends **`quirks-ios-17-26`** and the **`ios-harmony-bridge-helper`** panel with copy-ready diagnostic commands (or click **AI Auto-Diagnose** for joint plugin lookup and custom creation prompts).
 
 ::: warning "WebDriverAgent is running" on Screen ≠ Automation Ready
 The on-screen banner only means the WDA process started. Confirm true readiness by checking that the device card is online and both live video and UI hierarchy load cleanly. If it fails to connect, check for local port conflicts or host firewall rules.

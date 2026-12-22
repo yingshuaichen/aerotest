@@ -4,6 +4,14 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
+  "diagnosticTriggers": [
+    "POPUP_BLOCKING",
+    "INSTALL_CONFIRM_POPUP",
+    "PERMISSION_POPUP",
+    "ELEMENT_NOT_FOUND"
+  ],
   "description": "Detects common system permission, install, privacy policy, and splash ad popups from the live UI tree and dismisses them with one click.",
   "enabled": true,
   "exposeToMcp": false,

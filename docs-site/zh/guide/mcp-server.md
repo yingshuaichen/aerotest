@@ -1,10 +1,10 @@
 # CLI、MCP 与双栖 Skill 接入指南
 
-AeroTest v1.3.1 通过三套统一接口，将外部 AI 编程工具（**Cursor、Claude Code、OpenAI Codex、Trae、Antigravity**）与 CI 流水线无缝接入 Android、iOS 及 HarmonyOS NEXT 真机池：
+AeroTest v1.4.0 通过三套统一接口，将外部 AI 编程工具（**Cursor、Claude Code、OpenAI Codex、Trae、Antigravity**）与 CI 流水线无缝接入 Android、iOS 及 HarmonyOS NEXT 真机池：
 
-1. **三档安全门禁 Mobile MCP Server**：内置 **34 个** 真机与 WebView CDP 工具，支持 Streamable HTTP 直连与 `aerotest mcp` stdio 模式，并支持反向挂载外部 MCP 服务。
+1. **三档安全门禁 Mobile MCP Server**：内置 **37 个**真机、Skill 与 WebView CDP 工具（默认 **`standard` 35 个**、`readonly` 14 个、`full` 37 个），支持 Streamable HTTP 直连与 `aerotest mcp` stdio 模式，并支持反向挂载外部 MCP 服务。
 2. **统一 `aerotest --json` CLI**：面向自动化脚本与具备 Shell 能力的 Agent。
-3. **内外部双栖 `SKILL.md` 技能库**：同一份 Markdown 技能规范在外部 AI 编程工具与内部 AI 总控台无损互通。
+3. **12 套官方双栖 `SKILL.md` 技能库**：同一份 Markdown 技能规范在外部 AI 编程工具与内部 AI 总控台无损互通。
 
 ---
 
@@ -97,8 +97,11 @@ aerotest ui-tree <serial> --json
 # 在 CI 流水线中执行声明式 YAML 用例并输出 JUnit 报告
 aerotest run ./tests/checkout-smoke.yaml --wait --junit ./reports/junit.xml
 
-# 查看内置与工作区自定义的双栖 Skill 列表
+# 查看内置与工作区自定义的双栖 Skill、市场插件与 ATDP v1 驱动
 aerotest skill list --json
+aerotest plugin list --json
+aerotest plugin search blackscreen --offline
+aerotest plugin recommend --error-code EMPTY_UI_TREE --platform android --json
 ```
 
 ---
@@ -158,9 +161,9 @@ aerotest mcp install --client cursor --uninstall
 
 | 权限档位 | 开放内置工具数 | 适用场景 |
 | :--- | :--- | :--- |
-| **`readonly`** | **12 个只读工具** *（查设备、截图、控件树、日志、性能、抓包列表、取证包、WebView 列表/DOM/脱敏存储、视觉基线比对、巡检列表）* | 排障分析助手、只读巡检 |
-| **`standard`** *（默认）* | **32 个标准工具** *（完整原生与 WebView 交互、装包、抓包、弱网、Mock、视觉比对、触发巡检、批量动作、人工接管与导出用例）* | 日常 AI 编程自测与回归验证 |
-| **`full`** | **34 个完整工具** *（`standard` + `run_device_shell` + `webview_cdp_command`）* | 需要执行 ADB / HDC Shell 与原生 CDP 指令的深度诊断 |
+| **`readonly`** | **14 个只读工具** *（查设备、截图、控件树、日志、性能、抓包列表、取证包、WebView 列表/DOM/脱敏存储、视觉基线比对、巡检列表、`list_skills`、`get_skill`）* | 排障分析助手、只读巡检 |
+| **`standard`** *（默认）* | **35 个标准工具** *（完整原生与 WebView 交互、Skill 查询与执行、装包、抓包、弱网、Mock、视觉比对、触发巡检、批量动作、人工接管与导出用例）* | 日常 AI 编程自测与回归验证 |
+| **`full`** | **37 个完整工具** *（`standard` + `run_device_shell` + `webview_cdp_command`）* | 需要执行 ADB / HDC Shell 与原生 CDP 指令的深度诊断 |
 | **`custom`** | 自定义白名单 | 严格最小权限合规环境 |
 
 ### 5 级角色权限治理（`Enterprise`）
@@ -187,6 +190,7 @@ aerotest mcp install --client cursor --uninstall
 | **交互与批量** | `install_app`、`launch_app`、`tap`、`swipe`、`input_text`、`press_key`、**`batch_actions`**、`push_file` | 装包（`.apk`/`.ipa`/`.hap`）、按按钮编号精准点击或单次批量执行 1–20 步动作 |
 | **WebView / H5 CDP** | `list_webviews`、`webview_get_dom`、`webview_inspect_storage`、`webview_click`、`webview_fill`、`webview_navigate`、`webview_eval` | 跨 Android / iOS / 纯血鸿蒙检视与操控混合 H5 页面 |
 | **视觉与定时巡检** | `compare_visual_baseline`、`list_scheduled_patrols`、`trigger_scheduled_patrol` | 比对视觉回归基线并生成热力图；查询或立即触发定时 Cron 巡检 |
+| **双栖 Skill** | `list_skills`、`get_skill`、`run_skill` | 查询与读取双栖 `SKILL.md`（`readonly`）或一键执行内置/团队 Skill（`standard`） |
 | **接管与沉淀** | `request_human_takeover`、`export_session_to_testcase` | 遇验证码呼叫人工 60fps 接管；将操作记录一键固化为 YAML 用例 |
 | **高权限（`full`）** | `run_device_shell`、`webview_cdp_command` | 限时限流 ADB / HDC Shell 命令与原生 Chrome DevTools Protocol 透传 |
 

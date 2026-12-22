@@ -28,7 +28,7 @@ device-quirks/
 
 将自定义或最新下载的 `*.json` 规则包放入本地目录：
 
-- 默认路径：`~/.aerotest/quirks/`（服务端配置了自定义 `dataDir` 时为 `<dataDir>/quirks/`）
+- 默认路径：`~/.aerotest/data/quirks/`（服务端配置了自定义 `--data-dir` / `AEROTEST_DATA_DIR` 时为 `<dataDir>/quirks/`）
 
 加载优先级与合并规则：
 1. AeroTest Server 启动时先加载内置默认规则集（`source: "builtin"`）；
@@ -41,19 +41,19 @@ AeroTest 默认**完全离线运行**，不会在后台自动访问外网拉取�
 
 - 查看当前生效规则包：
   ```bash
-  curl -s http://127.0.0.1:9527/api/v1/quirks
+  curl -s http://127.0.0.1:8080/api/v1/quirks
   ```
 - 按机型与系统版本查询命中的兼容规则：
   ```bash
-  curl -s "http://127.0.0.1:9527/api/v1/quirks/match?platform=android&brand=xiaomi&model=23116PN5BC&os=14"
+  curl -s "http://127.0.0.1:8080/api/v1/quirks/match?platform=android&brand=xiaomi&model=23116PN5BC&os=14"
   ```
-- 热重载本地 `~/.aerotest/quirks/` 目录：
+- 热重载本地 `<dataDir>/quirks/` 目录：
   ```bash
-  curl -s -X POST http://127.0.0.1:9527/api/v1/quirks/reload
+  curl -s -X POST http://127.0.0.1:8080/api/v1/quirks/reload
   ```
 - 显式从指定 URL 同步单个规则包并立即热重载（仅允许公开 `http/https` 地址、体积 `<= 2MB` 且严格校验 JSON Schema 合法性）：
   ```bash
-  curl -s -X POST http://127.0.0.1:9527/api/v1/quirks/reload \
+  curl -s -X POST http://127.0.0.1:8080/api/v1/quirks/reload \
     -H "Content-Type: application/json" \
     -d '{"syncUrl":"https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-xiaomi-hyperos.json"}'
   ```
@@ -85,5 +85,5 @@ AeroTest 默认**完全离线运行**，不会在后台自动访问外网拉取�
 1. Fork [yingshuaichen/aerotest](https://github.com/yingshuaichen/aerotest) 仓库；
 2. 在 `device-quirks/` 下新增或更新对应的 `<platform>-<vendor>.json` 文件，确保字段符合 `schema.json`；
 3. 如新增了规则包文件，同步更新 `index.json` 中的条目；
-4. 将新规则文件复制到本机 `~/.aerotest/quirks/`，调用 `POST /api/v1/quirks/reload` 与 `GET /api/v1/quirks/match` 实测匹配命中情况；
+4. 将新规则文件复制到本机 `~/.aerotest/data/quirks/`（或自定义 `<dataDir>/quirks/`），调用 `POST /api/v1/quirks/reload` 与 `GET /api/v1/quirks/match` 实测匹配命中情况；
 5. 在 PR 描述中注明已验证的机型型号、系统/ROM 版本号以及触发弹窗的场景，提交 Pull Request 即可。

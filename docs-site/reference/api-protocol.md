@@ -1,6 +1,6 @@
 # REST API, CLI & Binary Wire Protocol
 
-Quick technical reference for integrating AeroTest `v1.3.1` into scripts, CI pipelines, and internal platforms.
+Quick technical reference for integrating AeroTest `v1.4.0` into scripts, CI pipelines, and internal platforms.
 
 ---
 
@@ -30,7 +30,8 @@ Quick technical reference for integrating AeroTest `v1.3.1` into scripts, CI pip
 | `GET` / `PATCH` | `/api/v1/devices` (`/{serial}`) | List devices or update device alias |
 | `GET` / `POST` | `/api/v1/devices/{serial}/preview` | Read or refresh live thumbnail |
 | `GET` / `POST` / `DELETE` | `/api/v1/devices/{serial}/apps` (`/install`, `/{pkg}/launch`, `/{pkg}/stop`, `/{pkg}`) | List, install (`.apk`/`.ipa`/`.hap`), launch, stop & uninstall apps |
-| `POST` | `/api/v1/devices/{serial}/files` | Upload files directly to device Downloads |
+| `GET` / `POST` | `/api/v1/devices/{serial}/files` (`/list`, `/pull`) | Device File Manager — list directories, upload files & download device files |
+| `GET` / `PUT` | `/api/v1/devices/{serial}/driver` | Query or set per-device `ATDP v1` driver capability overrides (`capabilityOverrides` / `capability` + `driverId`) |
 | `GET` | `/api/v1/devices/{serial}/ui-hierarchy` | Unified Android / iOS / HarmonyOS UI tree |
 | `GET` | `/api/v1/devices/{serial}/logcat` · `/shell` · `/webview/cdp` | **[WS]** Live logs (`logcat`/`hilog`), Shell & WebView CDP |
 | `POST` | `/api/v1/devices/{serial}/ios/wda/launch` | Managed macOS iOS WDA launcher |
@@ -58,13 +59,21 @@ Quick technical reference for integrating AeroTest `v1.3.1` into scripts, CI pip
 | `POST` | `/api/v1/webhooks/suites/{id}/trigger` | CI Webhook trigger |
 | `GET` / `PUT` | `/api/v1/ai/config` | Configure BYOK / private LLM gateway |
 | `POST` | `/api/v1/ai/generate-case` · `/generate-mock` · `/diagnose-logs` | AI case generation, NL Mock & log diagnosis |
+| `POST` | `/api/v1/ai/diagnose-error` | 3-tier plain-language error diagnosis with joint plugin lookup (returns `recommendedPlugins` & `pluginCreationGuide`) |
 | `GET` / `POST` | `/api/v1/harness/sessions` (`/presets`, `/{id}/events`, `/steer`, `/export-case`) | AI Workbench sessions & YAML export |
 | `GET` / `POST` / `DELETE` | `/api/v1/visual/baselines` (`/{id}`, `/compare`, `/{id}/approve`, `/diffs`) | Visual regression baselines, pure-Go heatmap diffs & baseline approval |
 | `GET` / `POST` / `PUT` / `DELETE` | `/api/v1/alerts/channels` (`/{id}`, `/{id}/test`, `/deliveries`) | Feishu / DingTalk / WeCom / Slack / Webhook alerting & delivery history |
 | `GET` / `POST` / `PUT` / `DELETE` | `/api/v1/patrols` (`/{id}`, `/{id}/trigger`, `/{id}/runs`, `/cron-preview`) | Scheduled Cron patrols, immediate triggers & execution history |
-| `POST` | `/api/v1/mcp` | Streamable HTTP MCP JSON-RPC 2.0 endpoint (`?profile=readonly\|standard\|full`, 12/32/34 built-in tools) |
-| `GET` / `PUT` / `POST` / `DELETE` | `/api/v1/mcp/profile` · `/mcp/connectors` · `/plugins` | Manage MCP profiles, inbound connectors & sandboxed plugins |
-| `GET` / `POST` | `/api/v1/skills` (`/import-md`, `/{id}/export-md`, `/{id}/fork`) | Manage Dual-Habitat `SKILL.md` templates, Markdown import/export & team forks |
+| `POST` | `/api/v1/mcp` | Streamable HTTP MCP JSON-RPC 2.0 endpoint (`?profile=readonly\|standard\|full`, **14 / 35 / 37** built-in tools) |
+| `GET` / `PUT` / `POST` / `DELETE` | `/api/v1/mcp/profile` · `/mcp/connectors` · `/plugins` (`/reload`) | Manage MCP profiles, inbound connectors & local/workspace plugins |
+| `GET` | `/api/v1/plugins/marketplace` | Browse 100% offline built-in 18-item marketplace catalog (`?category=&refresh=true&registryUrl=`) |
+| `GET` | `/api/v1/plugins/recommend` | Match recommended plugins/drivers & `creationGuide` for a symptom (`?errorCode=&message=&platform=&brand=&model=`) |
+| `POST` | `/api/v1/plugins/import-archive` | Offline `.atplugin`/`.zip` import (`multipart/form-data` `file`/`archive` or raw `application/zip`; routes drivers to `<dataDir>/drivers/`) |
+| `GET` | `/api/v1/drivers` | List discovered external `ATDP v1` drivers under `<dataDir>/drivers/` with SHA-256 & 4-state trust status |
+| `POST` | `/api/v1/drivers/{id}/trust` | Authorize or revoke explicit SHA-256 trust for an `ATDP v1` driver (`{"trusted":true,"sha256":"...","note":"..."}` / `{"revoke":true}`) |
+| `GET` | `/api/v1/quirks` · `/api/v1/quirks/match` | List loaded `device-quirks` rule packs or match rules for `?platform=&brand=&model=&os=` |
+| `POST` | `/api/v1/quirks/reload` | Hot-reload local `<dataDir>/quirks/` overrides or optionally sync a pack via `{"syncUrl":"https://..."}` |
+| `GET` / `POST` | `/api/v1/skills` (`/import-md`, `/{id}/export-md`, `/{id}/fork`) | Manage 12+ Dual-Habitat `SKILL.md` templates, Markdown import/export & team forks |
 | `POST` | `/api/v1/embed/tokens` | Issue scoped, short-lived `at_emb_...` tokens for seamless system embedding (Full & Chromeless) |
 
 ### Enterprise (`AERO1` Cluster License)
@@ -87,6 +96,14 @@ Quick technical reference for integrating AeroTest `v1.3.1` into scripts, CI pip
 | **`mcp`** | `aerotest mcp [--server URL] [--token TOK] [--workspace WS]` *(stdio JSON-RPC proxy)* |
 | **`mcp install`** | `aerotest mcp install --client cursor\|claude-code\|claude-desktop\|trae\|antigravity\|print [--scope user\|project] [--dry-run] [--uninstall]` |
 | **`connect`** | `aerotest connect <serial> [--target auto\|adb\|ios_wda\|harmony_hdc] [--port 0]` *(transparent remote device tunnel)* |
+| **`plugin list`** | `aerotest plugin list [--category <cat>] [--drivers] [--offline] [--json]` *(list installed plugins & external `ATDP v1` drivers)* |
+| **`plugin search`** | `aerotest plugin search [query] [--category <cat>] [--refresh] [--registry-url URL] [--offline] [--json]` *(search open-source marketplace)* |
+| **`plugin recommend`** | `aerotest plugin recommend [--error-code CODE] [--message MSG] [--platform P] [--brand B] [--offline] [--json]` *(recommend plugins/drivers for an error or device)* |
+| **`plugin trust`** | `aerotest plugin trust <driver-id> [--revoke] [--sha256 HEX] [--note TEXT]` *(authorize or revoke SHA-256 trust for an `ATDP v1` driver)* |
+| **`plugin reload`** | `aerotest plugin reload [--json]` *(hot-reload local disk plugins on AeroTest Server)* |
+| **`auth reset-password`** | `aerotest auth reset-password --user <username> [--password-stdin \| --password PWD] [--data-dir DIR] [--db PATH]` *(emergency local SQLite password reset; revokes old sessions)* |
+| **`upgrade`** | `aerotest upgrade` *(atomic SHA-256 verified self-upgrade with mirror fallback)* |
+| **`aerotest-agent --data-dir`** | `aerotest-agent --data-dir <dir> ...` *(worker/cluster node data directory for loading `<dataDir>/drivers/` `ATDP v1` drivers & `trusted-drivers.json`; env `AEROTEST_DATA_DIR`)* |
 
 ---
 

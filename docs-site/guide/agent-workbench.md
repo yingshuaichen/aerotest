@@ -1,6 +1,6 @@
 # AI Omni-Workbench (`⌘2`)
 
-The **AI Omni-Workbench** is AeroTest v1.3.1's progressive **`1:1:1` tri-pane console**: start from a clean, centered natural-language command canvas, expand the live 60fps device screen and the right-hand inspector/plugin slot on demand, and switch seamlessly between **AI Workbench** and **Classic Mode**.
+The **AI Omni-Workbench** is AeroTest v1.4.0's progressive **`1:1:1` tri-pane console**: start from a clean, centered natural-language command canvas, expand the live 60fps device screen and the right-hand inspector/plugin slot on demand, and switch seamlessly between **AI Workbench** and **Classic Mode**.
 
 ![AI Omni-Workbench](/screenshots/01-ai-workbench.png)
 
@@ -54,15 +54,15 @@ AeroTest solves this with **compact button numbering paired with pre-click scree
 
 Pane 3 is an open extension slot powered by the MIT [`sdk/plugin-runtime.d.ts` & `sdk/plugin-client.ts`](https://github.com/yingshuaichen/aerotest/tree/main/sdk):
 
-- Mount domain-specific QA panels (such as the official `i18n-inspector` live copy truncation auditor, test-data generators, or internal ticket drawers) inside a strict sandboxed `iframe`.
+- Mount domain-specific QA panels (including **10 official zero-build MIT panels** such as `rom-compat-doctor`, `popup-guard`, `i18n-inspector`, `foldable-dpi-guard`, `api-error-radar`, or internal test-data/ticket drawers) inside a strict sandboxed `iframe`.
 - Plugins synchronize automatically with the active device, theme mode, and selected `#E1` UI node over the `aerotest-plugin-v1` `postMessage` channel.
-- See [Plugins SDK & Seamless System Embedding](/guide/plugins-and-harness) to build your own 3rd-pane plugin in 10 minutes.
+- See [Plugin Marketplace & Embedding](/guide/plugins-and-harness) and the step-by-step [Plugin & Driver Authoring Guide](/guide/plugin-authoring) to build your own 3rd-pane panel in 10 minutes.
 
 ---
 
 ## 5. Model Setup: Free Fallback + BYOK
 
-- **Zero-Config Free Fallback**: Fresh AeroTest v1.3.1 installations include a built-in free fallback model quota so you can experience natural-language testing right after `aerotest up`.
+- **Zero-Config Free Fallback & Joint Plugin Diagnosis**: Fresh AeroTest v1.4.0 installations include a built-in free fallback model quota so you can experience natural-language testing and 1-click AI auto-diagnosis (with automatic `recommendedPlugins` lookup and 1-click AI plugin-authoring prompt / prefilled draft creation when no plugin matches) right after `aerotest up`.
 - **BYOK (Bring Your Own Key)**: Open **AI Config** to connect OpenAI, DeepSeek, Qwen, Gemini, or private **Ollama / vLLM** endpoints.
 - **Team & Enterprise**: `Team` unlocks shared team model profiles; `Enterprise` adds private LLM gateway routing and full audit logs.
 

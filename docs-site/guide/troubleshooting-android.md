@@ -44,8 +44,8 @@ If the 60fps video stream renders smoothly but mouse clicks or AI taps have no e
 1. Enable **Developer options → USB debugging** and **"Allow ADB debugging in charge-only mode"** (prevents disconnects when USB mode resets).
 2. Disable **"Verify apps over USB"** / **"Monitor apps installed by ADB"** to avoid blocking automated installs.
 
-::: info AeroTest Fallback Touch Channel
-Even if an OEM security toggle has not been enabled yet, AeroTest detects failed touch injection, automatically switches to a fallback touch mode, and displays a brand-specific setup banner at the top of the canvas.
+::: info AeroTest Fallback Touch Channel, `device-quirks` & Recommended Plugins
+Even if an OEM security toggle has not been enabled yet, AeroTest detects failed touch injection, automatically switches to a fallback touch mode, and surfaces brand-matched **`device-quirks`** rule packs (`quirks-xiaomi-hyperos`, `quirks-huawei-honor`, `quirks-oppo-vivo`) plus **`rom-compat-doctor`** / **`popup-guard`** recommendations right on the Diagnostic Error Card.
 :::
 
 ---
@@ -73,7 +73,7 @@ When single-device or batch APK installation fails, match the error code shown i
 | `INSTALL_FAILED_VERSION_DOWNGRADE` | Target APK `versionCode` is lower than the currently installed version | Uninstall the existing newer version first, or enable **Uninstall before install** in batch install options. |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Same package name signed with a different certificate (e.g., Debug over Release) | Uninstall the existing app first, then install the target APK. |
 | `INSTALL_FAILED_INSUFFICIENT_STORAGE` | Insufficient free space on `/data` | Clear app data or uninstall unused test builds via Device Hub batch actions to free at least 2 GB. |
-| `INSTALL_FAILED_USER_RESTRICTED` | OEM ROM blocked USB installation or requires manual confirmation | Enable **Install via USB** and tap "Continue installing" on the phone once. |
+| `INSTALL_FAILED_USER_RESTRICTED` | OEM ROM blocked USB installation or requires an install confirmation dialog | AeroTest's built-in **install-time `device-quirks` popup guard** automatically watches and taps OEM install confirmation prompts (Xiaomi/HyperOS, Huawei/Honor, OPPO/vivo). If your ROM still requires a one-time toggle, enable **Install via USB** or customize `<dataDir>/quirks/` and hot-reload via `POST /api/v1/quirks/reload`. |
 | `INSTALL_FAILED_NO_MATCHING_ABIS` | APK lacks native libraries for the device's CPU architecture | Check `adb shell getprop ro.product.cpu.abi` and use an APK built for that ABI. |
 | `INSTALL_FAILED_TEST_ONLY` | APK was built with `android:testOnly="true"` | AeroTest installs with `-t` automatically; for manual CLI installs, run `adb install -t`. |
 
@@ -104,7 +104,7 @@ AeroTest natively supports Android emulators exposed over local ADB, making it e
    adb connect 127.0.0.1:5555
    adb devices
    ```
-3. Once listed as `device`, the emulator appears automatically in **Device Hub (`⌘1`)** with full remote control, UI hierarchy inspection, and AI driving.
+3. Once listed as `device`, the emulator appears automatically in **Devices (`⌘1`)** with full remote control, Device File Manager, UI hierarchy inspection, and AI driving.
 
 ::: tip Emulator Encoding Note
 Emulators often lack hardware H.264 encoders or show slightly higher frame latency than physical handsets; AeroTest automatically negotiates frame rate and encoding parameters for smooth interaction.

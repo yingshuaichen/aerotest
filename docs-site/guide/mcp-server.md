@@ -1,10 +1,10 @@
 # CLI, MCP & Dual-Habitat Skills
 
-AeroTest v1.3.1 connects external AI coding agents (**Cursor, Claude Code, OpenAI Codex, Trae, Antigravity**) and CI pipelines to physical Android, iOS, and HarmonyOS NEXT devices through three unified interfaces:
+AeroTest v1.4.0 connects external AI coding agents (**Cursor, Claude Code, OpenAI Codex, Trae, Antigravity**) and CI pipelines to physical Android, iOS, and HarmonyOS NEXT devices through three unified interfaces:
 
-1. **Tiered Mobile MCP Server** (`34` built-in real-device & WebView CDP tools via Streamable HTTP or `aerotest mcp` stdio + inbound external connectors).
+1. **Tiered Mobile MCP Server** (**37** built-in real-device, Skill & WebView CDP tools — **35** in default `standard` profile, **14** in `readonly`, **37** in `full` — via Streamable HTTP or `aerotest mcp` stdio + inbound external connectors).
 2. **Unified `aerotest --json` CLI** for deterministic scripts and shell-capable agents.
-3. **Dual-Habitat `SKILL.md` Catalog** shared losslessly between external coding agents and AeroTest's internal AI Workbench.
+3. **12 Official Dual-Habitat `SKILL.md` Workflows** shared losslessly between external coding agents and AeroTest's internal AI Workbench.
 
 ---
 
@@ -97,8 +97,11 @@ aerotest ui-tree <serial> --json
 # Execute deterministic YAML test cases in CI with JUnit output
 aerotest run ./tests/checkout-smoke.yaml --wait --junit ./reports/junit.xml
 
-# Manage Dual-Habitat skills
+# Manage Dual-Habitat skills & marketplace plugins / ATDP v1 drivers
 aerotest skill list --json
+aerotest plugin list --json
+aerotest plugin search blackscreen --offline
+aerotest plugin recommend --error-code EMPTY_UI_TREE --platform android --json
 ```
 
 ---
@@ -158,9 +161,9 @@ Control tool exposure in **Extensions → MCP (`⌘6`)** or via `?profile=`:
 
 | Tier Profile | Built-in Tools | Best For |
 | :--- | :--- | :--- |
-| **`readonly`** | **12** read-only tools *(devices, screenshot, UI tree, logs, perf, network list, bug triage pack, WebView list/DOM/redacted storage, visual baseline compare & patrol list)* | Triage assistants & read-only observers |
-| **`standard`** *(Default)* | **32** tools *(all native + WebView interaction, install, capture, weak-net, mock, visual diff, Cron patrol trigger, batch actions, human takeover & YAML export)* | Everyday AI coding & mobile verification |
-| **`full`** | **34** tools *(`standard` + `run_device_shell` + `webview_cdp_command`)* | Deep ADB / HDC shell & raw CDP diagnostics |
+| **`readonly`** | **14** read-only tools *(devices, screenshot, UI tree, logs, perf, network list, bug triage pack, WebView list/DOM/redacted storage, visual baseline compare, patrol list, `list_skills` & `get_skill`)* | Triage assistants & read-only observers |
+| **`standard`** *(Default)* | **35** tools *(all native + WebView interaction, Skill listing/execution, install, capture, weak-net, mock, visual diff, Cron patrol trigger, batch actions, human takeover & YAML export)* | Everyday AI coding & mobile verification |
+| **`full`** | **37** tools *(`standard` + `run_device_shell` + `webview_cdp_command`)* | Deep ADB / HDC shell & raw CDP diagnostics |
 | **`custom`** | Explicit allowlist | Strict least-privilege environments |
 
 ### 5-Tier Workspace RBAC (`Enterprise`)
@@ -187,6 +190,7 @@ In multi-user `Enterprise` deployments, MCP tokens and CLI sessions are further 
 | **Control & Batch** | `install_app`, `launch_app`, `tap`, `swipe`, `input_text`, `press_key`, **`batch_actions`**, `push_file` | Install `.apk`/`.ipa`/`.hap`, click by button number, or batch 1–20 actions in 1 RPC |
 | **WebView / H5 CDP** | `list_webviews`, `webview_get_dom`, `webview_inspect_storage`, `webview_click`, `webview_fill`, `webview_navigate`, `webview_eval` | Inspect & drive Hybrid H5/WebView pages across Android, iOS & HarmonyOS NEXT |
 | **Visual & Patrols** | `compare_visual_baseline`, `list_scheduled_patrols`, `trigger_scheduled_patrol` | Pixel/heatmap visual regression comparison & on-demand Cron patrol execution |
+| **Dual-Habitat Skills** | `list_skills`, `get_skill`, `run_skill` | Discover, inspect (`readonly`), and run (`standard`) built-in & workspace `SKILL.md` workflows |
 | **Human & CI** | `request_human_takeover`, `export_session_to_testcase` | Trigger 60fps human takeover on OTP/CAPTCHA; crystallize runs as YAML |
 | **Privileged (`full`)** | `run_device_shell`, `webview_cdp_command` | Bounded ADB / HDC shell commands & raw Chrome DevTools Protocol JSON-RPC |
 

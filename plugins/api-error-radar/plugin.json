@@ -4,6 +4,13 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
+  "diagnosticTriggers": [
+    "API_HTTP_ERROR",
+    "SLOW_REQUEST",
+    "NETWORK_ERROR"
+  ],
   "description": "Monitors captured device network requests, highlights 4xx/5xx API failures and slow requests above a configurable threshold, and exports cURL or Markdown bug summaries.",
   "enabled": true,
   "exposeToMcp": false,

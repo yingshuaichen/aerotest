@@ -54,22 +54,23 @@ Pure screenshot-based AI agents upload full images on every step and guess `(x, 
 
 ---
 
-## 6. Smart Popup & Splash-Ad Auto-Dismissal
+## 6. `device-quirks` Popup Auto-Retry, Install Guard & Splash-Ad Dismissal
 
-Sudden permission prompts, privacy dialogs, version update banners, and splash ads are the #1 cause of flaky mobile runs:
+Sudden permission prompts, OEM install confirmations, privacy dialogs, version update banners, and splash ads are the #1 cause of flaky mobile runs:
 
-- **Built-In Popup Guard**: Recognizes and dismisses recurring system permissions, update prompts, and splash ads automatically without cluttering every test case with defensive boilerplate.
+- **Pre-Failure `device-quirks` Popup Auto-Dismissal & Retry**: During automated playback, before failing a step or escalating to AI self-healing, the runner automatically matches active **`device-quirks`** ROM rules for the phone's platform/brand/model/OS, dismisses blocking system/OEM dialogs (up to 2 safe retries), and re-executes the step seamlessly.
+- **Install-Time Popup Guard**: During `.apk` / `.ipa` / `.hap` installation, AeroTest watches for OEM install confirmation dialogs (Xiaomi/HyperOS, Huawei/Honor, OPPO/vivo) and clears them automatically so batch installs stay unattended.
 - **Paired With Anti-Mis-Click Protection**: Even when an unseen promo modal appears mid-step, pre-click screen verification blocks wrong taps immediately so the main flow stays clean.
 
 ---
 
-## 7. Three-Tier Error Cards & 1-Click AI Diagnostics
+## 7. Three-Tier Error Cards, Proactive Plugin Lookup & AI Authoring Loop
 
-Instead of dumping raw stack traces on screen, every error across AeroTest uses a unified three-tier diagnostic card:
+Instead of dumping raw stack traces on screen, every error across AeroTest uses a unified three-tier diagnostic card connected directly to the open plugin ecosystem:
 
-1. **Plain-Language Cause & Next Step**: Clear explanation of what went wrong and how to fix it;
-2. **Collapsible Raw Details & 1-Click Copy**: Copy redacted diagnostic context in one click for troubleshooting or bug reports;
-3. **1-Click AI Auto-Diagnosis**: Packages sanitized environment context to generate targeted root-cause analysis and ready-to-run repair commands.
+1. **Plain-Language Cause & Automatic Plugin Matching**: Clearly explains what went wrong and queries the marketplace (`GET /api/v1/plugins/recommend`) to surface matching plugins or `ATDP v1` drivers (e.g., `driver-android-mjpeg-fallback` on black screen, `driver-unity-poco` on empty Unity UI trees, or `rom-compat-doctor` on OEM blocks) with 1-click jump to **Extensions → Plugin Center**.
+2. **Collapsible Raw Details & 1-Click Copy**: Copy redacted diagnostic context in one click for troubleshooting or bug reports.
+3. **1-Click AI Auto-Diagnosis + Custom Plugin Creation Guide**: Calls `POST /api/v1/ai/diagnose-error` to return root-cause analysis, runnable commands, `recommendedPlugins`, and a tailored `pluginCreationGuide`. When no off-the-shelf plugin matches, click **Copy AI Plugin Prompt** or jump straight into **Extensions** with a **prefilled plugin draft** to craft a custom solution in minutes.
 
 ---
 
@@ -102,7 +103,7 @@ Engineered for unattended labs and long-running regression suites:
 
 - **USB Hotplug Debounce**: Absorbs brief cable hiccups without tearing down active remote or test sessions;
 - **Single-Device Hang Recovery**: Detects unresponsive devices and reconnects only the affected phone—never resetting other devices on the same host;
-- **Frontend Black-Screen Watchdog**: Automatically wakes autoplay-paused video elements and rebuilds stalled decoders to request fresh keyframes.
+- **Frontend Black-Screen Watchdog & Multi-Tab Stream Pooling**: Automatically wakes autoplay-paused video elements, rebuilds stalled decoders to request fresh keyframes, and shares underlying device streams across multiple browser tabs and viewers with smooth control arbitration — alongside a built-in **Device File Manager** (browse, upload & download files) and **Global Font Size (`A- / A / A+`)** presets (`92% / 100% / 112%`).
 
 ---
 

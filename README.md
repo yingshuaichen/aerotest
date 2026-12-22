@@ -30,7 +30,7 @@
 - **The bottleneck is real-device execution, not code generation** — Large models write mobile code in seconds; the real gap is giving AI and engineers a safe, stable, auditable execution layer over physical Android, iOS, and HarmonyOS NEXT hardware, complete with 4-state control mutex locks and 60fps human takeover on login/CAPTCHA flows.
 - **Real UI trees first — no blind screenshot token burn** — **Automatically assigns compact numeric labels (like `#E1`, `#E2`) to every button on screen** so AI taps accurately by number without uploading full screenshots every step; verifies the screen hasn't changed right before each tap to block popup mis-clicks instantly; protected password and payment screens automatically render a 1:1 interactive overlay for safe clicks.
 - **Explore once, crystallize into deterministic engineering assets** — Once an AI exploration or natural device recording succeeds, freeze the verified path into declarative YAML cases and multi-device suites governed by a 4-stage Test Engineering Studio and strict 3-state release gates (`passed / failed / not_tested`).
-- **Single zero-dependency binary × open ecosystem** — No external runtimes or databases; start in 30 seconds from one executable while building on an MIT-open TypeScript Plugin SDK, 10 official plugins, 12 Dual-Habitat `SKILL.md` workflows, and 5 device-quirks packs.
+- **Single zero-dependency binary × open ecosystem** — No external runtimes or databases; start in 30 seconds from one executable while building on an MIT-open ecosystem spanning **5 plugin categories**, `ATDP v1` open device drivers + Python/TypeScript/Go SDKs, 10 official studio panels, 12 Dual-Habitat `SKILL.md` workflows, 5 device-quirks packs, and the 18-item [`registry.json`](./registry.json) marketplace index.
 
 > Read the full architectural thesis in [What is AeroTest](https://yingshuaichen.github.io/aerotest/guide/why-aerotest).
 
@@ -42,7 +42,7 @@
 
 ### Option 1: Download Native Desktop App (Recommended, Double-Click to Launch)
 
-Download the installer for your OS from [Desktop App Installers (v1.3.1)](#desktop-app-installers-v131) below (or [GitHub Releases](https://github.com/yingshuaichen/aerotest/releases)) and launch it directly — no terminal required.
+Download the installer for your OS from [Desktop App Installers (v1.4.0)](#desktop-app-installers-v140) below (or [GitHub Releases](https://github.com/yingshuaichen/aerotest/releases)) and launch it directly — no terminal required.
 
 ### Option 2: 1-Line Install & Launch (`curl` / `irm`, Auto-Opens Browser)
 
@@ -86,7 +86,7 @@ aerotest doctor
 aerotest upgrade
 ```
 
-> Looking for Docker deployment, LAN sharing, HTTPS reverse-proxy setup, or seamless system embedding? See [30-Second Quick Start](https://yingshuaichen.github.io/aerotest/guide/getting-started).
+> **One Host on LAN, Unlimited Team Member Accounts via Browser**: Activate the built-in **14-day Team trial** or apply a `Team` license, run `aerotest up --listen 0.0.0.0:8080` on a single host, and create **unlimited `admin` / `member` team accounts** — teammates simply open `http://<host-lan-ip>:8080` in their browser with zero client installation. See [30-Second Quick Start](https://yingshuaichen.github.io/aerotest/guide/getting-started) for LAN, Docker, and reverse-proxy guides.
 
 ---
 
@@ -125,7 +125,7 @@ aerotest devices --json
 }
 ```
 
-> Defaults to the `standard` profile (32 device & diagnostics tools). Append `?profile=readonly` (12 read-only tools) or `?profile=full` (34 full tools) if needed.
+> Defaults to the `standard` profile (**35** device, Skill & diagnostics tools). Append `?profile=readonly` (**14** read-only tools) or `?profile=full` (**37** full tools, adding `run_device_shell` & `webview_cdp_command`) if needed.
 
 **Local `stdio` Mode (Claude Code & generic stdio MCP clients)**:
 
@@ -146,7 +146,7 @@ aerotest devices --json
 2. **Inspect Real UI Tree / Screenshot**: Call `dump_ui_hierarchy` for compact button numbers (`#E1`, `#E2`) and `snapshotId` stale-page protection (only call `capture_screenshot` when visual inspection is needed).
 3. **Test, Triage & Fix**: Drive the flow via `tap` / `input_text` / `batch_actions`, pull crash logs and redacted network evidence with `read_device_logs` / `capture_bug_triage_pack`, patch your code, and re-verify immediately.
 
-> Explore all 34 built-in MCP tools, 3-tier safety profiles, and Dual-Habitat `SKILL.md` guides in [CLI, MCP & Dual-Habitat Skills](https://yingshuaichen.github.io/aerotest/guide/mcp-server).
+> Explore all 37 built-in MCP tools (35 default `standard`), 3-tier safety profiles, and 12 Dual-Habitat `SKILL.md` guides in [CLI, MCP & Dual-Habitat Skills](https://yingshuaichen.github.io/aerotest/guide/mcp-server).
 
 ---
 
@@ -171,13 +171,13 @@ Drive real phones in natural language with live execution traces, mid-run steeri
 **Record once on 1 device → reuse your Page & Element Library → replay deterministically across N devices.**
 - **Zero-code 15+ event recording on real phones**: Operate a live 60fps phone naturally to generate semantic YAML (Launcher-to-`launchApp` upgrade, continuous `inputText` + backspace aggregation, drag-and-drop reordering, and 1-click visibility/text assertions) alongside visual editing or AI export.
 - **Element-Library-First reuse & batch save**: Every tap and input queries your Project's Page & Element Library first (showing inline reuse badges) and crops snapshots for newly discovered controls for 1-click batch saving.
-- **3-tier Dual-Mode Playback (zero CGo/OpenCV)**: Replay on a single phone or fan out in parallel across a **1-to-N device matrix** using **Structured Locator → Pure-Go Element Snapshot Image Fallback → AI Self-Healing**.
+- **3-tier Dual-Mode Playback (zero CGo/OpenCV) & `device-quirks` Popup Auto-Retry**: Replay on a single phone or fan out in parallel across a **1-to-N device matrix** using **Structured Locator → Pure-Go Element Snapshot Image Fallback → AI Self-Healing**, with automatic **`device-quirks` ROM popup dismissal & retry** before step failure plus an **install-time popup guard**.
 - **From one recording to batch automation & CI gates**: Drive parallel multi-device regression suites, 24/7 scheduled Cron patrols, strict 3-state release gates (`passed / failed / not_tested`), pure-Go visual baselines, and Feishu/DingTalk/WeCom/Slack alerts.
 
 ![4-Stage Test Engineering Studio](./docs-site/public/screenshots/02-engineering-studio.png)
 
 ### 3. Multi-Platform Device Hub & Adaptive Live Wall
-Manage physical Android (4.4–15+), iOS (legacy through latest iOS), and HarmonyOS NEXT devices in one workspace with sub-40ms H.264 remote control, **persistent screenshot & recording capture with 1-click sharing**, **built-in Device File Manager**, concurrent installs, an **adaptive 2/3/4-column multi-device live wall with 1-to-N semantic sync**, and self-healing hardware watchdogs.
+Manage physical Android (4.4–15+), iOS (including **iOS 17–26 native sessions & Xcode Simulators**), and HarmonyOS NEXT devices in one workspace with sub-40ms H.264 remote control, **multi-tab seamless stream pooling & multi-viewer control arbitration**, **persistent screenshot & recording capture with 1-click sharing**, **built-in Device File Manager** (browse, upload & download files), concurrent installs with **install-time popup guard**, an **adaptive 2/3/4-column multi-device live wall with 1-to-N semantic sync**, and self-healing hardware watchdogs.
 
 ![Multi-Platform Device Hub](./docs-site/public/screenshots/03-device-hub.png)
 
@@ -195,47 +195,57 @@ AeroTest uses a **Core-Closed, Ecosystem-Open** model: one unified binary ships 
 | Capability | `Personal` *(Free Forever)* | `Team` *(LAN Collaboration)* | `Enterprise` *(Multi-Site HA)* |
 | :--- | :--- | :--- | :--- |
 | **Activation** | Free forever + **built-in 1-click 14-day Team trial** | Offline license in-place upgrade | Offline cluster license in-place upgrade |
-| **Access & Devices** | Localhost (`127.0.0.1`) only · up to **5** local USB devices | LAN team collaboration · up to **2 nodes** (e.g., host + 1 Mac worker for iOS) · up to **15** online devices total | Unlimited distributed `aerotest-agent` node clusters · PG/Redis HA · K8s |
+| **Access & Devices** | Localhost (`127.0.0.1`) only · up to **5** local USB devices | Single-host LAN deploy · **unlimited team member accounts via browser** (instant session revocation on disable & `aerotest auth reset-password` emergency reset) · up to **2 nodes** (e.g., host + 1 Mac worker for iOS) · up to **15** online devices total | Unlimited distributed `aerotest-agent` node clusters · PG/Redis HA · K8s |
 | **AI, CLI & MCP** | Full AI Workbench (free fallback + BYOK) · local CLI/MCP | Shared team models · team Skill library · LAN CLI/MCP | Private LLM gateway (`vLLM`/`Ollama`) · 5-tier RBAC / SSO / audit |
 | **Test Engineering** | Full recording, page & multi-modal element library, single/multi-device concurrent playback & test suite execution | Unlocks Cron scheduled patrols, alerts/advanced notifications, 3-state release gates, media & report share links | Multi-workspace isolation · matrix sharding · pure-Go W3C WebDriver gateway |
 | **Embed & Safety** | `aerotest doctor` · protected-screen interactive overlay (intranet embed & share links require `Team`+) | Intranet full-site & chromeless dual-mode embed · team share links · thermal patrol auto-pause | White-label seamless embed · smart-PDU physical power cutoff · 5-tier RBAC/SSO/audit & watermarks |
 
-### Desktop App Installers (`v1.3.1`)
+### Desktop App Installers (`v1.4.0`)
 
 | Platform | Primary Installer | Portable / Linux Package | Checksum |
 | :--- | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.3.1-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-arm64.dmg) | [AeroTest-Desktop-1.3.1-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.3.1-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-x64.dmg) | [AeroTest-Desktop-1.3.1-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Windows (`x64`)** | [AeroTest-Desktop-1.3.1-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-win-x64.exe) | [AeroTest-Desktop-1.3.1-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.3.1-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-linux-x86_64.AppImage) | [AeroTest-Desktop-1.3.1-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.4.0-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-arm64.dmg) | [AeroTest-Desktop-1.4.0-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.4.0-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-x64.dmg) | [AeroTest-Desktop-1.4.0-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Windows (`x64`)** | [AeroTest-Desktop-1.4.0-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-win-x64.exe) | [AeroTest-Desktop-1.4.0-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.4.0-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-linux-x86_64.AppImage) | [AeroTest-Desktop-1.4.0-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
 
 > Note: `.zip` is a portable archive (unzip and run, no installer required); `AppImage` is a universal single-file Linux format (mark executable and double-click to run); `.deb` is the standard Debian/Ubuntu system package.
 
-### 6-Platform Single-File Binaries (`v1.3.1`)
+### 6-Platform Single-File Binaries (`v1.4.0`)
 
 | Platform | Binary Archive | Checksum |
 | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.3.1-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **macOS Intel (`amd64`)** | [aerotest-v1.3.1-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Linux (`amd64`)** | [aerotest-v1.3.1-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Linux (`arm64`)** | [aerotest-v1.3.1-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Windows x64 (`amd64`)** | [aerotest-v1.3.1-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Windows ARM64 (`arm64`)** | [aerotest-v1.3.1-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.4.0-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **macOS Intel (`amd64`)** | [aerotest-v1.4.0-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Linux (`amd64`)** | [aerotest-v1.4.0-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Linux (`arm64`)** | [aerotest-v1.4.0-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Windows x64 (`amd64`)** | [aerotest-v1.4.0-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Windows ARM64 (`arm64`)** | [aerotest-v1.4.0-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
 
 ### Docker Container (`linux/amd64` & `linux/arm64`)
 
 ```bash
-docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingshuaichen/aerotest:v1.3.1
+docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingshuaichen/aerotest:v1.4.0
 ```
 
 ---
 
 ## Open Ecosystem
 
-This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ecosystem around AeroTest:
+This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ecosystem around AeroTest, indexed in root **[`registry.json`](./registry.json)** (**18 official open-source entries**: 3 `device-driver` + 5 `rom-quirks` + 10 `studio-panel`) across **5 marketplace categories** (`device-driver`, `rom-quirks`, `studio-panel`, `automation-step`, `integration`) and a **3-tier security trust chain** (`declarative`, `sandbox`, `native-process`), alongside **12 official Dual-Habitat `SKILL.md` workflows** and **Go / Python / TypeScript driver SDKs**:
 
-- **UI Extension Plugin SDK** ([`sdk/`](./sdk/) & [`plugins/`](./plugins/)) — Lightweight zero-dependency TypeScript Plugin SDK (`plugin-runtime.d.ts` & `plugin-client.ts`) to build and hot-reload custom 3rd-pane sandbox panels in 10 minutes.
-- **10 Official Open-Source Compatibility & Quality Plugins ([`plugins/`](./plugins/))**:
+> **Want to build your own studio panel, ROM rule pack, or `ATDP v1` device driver?** Read the step-by-step **[Plugin & Driver Authoring Guide](https://yingshuaichen.github.io/aerotest/guide/plugin-authoring)** (or copy the AI plugin-authoring prompt directly from any in-app Diagnostic Error Card when no off-the-shelf plugin matches).
+
+- **`ATDP v1` Open Device Driver Marketplace & 3-Language SDK** ([`drivers/`](./drivers/) · [`ATDP-v1-SPEC.md`](./drivers/ATDP-v1-SPEC.md)) — Dual-channel architecture (Stdio NDJSON JSON-RPC 2.0 control plane + local loopback TCP 12-byte big-endian binary media frames), per-capability takeover (`discover`, `stream`, `control`, `install`, `ui-tree`, `logs`), zero-dependency **Python / TypeScript / Go SDKs** ([`drivers/sdk/`](./drivers/sdk/)), and proactive diagnostic installation guidance on `BLACK_SCREEN` or `EMPTY_UI_TREE`:
+
+| Driver | Capabilities | Primary Problem Solved |
+| :--- | :--- | :--- |
+| **[`driver-android-mjpeg-fallback`](./drivers/driver-android-mjpeg-fallback/)** | `["stream"]` | Rescues legacy or restricted Android ROMs with blocked H.264 encoders or black screens via `adb screencap` streaming |
+| **[`driver-python-starter`](./drivers/driver-python-starter/)** | `["discover", "stream", "control", "ui-tree"]` | Clean ~130-line zero-dependency Python reference template to onboard automotive, POS, IoT, or virtual devices in 30 minutes |
+| **[`driver-unity-poco`](./drivers/driver-unity-poco/)** | `["ui-tree"]` | Connects to Unity / game-engine TCP UI inspection ports (default `5001`) to emit standard AeroTest `#E1..#En` hierarchies |
+
+- **UI Extension Panel SDK** ([`sdk/`](./sdk/) & [`plugins/`](./plugins/)) — Lightweight zero-dependency TypeScript Plugin SDK (`plugin-runtime.d.ts` & `plugin-client.ts`) to build and hot-reload custom 3rd-pane sandbox panels (Tier B `sandbox`) in 10 minutes.
+- **10 Official Open-Source Compatibility & Quality Panels ([`plugins/`](./plugins/) · `studio-panel`)**:
 
 | Category | Plugin | Core Capability & Typical Use Case |
 | :--- | :--- | :--- |
@@ -255,7 +265,7 @@ This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ec
   - **Real-Device Compatibility & OS Adaptation (5)**: `rom-install-permission-compat`, `harmonyos-next-compat-audit`, `ios-17-26-compat-checklist`, `foldable-and-font-scale-compat`, `secure-screen-payment-fallback`
   - **Release Patrol, Fault Tolerance & Flows (4)**: `pre-release-multi-persona-patrol`, `first-screen-popup-cleaner`, `weak-net-502-fault-walkthrough`, `universal-login-env-switch`
   - **Crash Forensics & 1-to-N Regression Triage (2)**: `crash-network-root-cause-triage`, `ci-smoke-regression-triage`
-- **5 Open Device Compatibility Rule Packs ([`device-quirks/`](./device-quirks/))** — Declarative compatibility packs covering Xiaomi HyperOS/MIUI, Huawei EMUI/Honor MagicOS, OPPO ColorOS/vivo OriginOS, HarmonyOS NEXT, and iOS 17–26. Supports **local hot-reload from `~/.aerotest/quirks/`** (no rebuild or restart needed) and community PR contributions.
+- **5 Open Device Compatibility Rule Packs ([`device-quirks/`](./device-quirks/))** — Declarative compatibility packs covering Xiaomi HyperOS/MIUI, Huawei EMUI/Honor MagicOS, OPPO ColorOS/vivo OriginOS, HarmonyOS NEXT, and iOS 17–26. Supports **local hot-reload from `<dataDir>/quirks/` (default `~/.aerotest/data/quirks/`)** with zero rebuild or restart, automatic playback popup dismissal retries, install-time popup guards, and community PR contributions.
 - **CI & Embed Examples** ([`examples/`](./examples/)) — GitHub Actions CI gates, full-site & chromeless embed demo page, and declarative YAML test cases.
 
 ---
@@ -264,4 +274,4 @@ This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ec
 
 - **Official Docs**: [https://yingshuaichen.github.io/aerotest/](https://yingshuaichen.github.io/aerotest/) ([简体中文文档](https://yingshuaichen.github.io/aerotest/zh/))
 - **Issues & Device Compatibility**: Click **Copy Diagnostics** on any in-app error card or run `aerotest doctor --json`, then open an issue at [GitHub Issues](https://github.com/yingshuaichen/aerotest/issues).
-- **Contributions**: Pull requests for new plugins (`plugins/`), `SKILL.md` workflows (`skills/`), device quirks (`device-quirks/`), and CI templates (`examples/`) are always welcome.
+- **Contributions**: Pull requests for `ATDP v1` device drivers (`drivers/`), studio panels (`plugins/`), `SKILL.md` workflows (`skills/`), device quirks (`device-quirks/`), and CI templates (`examples/`) are always welcome — register new entries in [`registry.json`](./registry.json).

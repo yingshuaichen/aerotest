@@ -1,6 +1,6 @@
 # AI 全域总控台（`⌘2`）
 
-**AI 全域总控台** 是 AeroTest v1.3.1 的核心工作界面，采用渐进式 **`1:1:1` 三联屏架构**：默认从居中极简自然语言对话框起步，按需平滑展开 60fps 真机画面与右侧控件树/插件栏，并支持在 **AI 工作台模式** 与 **常规经典模式** 之间一键切换。
+**AI 全域总控台** 是 AeroTest v1.4.0 的核心工作界面，采用渐进式 **`1:1:1` 三联屏架构**：默认从居中极简自然语言对话框起步，按需平滑展开 60fps 真机画面与右侧控件树/插件栏，并支持在 **AI 工作台模式** 与 **常规经典模式** 之间一键切换。
 
 ![AI 全域总控台](/screenshots/01-ai-workbench.png)
 
@@ -54,15 +54,15 @@ AeroTest 采用**极简按钮编号 + 点击前画面变更校验**双重护栏�
 
 第 3 栏是一个基于 MIT 开源 [`sdk/plugin-runtime.d.ts` 与 `sdk/plugin-client.ts`](https://github.com/yingshuaichen/aerotest/tree/main/sdk) 构建的开放插件扩展槽：
 
-- 可在严格隔离的沙箱 `iframe` 中挂载业务专属辅助面板（如官方 `i18n-inspector` 多语种截断走查插件、内部测试造数面板、提单工具等）。
+- 可在严格隔离的沙箱 `iframe` 中挂载业务专属辅助面板（内置 **10 款官方零构建 MIT 面板**，如 `rom-compat-doctor`、`popup-guard`、`i18n-inspector`、`foldable-dpi-guard`、`api-error-radar` 等，以及团队自研造数/提单面板）。
 - 插件通过 `aerotest-plugin-v1` `postMessage` 通道与宿主实时同步当前设备上下文、明暗主题及选中的 `#E1` 控件节点。
-- 10 分钟快速开发指南请查看 [插件 SDK 与系统无缝嵌入](/zh/guide/plugins-and-harness)。
+- 生态全景请看 [插件生态与系统无缝嵌入](/zh/guide/plugins-and-harness)，10 分钟从零开发请直接阅读 [插件与驱动开发实战指南](/zh/guide/plugin-authoring)。
 
 ---
 
 ## 5. 模型配置：开箱免费兜底 + BYOK
 
-- **首次启动免费兜底**：AeroTest v1.3.1 内置免费兜底模型配额，执行 `aerotest up` 后无需配置 Key 即可立即体验自然语言控机。
+- **首次启动免费兜底与 AI 联合寻插件**：AeroTest v1.4.0 内置免费兜底模型配额，执行 `aerotest up` 后无需配置 Key 即可立即体验自然语言控机与三层报错卡片的一键 AI 自动诊断（自动联合返回 `recommendedPlugins`，无现成插件时支持一键复制 AI 写插件提示词与预填草稿创建）。
 - **BYOK 自备模型**：点击工作台 **AI 配置**，随时接入 OpenAI、DeepSeek、通义千问、Gemini 或内网 **Ollama / vLLM** 兼容接口。
 - **团队与企业治理**：`Team` 支持团队共享模型池；`Enterprise` 支持内网私有大模型网关路由与完整调用审计。
 

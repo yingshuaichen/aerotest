@@ -14,22 +14,24 @@ Use this guide when UI hierarchy capture times out, unexpected popups interrupt 
    - Symptom: live video and clicks work, but UI hierarchy capture repeatedly times out. Follow [Preventing Background Freezing](/guide/troubleshooting-android#3-preventing-background-freezing-huawei-honor-transsion-oems) to exempt helper services from battery optimization.
 3. **WebView / Game Canvas pages**:
    - **H5 / WebView**: Enable WebView debugging in your debug build and inspect/assert DOM nodes directly via **WebView CDP** in the Diagnostics Lab.
-   - **Canvas / Unity / Game views**: Pure graphics canvases do not expose native UI trees; use **Visual Regression (`assertVisual`)** or visual/coordinate actions instead.
+   - **Canvas / Unity / Game views**: When native accessibility dumps return only a single opaque `SurfaceView` (`EMPTY_UI_TREE` / `SURFACEVIEW_NO_NODES`), the 3-Tier Error Card automatically recommends installing and authorizing the official **`driver-unity-poco`** (`ATDP v1`) driver to take over the `ui-tree` slot over TCP port `5001` and emit standard `#E1..#En` hierarchies — or combine with **Pure-Go Element Snapshot Image Matching** (`locator_first` / `image_only`) and **Visual Regression (`assertVisual`)**.
 4. **iOS shows WDA running but hierarchy fails**:
    - Confirm the iPhone is unlocked and WDA port forwarding is not blocked; see [iOS Devices & WDA Troubleshooting](/guide/troubleshooting-ios).
 
 ---
 
-## 2. Splash Ads, Permission Dialogs & Popup Interception
+## 2. Splash Ads, Permission Dialogs & `device-quirks` Auto-Popup Retry
 
-Mobile flows are frequently interrupted by countdown splash ads, system permission dialogs, privacy consents, or version update prompts. AeroTest protects execution with two coordinated layers:
+Mobile flows are frequently interrupted by countdown splash ads, OEM install confirmations, system permission dialogs, privacy consents, or version update prompts. AeroTest protects execution with three coordinated layers:
 
-- **Built-in Popup Guard**: Recognizes common OS permission dialogs ("Allow", "While using the app", "Agree & Continue") and splash skip buttons, dismissing them silently without polluting your test YAML with defensive boilerplate.
+- **Pre-Failure `device-quirks` Popup Dismissal & Retry**: During automated playback, before failing a step or escalating to AI self-healing, the runner queries the loaded **`device-quirks`** rule packs (`<dataDir>/quirks/`, 5 built-in packs covering Xiaomi/Huawei/Honor/OPPO/vivo/HarmonyOS NEXT/iOS 17–26) for the current device, dismisses blocking OS/ROM dialogs automatically (up to 2 safe retries), and retries the step cleanly.
+- **Install-Time Popup Guard**: During `.apk` / `.ipa` / `.hap` installation, AeroTest runs an install-time popup guard backed by `device-quirks` to clear OEM install confirmation dialogs without manual babysitting.
 - **Pre-Click Screen Drift Guard**: In AI driving mode, every handle-based tap (e.g., `#E1`) validates its `snapshotId` against the live screen state immediately before dispatch. If a surprise popup appears mid-action, AeroTest blocks the stale click, refreshes the screen, and lets the AI dismiss the popup first.
 
-::: tip Handling Custom In-App Marketing Modals
-1. During live runs in **AI Omni-Workbench (`⌘2`)**, send a **Steer** message in the left panel to instruct the AI to close a custom dialog on the fly.
-2. In **4-Stage Studio (`⌘4`)** declarative YAML, add an optional pre-step or conditional branch rather than rigid sleep timers.
+::: tip Handling New OEM Dialogs or Custom In-App Marketing Modals
+1. During live runs in **AI (`⌘2`)**, send a **Steer** message in the left panel to instruct the AI to close a custom dialog on the fly, or open **`popup-guard`** / **`rom-compat-doctor`** in the 3rd-pane plugin slot.
+2. For recurring new OEM dialogs, capture a redacted rule draft with **`device-quirk-collector`**, save it under `<dataDir>/quirks/`, and hot-reload via `POST /api/v1/quirks/reload`.
+3. In **Engineering (`⌘4`)** declarative YAML, add an optional pre-step or conditional branch rather than rigid sleep timers.
 :::
 
 ---
@@ -54,8 +56,8 @@ When a case or device is reported as **Untested**, check the following causes:
 
 | Trigger | Root Cause | Resolution |
 | :--- | :--- | :--- |
-| **All assertions or core steps were disabled/skipped** | Steps were temporarily disabled during debugging, leaving no verified outcome | Re-enable the disabled steps/assertions in 4-Stage Studio and re-run the suite. |
-| **Target device went offline before execution** | A scheduled device disconnected before the run started | Verify USB stability and power in Device Hub, and enable ChatOps offline alerts. |
+| **All assertions or core steps were disabled/skipped** | Steps were temporarily disabled during debugging, leaving no verified outcome | Re-enable the disabled steps/assertions in **Engineering (`⌘4`)** and re-run the suite. |
+| **Target device went offline before execution** | A scheduled device disconnected before the run started | Verify USB stability and power in **Devices (`⌘1`)**, and enable ChatOps offline alerts under **Extensions (`⌘6`)**. |
 | **Zero-traffic network assertion guard triggered** | The test declared network assertions, but zero matching requests were captured | Verify the Diagnostics Lab capture proxy and device trust certificate, and confirm the flow actually triggered network calls. |
 | **Skipped due to upstream prerequisite failure** | An earlier login/setup case failed, cascading a skip to dependent cases | Inspect the prerequisite failure screenshot and 3-Tier Error Card first. |
 
@@ -63,8 +65,8 @@ When a case or device is reported as **Untested**, check the following causes:
 
 ## 5. AI Workbench LLM Keys & Free Fallback Model Switching
 
-### Built-In Free Fallback Model
-AeroTest v1.3.1 ships with a built-in free fallback model quota so you can experience natural-language device control and 1-click AI auto-diagnosis immediately after `aerotest up` with zero API key setup.
+### Built-In Free Fallback Model & Joint AI Plugin Diagnosis
+AeroTest v1.4.0 ships with a built-in free fallback model quota so you can experience natural-language device control and 1-click AI auto-diagnosis immediately after `aerotest up` with zero API key setup. Every `POST /api/v1/ai/diagnose-error` call also returns **`recommendedPlugins`** and a **`pluginCreationGuide`** (with 1-click AI plugin prompt copy and prefilled draft creation in **Extensions** when no existing plugin fits).
 
 ### Common Model Configuration Issues
 

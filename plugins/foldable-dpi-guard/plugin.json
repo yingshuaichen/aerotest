@@ -4,6 +4,13 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
+  "diagnosticTriggers": [
+    "LAYOUT_OVERFLOW",
+    "DPI_CLIPPING",
+    "FOLDABLE_UI_ISSUE"
+  ],
   "description": "Audits live UI tree bounds against screen dimensions to detect viewport overflow clipping, notch/status-bar intrusion, gesture nav-bar overlap, and large-font text squeezing.",
   "enabled": true,
   "exposeToMcp": false,

@@ -44,8 +44,8 @@ AeroTest 内置 **USB 断连防抖** 与 **单设备假在线自愈**：短暂�
 1. 开启 **开发者选项 → USB 调试** 与 **「仅充电模式下允许 ADB 调试」**（防止切换 USB 模式后掉线）。
 2. 关闭 **「监控 ADB 安装应用」**，避免自动安装组件时被弹窗阻塞。
 
-::: info AeroTest 兜底触控模式
-即使个别机型暂未开启厂商安全设置，AeroTest 也会自动探测触控注入反馈，切换至兜底触控通道并在画布顶部弹出对应品牌的设置引导提示。
+::: info AeroTest 兜底触控模式、`device-quirks` 与报错卡片自动寻插件
+即使个别机型暂未开启厂商安全设置，AeroTest 也会自动探测触控注入反馈、切换至兜底触控通道，并在三层报错卡片上主动推荐对应品牌的 **`device-quirks`** 兼容规则包（`quirks-xiaomi-hyperos`、`quirks-huawei-honor`、`quirks-oppo-vivo`）及 **`rom-compat-doctor`** / **`popup-guard`** 插件。
 :::
 
 ---
@@ -73,7 +73,7 @@ AeroTest 内置 **USB 断连防抖** 与 **单设备假在线自愈**：短暂�
 | `INSTALL_FAILED_VERSION_DOWNGRADE` | 目标 APK 的 `versionCode` 低于手机上已安装版本 | 先卸载设备上现有的高版本应用，再重新安装；或在批量装包选项中勾选 **覆盖前自动卸载**。 |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | 新旧包名相同但签名证书不一致（如 Debug 包覆盖 Release 包） | 先卸载旧版本应用后再安装新包。 |
 | `INSTALL_FAILED_INSUFFICIENT_STORAGE` | 设备 `/data` 分区剩余存储空间不足 | 在设备矩阵使用批量运维清理缓存或卸载闲置测试包，释放至少 2 GB 空间。 |
-| `INSTALL_FAILED_USER_RESTRICTED` | 厂商 ROM 拦截了 USB 安装弹窗或被安全策略禁止 | 打开 **允许通过 USB 安装应用**，并在首次安装时手动在手机上点击「继续安装」。 |
+| `INSTALL_FAILED_USER_RESTRICTED` | 厂商 ROM 弹出安装二次确认框或禁止 USB 安装 | AeroTest 内置**装包期 `device-quirks` 弹窗守卫**，会在安装期间自动监控并点击放行小米/华为/OPPO/vivo 的安装确认弹窗；若 ROM 强制要求首次手动授权，请打开 **允许通过 USB 安装应用**，或在 `<dataDir>/quirks/` 补充新弹窗规则后调用 `POST /api/v1/quirks/reload` 热重载。 |
 | `INSTALL_FAILED_NO_MATCHING_ABIS` | APK 仅包含 `armeabi-v7a` 或 `x86_64`，与真机 CPU 架构不兼容 | 确认真机 ABI（`adb shell getprop ro.product.cpu.abi`）并更换匹配架构的安装包。 |
 | `INSTALL_FAILED_TEST_ONLY` | 构建包带有 `android:testOnly="true"` 标志 | AeroTest 默认支持带 `-t` 参数安装测试包；若手动命令安装，请加上 `adb install -t`。 |
 
@@ -104,7 +104,7 @@ AeroTest 同样支持通过本地 ADB 端口纳管 Android 模拟器，方便在
    adb connect 127.0.0.1:5555
    adb devices
    ```
-3. 确认状态为 `device` 后，回到 AeroTest **设备矩阵（`⌘1`）** 即可自动发现并开启远控、控件树与 AI 控机。
+3. 确认状态为 `device` 后，回到 AeroTest **设备（`⌘1`）** 视图即可自动发现并开启远控、真机文件管理、控件树与 AI 控机。
 
 ::: tip 模拟器画面与性能提示
 Android 模拟器通常不具备硬件 H.264 编码加速或编码延迟略高于物理真机；AeroTest 会自动协商适配帧率与编码参数，确保交互顺畅。

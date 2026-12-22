@@ -65,7 +65,7 @@ AI and humans should collaborate on the same physical phone without ever fightin
 
 Exploratory AI runs are ideal for discovering paths and diagnosing edge cases, while release pipelines demand repeatability and auditability. AeroTest connects both in one continuous loop:
 
-1. **Explore**: Run tasks from the `1:1:1` AI Omni-Workbench, or connect external coding agents (**Cursor, Claude Code, Codex, Trae, Antigravity**) via unified `aerotest --json` CLI, 34 tiered MCP tools, and Dual-Habitat `SKILL.md` workflows.
+1. **Explore**: Run tasks from the `1:1:1` AI Omni-Workbench, or connect external coding agents (**Cursor, Claude Code, Codex, Trae, Antigravity**) via unified `aerotest --json` CLI, 37 tiered MCP tools (35 default `standard`), and 12 Dual-Habitat `SKILL.md` workflows.
 2. **Diagnose**: Inspect live network waterfalls, inject natural-language Mock rules or weak-network profiles, and export redacted Bug Forensics bundles whenever anomalies surface.
 3. **Crystallize**: Freeze any verified AI or manual session into declarative YAML test cases with one click.
 4. **Gate**: Manage cases inside the **4-Stage Test Engineering Studio** with live device preview, multi-device suites, strict 3-state release verdicts (`passed` / `failed` / `not_tested`), pure-Go visual regression baselines, scheduled Cron patrols, ChatOps alerts, and CI JUnit gates (`aerotest run --wait --junit`).
@@ -74,9 +74,13 @@ Exploratory AI runs are ideal for discovering paths and diagnosing edge cases, w
 
 ## 3. Core-Closed, Ecosystem-Open
 
-AeroTest ships as **one unified binary** across `Personal` (free forever + 1-click 14-day Team trial), `Team` (LAN collaboration), and `Enterprise` (multi-site HA clusters), unlocking tiers in place via offline Ed25519 `AERO1` licenses with zero reinstallation.
+AeroTest ships as **one unified binary** across all three tiers, unlocking in place via offline Ed25519 `AERO1` licenses with zero reinstallation:
 
-Around the core engine, the **TypeScript Plugin SDK** (for sandboxed 3rd-pane `iframe` panels), **official plugins**, **Dual-Habitat `SKILL.md` catalog**, and **CI & Seamless System Embedding examples** are fully **MIT open source**.
+- **`Personal` (Free Forever + 1-click 14-day Team trial)**: Localhost (`127.0.0.1`), up to **5** local USB devices, **permanently unlocking recording, Page & Multi-Mode Element Library, test suites, and multi-device concurrent playback**.
+- **`Team` (LAN Collaboration)**: Single-host LAN sharing with **unlimited team member accounts** (instant session revocation on disable & `aerotest auth reset-password` emergency reset), up to **2 nodes** (e.g., primary host + 1 Mac worker for iOS) / **15** online devices total, plus Cron scheduled patrols, alerting, team share links, and intranet dual-mode embedding.
+- **`Enterprise` (Multi-Site HA)**: Unlimited distributed `aerotest-agent` clusters, PostgreSQL + Redis HA, Kubernetes, 5-tier RBAC/SSO/audit logs, white-label seamless embedding, and smart-PDU physical power cutoff protection.
+
+Around the core engine, the **18-item open-source plugin marketplace** (**3 `ATDP v1` device drivers** + **5 `device-quirks` ROM rule packs** + **10 zero-build sandbox panels**), **Go / Python / TypeScript driver SDKs**, **TypeScript Panel Plugin SDK**, **12 Dual-Habitat `SKILL.md` workflows**, and **CI & Seamless System Embedding examples** are fully **MIT open source**.
 
 ---
 

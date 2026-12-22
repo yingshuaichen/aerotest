@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-22",
+  "repository": "https://github.com/yingshuaichen/aerotest",
+  "categories": [
+    {
+      "id": "device-driver",
+      "name": "Device Drivers (ATDP v1)",
+      "trustTier": "native-process"
+    },
+    {
+      "id": "rom-quirks",
+      "name": "ROM Compatibility Rule Packs",
+      "trustTier": "declarative"
+    },
+    {
+      "id": "studio-panel",
+      "name": "Studio Companion Panels",
+      "trustTier": "sandbox"
+    },
+    {
+      "id": "automation-step",
+      "name": "Automation Steps & Presets",
+      "trustTier": "declarative"
+    },
+    {
+      "id": "integration",
+      "name": "External Integrations & Webhooks",
+      "trustTier": "sandbox"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "driver-android-mjpeg-fallback",
+      "name": "Android MJPEG Screencap Fallback Driver",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "device-driver",
+      "kind": "device-driver",
+      "trustTier": "native-process",
+      "description": "Takes over only the stream capability for legacy or heavily customized Android devices whose hardware H.264 encoder is blocked or outputs black frames, streaming adb screencap frames over ATDP v1.",
+      "platforms": [
+        "android"
+      ],
+      "capabilities": [
+        "stream"
+      ],
+      "diagnosticTriggers": [
+        "H264_ENCODER_FAILED",
+        "BLACK_SCREEN",
+        "H264_DECODE_ERROR",
+        "FLAG_SECURE",
+        "STREAM_DISCONNECTED"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android"
+        ],
+        "brands": [
+          "*"
+        ],
+        "models": [
+          "*"
+        ],
+        "priority": 60
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/drivers/driver-android-mjpeg-fallback/plugin.json",
+      "repoPath": "drivers/driver-android-mjpeg-fallback",
+      "sha256": "7bedbed6197f3e917b621782b709ad5c3d787e4acf6dd78a62f9f58fa0901c0e",
+      "official": true
+    },
+    {
+      "id": "driver-python-starter",
+      "name": "ATDP v1 Python Starter Driver",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "device-driver",
+      "kind": "device-driver",
+      "trustTier": "native-process",
+      "description": "Clean ~130-line zero-dependency Python reference driver implementing discover, stream, control, and ui-tree over ATDP v1 so OEMs and developers can onboard custom hardware in 30 minutes.",
+      "platforms": [
+        "custom",
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "capabilities": [
+        "discover",
+        "stream",
+        "control",
+        "ui-tree"
+      ],
+      "diagnosticTriggers": [
+        "DRIVER_NOT_FOUND",
+        "UNSUPPORTED_DEVICE",
+        "CUSTOM_PROTOCOL"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "custom",
+          "android",
+          "ios",
+          "harmonyos"
+        ],
+        "brands": [
+          "AeroTest",
+          "*"
+        ],
+        "priority": 10
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/drivers/driver-python-starter/plugin.json",
+      "repoPath": "drivers/driver-python-starter",
+      "sha256": "4f52b508ffb9c5074c466ec47826949296d3839c393ceca3f493ba2c12487568",
+      "official": true
+    },
+    {
+      "id": "driver-unity-poco",
+      "name": "Unity Engine UI Tree Driver",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "device-driver",
+      "kind": "device-driver",
+      "trustTier": "native-process",
+      "description": "Takes over only the ui-tree capability for Unity and game-engine apps by querying the device's TCP JSON-RPC UI inspection port (default 5001) and converting nodes into AeroTest UIHierarchyResult with #E1..#En refs.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "capabilities": [
+        "ui-tree"
+      ],
+      "diagnosticTriggers": [
+        "EMPTY_UI_TREE",
+        "UI_TREE_EMPTY",
+        "GAME_CANVAS_ONLY",
+        "SURFACEVIEW_NO_NODES",
+        "UNITY_POCO"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android",
+          "ios",
+          "harmonyos"
+        ],
+        "brands": [
+          "*"
+        ],
+        "priority": 70
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/drivers/driver-unity-poco/plugin.json",
+      "repoPath": "drivers/driver-unity-poco",
+      "sha256": "f297ec71a930faefe2088e5b9b593e194260756906518c63ba40f27b8c7150fc",
+      "official": true
+    },
+    {
+      "id": "quirks-xiaomi-hyperos",
+      "name": "小米 / Redmi / POCO (MIUI & HyperOS) 兼容规则包",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "rom-quirks",
+      "kind": "rom-quirks",
+      "trustTier": "declarative",
+      "description": "MIUI 与 HyperOS USB 安装二次确认弹窗、USB 调试安全设置提醒、运行时权限弹窗自动放行及推荐投屏参数。",
+      "platforms": [
+        "android"
+      ],
+      "diagnosticTriggers": [
+        "INSTALL_CONFIRM_POPUP",
+        "USB_INSTALL_BLOCKED",
+        "PERMISSION_POPUP",
+        "MIUI_SECURITY_CENTER"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android"
+        ],
+        "brands": [
+          "xiaomi",
+          "redmi",
+          "poco",
+          "blackshark"
+        ],
+        "osVersionPrefix": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "priority": 90
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-xiaomi-hyperos.json",
+      "repoPath": "device-quirks/android-xiaomi-hyperos.json",
+      "sha256": "1f6a7339aaff924fea0700614473ffb32988c4aef9589c0594138baf68e89acc",
+      "official": true
+    },
+    {
+      "id": "quirks-huawei-honor",
+      "name": "华为 EMUI / 荣耀 MagicOS 兼容规则包",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "rom-quirks",
+      "kind": "rom-quirks",
+      "trustTier": "declarative",
+      "description": "EMUI 与 MagicOS 应用安装安全校验弹窗、安全输入法防截屏黑屏提示与系统权限弹窗自动放行规则。",
+      "platforms": [
+        "android"
+      ],
+      "diagnosticTriggers": [
+        "INSTALL_CONFIRM_POPUP",
+        "SECURE_IME_BLACKSCREEN",
+        "PERMISSION_POPUP",
+        "BLACK_SCREEN"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android"
+        ],
+        "brands": [
+          "huawei",
+          "honor"
+        ],
+        "osVersionPrefix": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "priority": 90
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-huawei-honor.json",
+      "repoPath": "device-quirks/android-huawei-honor.json",
+      "sha256": "facdeb46f46dae6e3c567aca23fbf7600c52848c7b99b7ee5500c727d95a4be9",
+      "official": true
+    },
+    {
+      "id": "quirks-oppo-vivo",
+      "name": "OPPO ColorOS / vivo OriginOS 兼容规则包",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "rom-quirks",
+      "kind": "rom-quirks",
+      "trustTier": "declarative",
+      "description": "ColorOS（OPPO/OnePlus/realme）与 OriginOS（vivo/iQOO）安装密码/风险确认弹窗、禁止权限监控白名单与推荐投屏参数。",
+      "platforms": [
+        "android"
+      ],
+      "diagnosticTriggers": [
+        "INSTALL_CONFIRM_POPUP",
+        "PERMISSION_MONITOR_BLOCKED",
+        "PERMISSION_POPUP",
+        "TOUCH_INJECT_DENIED"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android"
+        ],
+        "brands": [
+          "oppo",
+          "oneplus",
+          "realme",
+          "vivo",
+          "iqoo"
+        ],
+        "osVersionPrefix": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "priority": 90
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-oppo-vivo.json",
+      "repoPath": "device-quirks/android-oppo-vivo.json",
+      "sha256": "631028b52e2a48a99ce2c61686df7add20fa7d9023e6debb65434d48ff47325c",
+      "official": true
+    },
+    {
+      "id": "quirks-harmonyos-next",
+      "name": "HarmonyOS NEXT 兼容规则包",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "rom-quirks",
+      "kind": "rom-quirks",
+      "trustTier": "declarative",
+      "description": "HarmonyOS NEXT hdc 调试授权、信任设备弹窗、系统权限弹窗及投屏推荐参数。",
+      "platforms": [
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "HDC_TRUST_POPUP",
+        "HDC_CONNECT_FAILED",
+        "PERMISSION_POPUP",
+        "HARMONY_BRIDGE_ERROR"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "harmonyos"
+        ],
+        "brands": [
+          "huawei",
+          "harmonyos"
+        ],
+        "osVersionPrefix": [
+          "5.",
+          "6.",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "priority": 90
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/harmonyos-next.json",
+      "repoPath": "device-quirks/harmonyos-next.json",
+      "sha256": "d69987afce8370480e74c48ea64a01a54bc4ee0cf53e7f94ffa387fffbe6bf73",
+      "official": true
+    },
+    {
+      "id": "quirks-ios-17-26",
+      "name": "Apple iOS 17–26 兼容规则包",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "rom-quirks",
+      "kind": "rom-quirks",
+      "trustTier": "declarative",
+      "description": "iOS 17–26 信任此电脑弹窗、系统权限弹窗、WDA 与 CoreDevice 隧道注意事项及推荐投屏参数。",
+      "platforms": [
+        "ios"
+      ],
+      "diagnosticTriggers": [
+        "IOS_TRUST_COMPUTER",
+        "WDA_LAUNCH_FAILED",
+        "DDI_MOUNT_FAILED",
+        "PERMISSION_POPUP"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "ios"
+        ],
+        "brands": [
+          "apple"
+        ],
+        "osVersionPrefix": [
+          "17.",
+          "18.",
+          "19.",
+          "26."
+        ],
+        "priority": 90
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/ios-17-26.json",
+      "repoPath": "device-quirks/ios-17-26.json",
+      "sha256": "ee0203a4696446009cf7766cc724a8b1d89c79a017e8094dd461da3badf4bf19",
+      "official": true
+    },
+    {
+      "id": "rom-compat-doctor",
+      "name": "ROM Compatibility Doctor",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Matches domestic Android ROM, HarmonyOS NEXT, and iOS compatibility profiles, detects blocking system dialogs in the live UI tree, and fixes them with one click.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "INSTALL_CONFIRM_POPUP",
+        "USB_INSTALL_BLOCKED",
+        "PERMISSION_POPUP",
+        "ROM_COMPAT_ISSUE",
+        "BLACK_SCREEN",
+        "TOUCH_INJECT_DENIED"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android",
+          "ios",
+          "harmonyos"
+        ],
+        "brands": [
+          "xiaomi",
+          "redmi",
+          "poco",
+          "huawei",
+          "honor",
+          "oppo",
+          "oneplus",
+          "realme",
+          "vivo",
+          "iqoo"
+        ],
+        "priority": 85
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/rom-compat-doctor/plugin.json",
+      "repoPath": "plugins/rom-compat-doctor",
+      "sha256": "e30d17ae1feb6ec07b427714cafaa2469219f805b3acc1defe3153dce12cbbff",
+      "official": true
+    },
+    {
+      "id": "popup-guard",
+      "name": "Popup & System Dialog Guard",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Detects common system permission, install, privacy policy, and splash ad popups from the live UI tree and dismisses them with one click.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "POPUP_BLOCKING",
+        "INSTALL_CONFIRM_POPUP",
+        "PERMISSION_POPUP",
+        "ELEMENT_NOT_FOUND"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/popup-guard/plugin.json",
+      "repoPath": "plugins/popup-guard",
+      "sha256": "5b507bb8a2876ab63812b0ee3c875bd6fc2357b49d239055dd0b9eacda083905",
+      "official": true
+    },
+    {
+      "id": "ios-harmony-bridge-helper",
+      "name": "Cross-Platform Locator & Bridge Helper",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Audits cross-platform element locator stability across Android, iOS, and HarmonyOS NEXT, flags fragile XPath-only controls, and provides copy-ready iOS 17-26 and HarmonyOS hdc troubleshooting commands.",
+      "platforms": [
+        "ios",
+        "harmonyos",
+        "android"
+      ],
+      "diagnosticTriggers": [
+        "WDA_LAUNCH_FAILED",
+        "DDI_MOUNT_FAILED",
+        "HDC_CONNECT_FAILED",
+        "IOS_TUNNEL_ERROR",
+        "HARMONY_BRIDGE_ERROR",
+        "CROSS_PLATFORM_LOCATOR"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "ios",
+          "harmonyos"
+        ],
+        "priority": 80
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/ios-harmony-bridge-helper/plugin.json",
+      "repoPath": "plugins/ios-harmony-bridge-helper",
+      "sha256": "fa255f8c9b0c027f8ef284b2f8791a9028675766120e68de0f83f2a9cf7a0e54",
+      "official": true
+    },
+    {
+      "id": "foldable-dpi-guard",
+      "name": "Foldable & DPI Layout Guard",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Audits live UI tree bounds against screen dimensions to detect viewport overflow clipping, notch/status-bar intrusion, gesture nav-bar overlap, and large-font text squeezing.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "LAYOUT_OVERFLOW",
+        "DPI_CLIPPING",
+        "FOLDABLE_UI_ISSUE"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/foldable-dpi-guard/plugin.json",
+      "repoPath": "plugins/foldable-dpi-guard",
+      "sha256": "d32c5786c1c0b542105c731b92988229b0a4508cdb360204dd8482bb1c670cc3",
+      "official": true
+    },
+    {
+      "id": "deeplink-scheme-runner",
+      "name": "DeepLink & Route Compatibility Runner",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Persists team DeepLink, Universal Link, and HarmonyOS Want routes via plugin storage, compares foreground package and UI snapshots before and after navigation, and exports compatibility matrices.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "DEEPLINK_FAILED",
+        "ROUTE_MISMATCH"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/deeplink-scheme-runner/plugin.json",
+      "repoPath": "plugins/deeplink-scheme-runner",
+      "sha256": "3b64806000cef21a90ab1dd9d45a08dcd7ce528a406a0a1441170d31884c8345",
+      "official": true
+    },
+    {
+      "id": "perf-thermal-guard",
+      "name": "Device Health & Long-Run Compatibility Guard",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Displays live device platform, OS version, resolution, and health state with a pre-flight checklist for long-running and concurrent compatibility runs, and generates standardized baseline Markdown.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "THERMAL_ALERT",
+        "HIGH_TEMP",
+        "LONG_RUN_STABILITY"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/perf-thermal-guard/plugin.json",
+      "repoPath": "plugins/perf-thermal-guard",
+      "sha256": "e469808131d92288a8175924d5cc038e962e0bf30ba553313a413e4eaa7fe0aa",
+      "official": true
+    },
+    {
+      "id": "i18n-inspector",
+      "name": "i18n Copy & Truncation Inspector",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Audits live UI hierarchy text nodes for untranslated i18n keys, locale expansion overflow, and bounding-box truncation risks.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "I18N_MISSING_KEY",
+        "TEXT_TRUNCATION"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/i18n-inspector/plugin.json",
+      "repoPath": "plugins/i18n-inspector",
+      "sha256": "224193dea392782ca59ee3838d88638a2c9847efc89ee43e2087bfd6a193aba5",
+      "official": true
+    },
+    {
+      "id": "a11y-touch-auditor",
+      "name": "Accessibility & Touch Target Auditor",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Audits live UI hierarchy for undersized touch targets (<44px logical), missing accessibility labels on clickable icons, deep nesting, and overlapping bounds.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "A11Y_MISSING_LABEL",
+        "SMALL_TOUCH_TARGET"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/a11y-touch-auditor/plugin.json",
+      "repoPath": "plugins/a11y-touch-auditor",
+      "sha256": "ddab7e4efeeb92beff33dfe23095a8e019f3015e802a59604d6b9f5a8a290809",
+      "official": true
+    },
+    {
+      "id": "api-error-radar",
+      "name": "API Error & Slow Request Radar",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Monitors captured device network requests, highlights 4xx/5xx API failures and slow requests above a configurable threshold, and exports cURL or Markdown bug summaries.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "API_HTTP_ERROR",
+        "SLOW_REQUEST",
+        "NETWORK_ERROR"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/api-error-radar/plugin.json",
+      "repoPath": "plugins/api-error-radar",
+      "sha256": "b3b1678179078b5d3c51b9b0ce37787757d45cbc44f1d88c97ef8429db5d187a",
+      "official": true
+    },
+    {
+      "id": "device-quirk-collector",
+      "name": "Device Quirk & Rule Draft Collector",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "studio-panel",
+      "kind": "ui-panel",
+      "trustTier": "sandbox",
+      "description": "Collects active device metadata, screen resolution, foreground package, and clickable button signatures to assemble a standard device-quirks JSON rule draft.",
+      "platforms": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "diagnosticTriggers": [
+        "UNKNOWN_ROM_QUIRK",
+        "POPUP_BLOCKING",
+        "UNSUPPORTED_DEVICE"
+      ],
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/plugins/device-quirk-collector/plugin.json",
+      "repoPath": "plugins/device-quirk-collector",
+      "sha256": "acdc2226b40d03326eac8a239c4d1672013a7b6e7739b6faca3c23ddcbf819ae",
+      "official": true
+    }
+  ]
+}

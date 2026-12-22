@@ -1,6 +1,6 @@
 # API、CLI 与二进制通信协议参考
 
-面向自动化脚本、CI 集成与内部平台对接的 `v1.3.1` 精简技术速查手册。
+面向自动化脚本、CI 集成与内部平台对接的 `v1.4.0` 精简技术速查手册。
 
 ---
 
@@ -30,7 +30,8 @@
 | `GET` / `PATCH` | `/api/v1/devices`（`/{serial}`） | 列出设备或修改备注名称 |
 | `GET` / `POST` | `/api/v1/devices/{serial}/preview` | 读取或刷新设备实时缩略图 |
 | `GET` / `POST` / `DELETE` | `/api/v1/devices/{serial}/apps`（`/install`、`/{pkg}/launch`、`/{pkg}/stop`、`/{pkg}`） | 查询、安装（`.apk`/`.ipa`/`.hap`）、启停与卸载应用 |
-| `POST` | `/api/v1/devices/{serial}/files` | 上传测试文件至设备下载目录 |
+| `GET` / `POST` | `/api/v1/devices/{serial}/files`（`/list`、`/pull`） | 真机文件管理——浏览设备目录、上传测试文件与下载设备文件 |
+| `GET` / `PUT` | `/api/v1/devices/{serial}/driver` | 查询或配置单台设备的 `ATDP v1` 外部驱动能力槽覆盖（`capabilityOverrides` / `capability` + `driverId`） |
 | `GET` | `/api/v1/devices/{serial}/ui-hierarchy` | 获取多平台统一 UI 控件树 |
 | `GET` | `/api/v1/devices/{serial}/logcat` · `/shell` · `/webview/cdp` | **[WS]** 实时日志（`logcat`/`hilog`）、Shell 终端与 WebView CDP |
 | `POST` | `/api/v1/devices/{serial}/ios/wda/launch` | macOS 本机一键托管启动 iOS WDA |
@@ -58,13 +59,21 @@
 | `POST` | `/api/v1/webhooks/suites/{id}/trigger` | CI/CD Webhook 触发入口 |
 | `GET` / `PUT` | `/api/v1/ai/config` | 配置自带模型或企业内网大模型网关 |
 | `POST` | `/api/v1/ai/generate-case` · `/generate-mock` · `/diagnose-logs` | AI 生成用例、自然语言 Mock 与日志诊断 |
+| `POST` | `/api/v1/ai/diagnose-error` | 全站三层人话报错诊断 + 联合寻插件（同步返回 `recommendedPlugins` 与 `pluginCreationGuide`） |
 | `GET` / `POST` | `/api/v1/harness/sessions`（`/presets`、`/{id}/events`、`/steer`、`/export-case`） | AI 工作台会话控制与 YAML 导出 |
 | `GET` / `POST` / `DELETE` | `/api/v1/visual/baselines`（`/{id}`、`/compare`、`/{id}/approve`、`/diffs`） | 视觉回归基线管理、纯 Go 热力图比对与一键批准更新 |
 | `GET` / `POST` / `PUT` / `DELETE` | `/api/v1/alerts/channels`（`/{id}`、`/{id}/test`、`/deliveries`） | 飞书 / 钉钉 / 企业微信 / Slack / Webhook 告警通道与投递审计 |
 | `GET` / `POST` / `PUT` / `DELETE` | `/api/v1/patrols`（`/{id}`、`/{id}/trigger`、`/{id}/runs`、`/cron-preview`） | 定时 Cron 巡检管理、即时触发与执行记录 |
-| `POST` | `/api/v1/mcp` | Streamable HTTP MCP JSON-RPC 2.0 端点（`?profile=readonly\|standard\|full`，12/32/34 个内置工具） |
-| `GET` / `PUT` / `POST` / `DELETE` | `/api/v1/mcp/profile` · `/mcp/connectors` · `/plugins` | 管理 MCP 权限档位、外部连接器与沙箱插件 |
-| `GET` / `POST` | `/api/v1/skills`（`/import-md`、`/{id}/export-md`、`/{id}/fork`） | 管理双栖 `SKILL.md` 技能模板、Markdown 导入导出与团队派生 |
+| `POST` | `/api/v1/mcp` | Streamable HTTP MCP JSON-RPC 2.0 端点（`?profile=readonly\|standard\|full`，**14 / 35 / 37** 个内置工具） |
+| `GET` / `PUT` / `POST` / `DELETE` | `/api/v1/mcp/profile` · `/mcp/connectors` · `/plugins`（`/reload`） | 管理 MCP 权限档位、外部连接器与本地/工作区插件 |
+| `GET` | `/api/v1/plugins/marketplace` | 浏览 100% 离线内置的 18 项开源市场目录（`?category=&refresh=true&registryUrl=`） |
+| `GET` | `/api/v1/plugins/recommend` | 按故障码/消息/平台/品牌推荐匹配插件或驱动并返回 `creationGuide`（`?errorCode=&message=&platform=&brand=&model=`） |
+| `POST` | `/api/v1/plugins/import-archive` | 离线导入 `.atplugin`/`.zip` 扩展包（`multipart/form-data` 字段 `file`/`archive` 或裸 `application/zip`，自动路由驱动至 `<dataDir>/drivers/`） |
+| `GET` | `/api/v1/drivers` | 列出 `<dataDir>/drivers/` 下已发现的 `ATDP v1` 外部驱动、SHA-256 摘要与四态信任状态 |
+| `POST` | `/api/v1/drivers/{id}/trust` | 授予或吊销 `ATDP v1` 外部驱动的显式 SHA-256 信任（`{"trusted":true,"sha256":"...","note":"..."}` 或 `{"revoke":true}`） |
+| `GET` | `/api/v1/quirks` · `/api/v1/quirks/match` | 查看已加载的 `device-quirks` 规则包或按 `?platform=&brand=&model=&os=` 匹配机型兼容规则 |
+| `POST` | `/api/v1/quirks/reload` | 热重载本地 `<dataDir>/quirks/` 规则覆盖，或通过 `{"syncUrl":"https://..."}` 按需安全同步规则包 |
+| `GET` / `POST` | `/api/v1/skills`（`/import-md`、`/{id}/export-md`、`/{id}/fork`） | 管理 12+ 套双栖 `SKILL.md` 技能模板、Markdown 导入导出与团队派生 |
 | `POST` | `/api/v1/embed/tokens` | 签发短期作用域 `at_emb_...` 令牌用于系统无缝嵌入（整站与单页无框模式） |
 
 ### Enterprise 企业旗舰版（`AERO1` 集群许可）
@@ -87,6 +96,14 @@
 | **`mcp`** | `aerotest mcp [--server URL] [--token TOK] [--workspace WS]` *（stdio JSON-RPC 代理）* |
 | **`mcp install`** | `aerotest mcp install --client cursor\|claude-code\|claude-desktop\|trae\|antigravity\|print [--scope user\|project] [--dry-run] [--uninstall]` |
 | **`connect`** | `aerotest connect <serial> [--target auto\|adb\|ios_wda\|harmony_hdc] [--port 0]` *（透明远程真机隧道）* |
+| **`plugin list`** | `aerotest plugin list [--category <cat>] [--drivers] [--offline] [--json]` *（列出已安装插件与 `ATDP v1` 外部设备驱动）* |
+| **`plugin search`** | `aerotest plugin search [query] [--category <cat>] [--refresh] [--registry-url URL] [--offline] [--json]` *（搜索开源插件市场）* |
+| **`plugin recommend`** | `aerotest plugin recommend [--error-code CODE] [--message MSG] [--platform P] [--brand B] [--offline] [--json]` *（按报错码或机型推荐插件/驱动）* |
+| **`plugin trust`** | `aerotest plugin trust <driver-id> [--revoke] [--sha256 HEX] [--note TEXT]` *（授予或吊销 `ATDP v1` 驱动的 SHA-256 信任）* |
+| **`plugin reload`** | `aerotest plugin reload [--json]` *（热重载 AeroTest Server 本地磁盘插件）* |
+| **`auth reset-password`** | `aerotest auth reset-password --user <username> [--password-stdin \| --password PWD] [--data-dir DIR] [--db PATH]` *（直接操作本地 SQLite 应急重置账号密码并吊销旧会话）* |
+| **`upgrade`** | `aerotest upgrade` *（SHA-256 校验与镜像加速的一键原地原子自更新）* |
+| **`aerotest-agent --data-dir`** | `aerotest-agent --data-dir <dir> ...` *（指定副节点/集群节点数据目录以加载 `<dataDir>/drivers/` `ATDP v1` 外部驱动与 `trusted-drivers.json`，支持环境变量 `AEROTEST_DATA_DIR`）* |
 
 ---
 

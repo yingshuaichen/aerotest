@@ -16,7 +16,7 @@ import { withBase } from 'vitepress'
     <div class="at-container at-container-hero at-hero">
       <div class="at-hero-badge">
         <span class="at-hero-dot"></span>
-        <span>AEROTEST v1.3.1 · ANDROID · iOS · HARMONYOS NEXT · 100% 纯离线零遥测</span>
+        <span>AEROTEST v1.4.0 · ANDROID · iOS · HARMONYOS NEXT · 100% 纯离线零遥测</span>
       </div>
       <h1 class="at-hero-title">AI 时代的移动真机验证基础设施</h1>
       <p class="at-hero-tagline">
@@ -65,8 +65,8 @@ aerotest up</code></pre>
       <div class="at-downloads-grid">
         <div class="at-dl-card">
           <div class="at-dl-head">
-            <h3>原生桌面客户端安装包（v1.3.1 · 双击即用）</h3>
-            <a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
+            <h3>原生桌面客户端安装包（v1.4.0 · 双击即用）</h3>
+            <a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
           </div>
           <div class="at-dl-table-wrap">
             <table class="at-dl-table">
@@ -74,18 +74,18 @@ aerotest up</code></pre>
                 <tr><th>平台架构</th><th>直链下载</th></tr>
               </thead>
               <tbody>
-                <tr><td>macOS Apple Silicon (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-arm64.dmg">mac-arm64.dmg</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-arm64.zip">.zip</a></td></tr>
-                <tr><td>macOS Intel (<code>x64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-x64.dmg">mac-x64.dmg</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-x64.zip">.zip</a></td></tr>
-                <tr><td>Windows (<code>x64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-win-x64.exe">win-x64.exe</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-win-x64.zip">.zip</a></td></tr>
-                <tr><td>Linux (<code>x86_64</code> / <code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-linux-x86_64.AppImage">linux-x86_64.AppImage</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-linux-amd64.deb">.deb</a></td></tr>
+                <tr><td>macOS Apple Silicon (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-arm64.dmg">mac-arm64.dmg</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-arm64.zip">.zip</a></td></tr>
+                <tr><td>macOS Intel (<code>x64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-x64.dmg">mac-x64.dmg</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-x64.zip">.zip</a></td></tr>
+                <tr><td>Windows (<code>x64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-win-x64.exe">win-x64.exe</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-win-x64.zip">.zip</a></td></tr>
+                <tr><td>Linux (<code>x86_64</code> / <code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-linux-x86_64.AppImage">linux-x86_64.AppImage</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-linux-amd64.deb">.deb</a></td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="at-dl-card">
           <div class="at-dl-head">
-            <h3>6 平台单文件二进制（v1.3.1 · 服务器 / CI）</h3>
-            <a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
+            <h3>6 平台单文件二进制（v1.4.0 · 服务器 / CI）</h3>
+            <a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
           </div>
           <div class="at-dl-table-wrap">
             <table class="at-dl-table">
@@ -93,12 +93,12 @@ aerotest up</code></pre>
                 <tr><th>平台架构</th><th>二进制压缩包</th></tr>
               </thead>
               <tbody>
-                <tr><td>macOS Apple Silicon (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-darwin-arm64.tar.gz">aerotest-v1.3.1-darwin-arm64.tar.gz</a></td></tr>
-                <tr><td>macOS Intel (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-darwin-amd64.tar.gz">aerotest-v1.3.1-darwin-amd64.tar.gz</a></td></tr>
-                <tr><td>Linux (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-linux-amd64.tar.gz">aerotest-v1.3.1-linux-amd64.tar.gz</a></td></tr>
-                <tr><td>Linux (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-linux-arm64.tar.gz">aerotest-v1.3.1-linux-arm64.tar.gz</a></td></tr>
-                <tr><td>Windows x64 (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-windows-amd64.zip">aerotest-v1.3.1-windows-amd64.zip</a></td></tr>
-                <tr><td>Windows ARM64 (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-windows-arm64.zip">aerotest-v1.3.1-windows-arm64.zip</a></td></tr>
+                <tr><td>macOS Apple Silicon (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-darwin-arm64.tar.gz">aerotest-v1.4.0-darwin-arm64.tar.gz</a></td></tr>
+                <tr><td>macOS Intel (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-darwin-amd64.tar.gz">aerotest-v1.4.0-darwin-amd64.tar.gz</a></td></tr>
+                <tr><td>Linux (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-linux-amd64.tar.gz">aerotest-v1.4.0-linux-amd64.tar.gz</a></td></tr>
+                <tr><td>Linux (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-linux-arm64.tar.gz">aerotest-v1.4.0-linux-arm64.tar.gz</a></td></tr>
+                <tr><td>Windows x64 (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-windows-amd64.zip">aerotest-v1.4.0-windows-amd64.zip</a></td></tr>
+                <tr><td>Windows ARM64 (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-windows-arm64.zip">aerotest-v1.4.0-windows-arm64.zip</a></td></tr>
               </tbody>
             </table>
           </div>
@@ -188,7 +188,7 @@ aerotest devices --json</code></pre>
         </article>
       </div>
       <div class="at-section-footer">
-        <a class="at-inline-link" :href="withBase('/zh/guide/mcp-server')">查看 34 个内置 MCP 工具、三档权限门禁与 12 套双栖 Skill →</a>
+        <a class="at-inline-link" :href="withBase('/zh/guide/mcp-server')">查看 37 个内置 MCP 工具（默认 standard 35 个）、三档权限门禁与 12 套双栖 Skill →</a>
       </div>
     </div>
   </section>
@@ -229,7 +229,7 @@ aerotest devices --json</code></pre>
           <span class="at-card-index">04 / 单二进制 × 开放生态</span>
           <h3>极致轻量单二进制 × 生态开放共建</h3>
           <p>
-            零外部运行环境与数据库依赖，单文件即起；核心引擎稳定演进，外围 TypeScript 插件 SDK、10 款官方插件、12 套双栖 <code>SKILL.md</code> 与 5 份机型兼容规则包全面 MIT 开源。
+            零外部运行环境与数据库依赖，单文件即起；核心引擎稳定演进，外围 <strong>5 大插件场景分类</strong>、<code>ATDP v1</code> 开源设备驱动与三语言 SDK、10 款官方沙箱面板、12 套双栖 <code>SKILL.md</code> 与 5 份机型兼容规则包全面 MIT 开源。
           </p>
         </article>
       </div>
@@ -259,8 +259,8 @@ aerotest devices --json</code></pre>
               统一纳管 Android、iOS 与 HarmonyOS NEXT 物理真机，提供亚 40ms 流畅远控、任意多机实时同步墙与零 Root 深度诊断。
             </p>
             <ul class="at-showcase-points">
-              <li><strong>全平台真机即插即用</strong>：原生覆盖 Android（4.4–15+）、iOS（含 iOS 17–26 原生会话与模拟器，macOS 内置 WDA 一键托管）与 HarmonyOS NEXT，内置 6 态断连自愈看门狗与画布内异常引导。</li>
-              <li><strong>亚 40ms 流畅远控与文件/媒体管理</strong>：60fps 多标签无感流池，支持<strong>截图与录屏持久化保存及分享</strong>、真机文件管理传输、多机并发装包（<code>.apk</code> / <code>.ipa</code> / <code>.hap</code>）与远程隧道直连。</li>
+              <li><strong>全平台真机即插即用</strong>：原生覆盖 Android（4.4–15+）、iOS（含 <strong>iOS 17–26 原生会话与 Xcode 模拟器</strong>，macOS 内置 WDA 一键托管）与 HarmonyOS NEXT，内置 6 态断连自愈看门狗与画布内异常引导。</li>
+              <li><strong>亚 40ms 流畅远控、文件管理与流池协调</strong>：<strong>多标签无感流池与多观看者控制权平滑协调</strong>，支持截图与录屏持久化保存及分享、<strong>真机文件管理面板</strong>（浏览/上传/下载）、带装包期弹窗守卫的多机并发装包（<code>.apk</code> / <code>.ipa</code> / <code>.hap</code>）与远程隧道直连。</li>
               <li><strong>任意多机实时墙与 1 控 N 同步协同</strong>：支持 <strong>2 / 3 / 4 列自由切换</strong>，操控一台主机即可让其余从机按语义同步响应，任意设备崩溃或接口 <code>5xx</code> 立即红框脉冲预警。</li>
               <li><strong>同源内置深度诊断实验室</strong>：无需 Root 实时联动 CPU / 内存 / FPS / 电池温度曲线、Android USB 零配抓包、自然语言改 Mock、6 档出海弱网与一键脱敏故障取证包。</li>
             </ul>
@@ -300,17 +300,19 @@ aerotest devices --json</code></pre>
         <div class="at-showcase-item">
           <div class="at-showcase-copy">
             <div class="at-showcase-kicker">03 · OPEN PLUGIN &amp; SKILL ECOSYSTEM</div>
-            <h3>开放插件、双栖技能与机型规则生态</h3>
+            <h3>开放插件市场、ATDP v1 设备驱动与双栖技能生态</h3>
             <p class="at-showcase-lead">
-              围绕轻量插件 SDK、10 款官方插件、12 套双栖技能与 5 份开源机型兼容规则包，让团队 10 分钟扩展专属能力。
+              围绕 5 大插件场景分类与三层信任安全链，通过 <code>registry.json</code> 开放 18 项官方 MIT 生态项目（3 款 <code>ATDP v1</code> 设备驱动 + 5 份 ROM 规则包 + 10 款沙箱面板）与 12 套双栖技能。
             </p>
             <ul class="at-showcase-points">
-              <li><strong>UI 扩展插件（第 3 栏沙箱槽）</strong>：轻量 TypeScript 插件 SDK + 10 款开箱即用 MIT 插件（多语种走查 <code>i18n-inspector</code>、弹窗清理、折叠屏审计、接口异常雷达等），放入 <code>~/.aerotest/plugins/</code> 自动加载。</li>
-              <li><strong>双栖 Skill 技能库与外部 AI 编程直连</strong>：12 套官方 <code>SKILL.md</code> 对内沉淀团队巡检标准，对外一键赋能 Cursor / Claude Code / Codex / Trae / Antigravity 操控真机。</li>
-              <li><strong>开源机型兼容规则库（热加载）</strong>：覆盖小米、华为/荣耀、OPPO/vivo、HarmonyOS NEXT 与 iOS 17–26，支持本机 <code>~/.aerotest/quirks/</code> 离线热覆盖。</li>
+              <li><strong><code>ATDP v1</code> 开源设备驱动市场与三语言 SDK</strong>：首批开源 <code>driver-android-mjpeg-fallback</code>（黑屏/禁硬件编码兜底）、<code>driver-unity-poco</code>（Unity 游戏控件树）与 <code>driver-python-starter</code>（30 分钟接入非标硬件），附 Go/Python/TS 零依赖 SDK、故障诊断卡自动寻插件，以及暂无现成插件时一键复制 AI 写插件提示词与草稿创建闭环。</li>
+              <li><strong>UI 扩展面板（第 3 栏沙箱槽）</strong>：轻量 TypeScript 插件 SDK + 10 款开箱即用 MIT 面板（多语种走查 <code>i18n-inspector</code>、弹窗清理、折叠屏审计、接口异常雷达等），支持开源市场实时搜索与离线 <code>.atplugin</code>/<code>.zip</code> 拖拽导入。</li>
+              <li><strong>双栖 Skill 技能库与开源机型兼容规则库</strong>：12 套官方 <code>SKILL.md</code> 对内沉淀巡检标准、对外赋能 AI 编程工具；5 份 ROM 规则包支持 <code>&lt;dataDir&gt;/quirks/</code> 离线热加载。</li>
               <li><strong>系统无缝嵌入企业门户</strong>：支持整站与单页无框双模嵌入（<code>layout=full</code> / <code>chromeless</code>）及短效作用域令牌，轻松接入研发门户与 CI 看板。</li>
             </ul>
-            <a class="at-inline-link" :href="withBase('/zh/guide/plugins-and-harness')">了解插件 SDK 与系统无缝嵌入 →</a>
+            <a class="at-inline-link" :href="withBase('/zh/guide/plugins-and-harness')">了解插件生态与系统嵌入 →</a>
+            &nbsp;&nbsp;·&nbsp;&nbsp;
+            <a class="at-inline-link" :href="withBase('/zh/guide/plugin-authoring')">插件与驱动开发实战指南 →</a>
             &nbsp;&nbsp;·&nbsp;&nbsp;
             <a class="at-inline-link" :href="withBase('/zh/guide/mcp-server')">了解 CLI、MCP 与双栖 Skill →</a>
           </div>
@@ -331,7 +333,7 @@ aerotest devices --json</code></pre>
             <ul class="at-showcase-points">
               <li><strong>真机自然操作，自动录制 15+ 类事件与断言</strong>：在实时 60fps 真机画面上自然点击即可生成语义化 YAML，自动升级 <code>launchApp</code>、聚合连续输入、支持拖拽排序与一键断言。</li>
               <li><strong>元素库优先复用与一键批量入库</strong>：录制期优先检索项目页面库与元素库（命中即标复用徽标），新控件自动裁切快照缩略图并支持一键批量归档。</li>
-              <li><strong>确定性双模回放（三级容错，零 CGo/OpenCV）</strong>：单机或跨多机矩阵并发执行，依次走通<strong>结构化定位 → 纯 Go 元素快照图像兜底 → AI 自愈</strong>。</li>
+              <li><strong>确定性双模回放（三级容错 + <code>device-quirks</code> 自动消弹窗重试）</strong>：单机或跨多机矩阵并发执行，依次走通<strong>结构化定位 → 纯 Go 元素快照图像兜底 → AI 自愈</strong>，步骤失败前自动联动 <code>device-quirks</code> 消除阻塞弹窗并重试。</li>
               <li><strong>一份录制资产赋能批量自动化与发版门禁</strong>：驱动多机并发回归、24/7 Cron 定时巡检、严格三态门禁（<code>通过 / 失败 / 未测</code>）、JUnit 报告、纯 Go 视觉基线与多通道告警。</li>
             </ul>
             <a class="at-inline-link" :href="withBase('/zh/guide/automation-ai')">了解脚本录制、双模回放与 CI 门禁 →</a>
@@ -426,10 +428,10 @@ aerotest devices --json</code></pre>
             面向敏捷研发与测试团队的局域网共享真机池与自动化发版门禁。
           </p>
           <ul class="at-edition-list">
-            <li>局域网多人协作 · 最多 <strong>2 个节点</strong>（如主控机 + 1 台 Mac 副节点接入 iOS 真机）· 总计最多 <strong>15 台</strong>在线真机</li>
-            <li>解锁 Cron 定时巡检、告警/高级推送、三态发版门禁与团队共享模型/Skill 库</li>
-            <li>支持媒体与报告团队分享链接、内网整站与单页无框双模嵌入</li>
-            <li>电池超温自动暂停巡检，支持内置一键 14 天免费试用</li>
+            <li><strong>局域网一人部署，无限团队成员账号浏览器直连</strong>（<code>admin</code> / <code>member</code>，支持停用即时踢下线与 <code>aerotest auth reset-password</code> 应急重置）</li>
+            <li>最多 <strong>2 个节点</strong>（如主控机 + 1 台 Mac 副节点接入 iOS 真机）· 总计最多 <strong>15 台</strong>在线真机</li>
+            <li>解锁 Cron 定时巡检、告警/高级推送、三态发版门禁、团队分享链接与内网无框双模嵌入</li>
+            <li>电池超温自动暂停巡检，支持工作台内置一键 14 天免费试用</li>
           </ul>
         </article>
         <article class="at-edition-card">
@@ -449,7 +451,7 @@ aerotest devices --json</code></pre>
         </article>
       </div>
       <div class="at-editions-note">
-        <strong>MIT 开放生态：</strong>TypeScript 插件 SDK、10 款官方插件、12 套双栖 <code>SKILL.md</code>、5 份机型兼容规则包与 CI/嵌入示例全部开源于
+        <strong>MIT 开放生态：</strong><code>ATDP v1</code> 开源设备驱动与三语言 SDK、TypeScript 插件 SDK、18 项官方市场索引（<code>registry.json</code>）、12 套双栖 <code>SKILL.md</code> 与 CI/嵌入示例全部开源于
         <a href="https://github.com/yingshuaichen/aerotest" target="_blank" rel="noreferrer">github.com/yingshuaichen/aerotest</a>。
         查看完整对比请阅读 <a :href="withBase('/zh/guide/enterprise-ha')">版本体系与企业高可用</a>，商业咨询请联系
         <a href="mailto:chenyingshuaieric@gmail.com">chenyingshuaieric@gmail.com</a>。

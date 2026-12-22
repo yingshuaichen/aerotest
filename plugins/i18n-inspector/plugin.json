@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
   "description": "Audits live UI hierarchy text nodes for untranslated i18n keys, locale expansion overflow, and bounding-box truncation risks.",
   "enabled": true,
   "exposeToMcp": false,

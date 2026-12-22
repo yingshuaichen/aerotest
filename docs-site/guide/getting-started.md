@@ -22,10 +22,10 @@ Download the installer for your OS and launch AeroTest Desktop directly — zero
 
 | Platform | Primary Installer | Portable / Linux Package | Checksum |
 | :--- | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.3.1-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-arm64.dmg) | [AeroTest-Desktop-1.3.1-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.3.1-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-x64.dmg) | [AeroTest-Desktop-1.3.1-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Windows (`x64`)** | [AeroTest-Desktop-1.3.1-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-win-x64.exe) | [AeroTest-Desktop-1.3.1-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.3.1-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-linux-x86_64.AppImage) | [AeroTest-Desktop-1.3.1-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/AeroTest-Desktop-1.3.1-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.4.0-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-arm64.dmg) | [AeroTest-Desktop-1.4.0-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.4.0-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-x64.dmg) | [AeroTest-Desktop-1.4.0-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Windows (`x64`)** | [AeroTest-Desktop-1.4.0-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-win-x64.exe) | [AeroTest-Desktop-1.4.0-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.4.0-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-linux-x86_64.AppImage) | [AeroTest-Desktop-1.4.0-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/AeroTest-Desktop-1.4.0-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
 
 > Note: `.zip` is a portable archive (unzip and run, no installer required); `AppImage` is a universal single-file Linux format (mark executable and double-click to run); `.deb` is the standard Debian/Ubuntu system package.
 
@@ -62,16 +62,16 @@ npx --registry=https://registry.npmmirror.com aerotest@latest up
 
 ## Other Deployment Options (Standalone Binary / Docker)
 
-### 6-Platform Single-File Binaries (`v1.3.1`)
+### 6-Platform Single-File Binaries (`v1.4.0`)
 
 | Platform | Binary Archive | Checksum |
 | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.3.1-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **macOS Intel (`amd64`)** | [aerotest-v1.3.1-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Linux (`amd64`)** | [aerotest-v1.3.1-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Linux (`arm64`)** | [aerotest-v1.3.1-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Windows x64 (`amd64`)** | [aerotest-v1.3.1-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
-| **Windows ARM64 (`arm64`)** | [aerotest-v1.3.1-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/aerotest-v1.3.1-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.3.1/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.4.0-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **macOS Intel (`amd64`)** | [aerotest-v1.4.0-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Linux (`amd64`)** | [aerotest-v1.4.0-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Linux (`arm64`)** | [aerotest-v1.4.0-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Windows x64 (`amd64`)** | [aerotest-v1.4.0-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
+| **Windows ARM64 (`arm64`)** | [aerotest-v1.4.0-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/aerotest-v1.4.0-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.4.0/SHA256SUMS.txt) |
 
 ### Docker Container *(Linux Lab Hosts · `amd64` / `arm64`)*
 
@@ -80,7 +80,7 @@ docker run -d \
   --name aerotest \
   -p 8080:8080 \
   -v aerotest-data:/data \
-  ghcr.io/yingshuaichen/aerotest:v1.3.1
+  ghcr.io/yingshuaichen/aerotest:v1.4.0
 ```
 
 > All release installers, binaries, and `SHA256SUMS.txt` are published on [GitHub Releases](https://github.com/yingshuaichen/aerotest/releases).
@@ -92,9 +92,26 @@ docker run -d \
 When `aerotest up` starts (or when you launch AeroTest Desktop):
 
 1. **Auto-Open Studio & Language Switch**: `aerotest up` automatically opens **`http://127.0.0.1:8080`** in your browser (use `--no-open` to disable). `Personal` mode binds safely to loopback without requiring a login screen. The UI defaults to **Simplified Chinese** and supports **1-click switching to English** in the top-right header at any time.
-2. **Plug In Any Phone**: Connect an Android, iOS, or HarmonyOS NEXT device via USB. The studio auto-detects devices, streams at up to 60fps, supports **persistent screenshot & screen-recording capture with 1-click sharing**, offers **2/3/4-column multi-device wall switching**, and displays **in-canvas remote-control anomaly guidance** if USB authorization or streaming needs attention.
+2. **Plug In Any Phone**: Connect an Android, iOS (including iOS 17–26 native sessions & Xcode Simulators), or HarmonyOS NEXT device via USB. The studio auto-detects devices, streams at up to 60fps via **multi-tab seamless stream pooling**, provides a built-in **Device File Manager** (browse/upload/download), supports **persistent screenshot & screen-recording capture with 1-click sharing**, offers **2/3/4-column multi-device wall switching**, and displays **in-canvas remote-control anomaly guidance** if USB authorization or streaming needs attention.
 3. **Instant AI Workbench (Free Fallback + BYOK)**: New installations include a built-in free fallback model quota so you can test natural-language device control immediately, and you can switch to your own OpenAI-compatible key (OpenAI, DeepSeek, Qwen, Gemini, or local **Ollama / vLLM**) anytime.
-4. **LAN Sharing (`Team` / 14-Day Trial)**: Activate the 1-click **14-day Team trial** or apply an `AERO1` license, then start with `--listen 0.0.0.0:8080` to enable LAN collaboration across up to **2 nodes** (e.g., host + 1 Mac worker for iOS devices) and up to **15** online devices total, unlocking Cron patrols, alerts, team share links, and intranet dual-mode embedding.
+4. **Single-Host LAN Deployment with Unlimited Team Member Accounts (`Team` / 14-Day Trial)**: Activate the 1-click **14-day Team trial** or apply an `AERO1` license, then run `aerotest up --listen 0.0.0.0:8080` on **one workstation** so the entire team collaborates directly from their browser.
+
+---
+
+## 2.5 One Host on LAN, Unlimited Team Member Accounts via Browser
+
+Share a rack of office phones across your entire R&D and QA team with zero client installation for teammates and zero external databases:
+
+1. **Listen on your LAN from a single host**: Plug Android, iOS, or HarmonyOS NEXT phones into one host machine (or Mac mini / Linux workstation) and launch:
+   ```bash
+   aerotest up --listen 0.0.0.0:8080
+   ```
+   > On first LAN launch, AeroTest guides you to initialize an admin password; all user accounts, test cases, media artifacts, and reports are stored locally in the built-in single-file SQLite database.
+2. **Create unlimited team member accounts**: Under **Extensions → Team Members (`⌘6`)**, admins can create individual accounts (`admin` or `member` roles, bcrypt-hashed passwords, **no member headcount cap**) for every developer, QA engineer, and PM. Disabling a member **revokes active sessions immediately** (instant kick-offline), and if an admin ever forgets a password, run `aerotest auth reset-password --user admin --password-stdin` locally on the host for an emergency SQLite password reset.
+3. **Zero-install browser access on the LAN**: Teammates simply open **`http://<host-lan-ip>:8080`** in any browser and sign in — no CLI, desktop app, or USB drivers required on their laptops:
+   - Share up to **15** online phones across up to **2 nodes** (e.g., host + 1 Mac worker for iOS devices);
+   - Exclusive device leases prevent two teammates from clicking the same phone simultaneously while supporting 1-click handover;
+   - Unlocks Cron scheduled patrols, ChatOps alerts, team media/report share links, and intranet dual-mode iframe embedding.
 
 ---
 
@@ -135,14 +152,14 @@ aerotest devices --json
 
 ## Studio Navigation Shortcuts
 
-| Shortcut | Workspace | Purpose |
+| Shortcut | Main Nav | Purpose |
 | :--- | :--- | :--- |
-| `⌘1` / `Alt+1` | **Device Matrix** | View Android, iOS & HarmonyOS devices, filter status, run batch ops |
-| `⌘2` / `Alt+2` | **AI Omni-Workbench** | `1:1:1` tri-pane AI control, human takeover, plugin slot |
-| `⌘3` / `Alt+3` | **Remote Studio** | 60fps control, UI inspector, recorder, 1-to-N sync |
-| `⌘4` / `Alt+4` | **4-Stage Test Studio** | YAML authoring with live preview, 3-state suites & reports |
-| `⌘5` / `Alt+5` | **Diagnostics Lab** | Live profiler, capture, natural-language Mock & weak-net |
-| `⌘6` / `Alt+6` | **Extensions & MCP** | Sandboxed plugins, Dual-Habitat skills & MCP profiles |
+| `⌘1` / `Alt+1` | **Devices** | Unified Android, iOS (17–26 & Simulators) & HarmonyOS device hub, status filters, batch ops & adaptive live wall |
+| `⌘2` / `Alt+2` | **AI** | Progressive `1:1:1` AI Omni-Workbench, natural-language driving, 4-state mutex human takeover & 3rd-pane plugin slot |
+| `⌘3` / `Alt+3` | **Remote** | Sub-40ms 60fps remote control, multi-tab stream pooling, UI inspector, Device File Manager, recorder & 1-to-N sync |
+| `⌘4` / `Alt+4` | **Engineering** | 4-Stage Test Engineering Studio — Page & Multi-Mode Element Library, YAML authoring with live preview, 3-state suites, Cron patrols & reports |
+| `⌘5` / `Alt+5` | **Diagnostics** | Live zero-root profiler, HTTP/HTTPS capture, natural-language Mock, weak-network presets & 1-click Bug Forensics |
+| `⌘6` / `Alt+6` | **Extensions** | **Ecosystem core** (Plugin Center across 5 categories + live marketplace search + offline `.atplugin`/`.zip` drag-and-drop + `ATDP v1` driver trust / 12-skill Library / 35-tool default MCP gateway) & **Governance** (Alert Channels / unlimited Team Members / Enterprise Governance) |
 | `⌘K` | **Command Palette** | Jump to any device, preset, or action |
 
 ---

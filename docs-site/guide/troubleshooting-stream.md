@@ -23,7 +23,8 @@ When AeroTest detects an Android `FLAG_SECURE` window, it automatically inspects
 
 Modern browsers (Chrome, Edge, Safari) may pause video decoding when a tab returns from background or loads without a user gesture, leaving bytes flowing while the canvas stays frozen or black.
 
-- **Built-in Black-Screen Watchdog**: The AeroTest frontend continuously monitors decoded frame timestamps. If packets arrive without rendered frames or playback is suspended by the browser, the watchdog automatically resumes playback, rebuilds the decoder cleanly, and requests a fresh IDR keyframe from the server.
+- **Built-in Black-Screen Watchdog & Multi-Tab Stream Pooling**: The AeroTest frontend continuously monitors decoded frame timestamps. If packets arrive without rendered frames or playback is suspended by the browser, the watchdog automatically resumes playback, rebuilds the decoder cleanly, and requests a fresh IDR keyframe from the server. When multiple browser tabs or `Team` members view the same device, **multi-tab seamless stream pooling & multi-viewer control arbitration** share the underlying stream without encoder contention.
+- **Blocked H.264 Encoder on Restricted / Legacy Android ROMs (`driver-android-mjpeg-fallback`)**: If a heavily locked-down or legacy Android ROM outputs black frames even on the home screen (`BLACK_SCREEN` / `H264_ENCODER_FAILED`), the 3-Tier Error Card automatically recommends installing and authorizing the official **`driver-android-mjpeg-fallback`** (`ATDP v1`) driver to take over **only the `stream` capability** via `adb screencap`, while keeping native control, file management, and diagnostics untouched. If no existing plugin matches a custom display protocol, click **AI Auto-Diagnose** to copy a tailored AI driver-authoring prompt or open a prefilled draft in **Extensions (`⌘6`)**.
 - **Quick Manual Checks**:
   1. Click once inside the canvas (satisfies browser user-gesture requirements) or click **Refresh Stream** in the top-right toolbar.
   2. Ensure browser hardware acceleration is enabled (`chrome://settings/system` in Chrome).
@@ -112,5 +113,5 @@ aerotest.internal.example.com {
 | :--- | :--- |
 | **Wi-Fi jitter on the device host** | Connect the machine hosting physical USB devices over **Gigabit Ethernet**; lower bitrate/resolution in the canvas toolbar if needed. |
 | **USB controller saturation** | Limit each USB host controller to 6–8 high-fps streaming devices; expand with PCIe USB cards or distribute across multiple lab nodes. |
-| **Legacy Android 4.4–6.0 devices** | Older chipsets without stable H.264 encoders automatically fall back to a compatible screenshot stream mode. |
-| **Device thermal throttling** | Monitor battery temperature in Device Hub; approaching `42°C` triggers CPU/encoder throttling — improve airflow or enable over-temperature protection. |
+| **Legacy / Restricted Android ROMs** | Older chipsets without stable H.264 encoders automatically fall back to compatible screenshot streaming, or bind **`driver-android-mjpeg-fallback`** (`ATDP v1`) for `stream` via **Extensions (`⌘6`)** / `PUT /api/v1/devices/{serial}/driver`. |
+| **Device thermal throttling** | Monitor battery temperature in **Devices (`⌘1`)**; approaching `42°C` triggers CPU/encoder throttling — improve airflow or enable over-temperature protection. |

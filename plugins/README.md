@@ -49,6 +49,8 @@ plugins/<your-plugin-id>/
 
 ## Local Installation & Hot Reload
 
-1. Copy one or more plugin directories from `plugins/` into `<aerotest-data-dir>/plugins/<plugin-id>/` (e.g. `cp -R plugins/popup-guard ~/.aerotest/plugins/`).
-2. Open AeroTest Studio -> **扩展 / Extensions (`Cmd+6`)** -> click **重新加载本地插件 / Reload Local Plugins** (`reloadDiskPlugins`).
+1. Copy one or more plugin directories from `plugins/` into `<aerotest-data-dir>/plugins/<plugin-id>/` (default `~/.aerotest/data/plugins/`, e.g. `cp -R plugins/popup-guard ~/.aerotest/data/plugins/`), or drag-and-drop a zipped `.atplugin`/`.zip` archive directly into **Extensions → Plugin Center**.
+2. Open AeroTest Studio -> **扩展 / Extensions (`Cmd+6`)** -> click **重新加载本地插件 / Reload Local Plugins** (or run `aerotest plugin reload`).
 3. Toggle the plugin in the 3rd-pane tab switcher during live device debugging (hovering a UI card highlights its live bounds on the device canvas).
+
+> Looking to build your own studio panel, ROM rule pack, or `ATDP v1` device driver? Read the **[Plugin & Driver Authoring Guide](https://yingshuaichen.github.io/aerotest/guide/plugin-authoring)** ([简体中文](https://yingshuaichen.github.io/aerotest/zh/guide/plugin-authoring)).

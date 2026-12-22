@@ -1,16 +1,88 @@
-# Plugins SDK & Seamless System Embedding
+# Plugin Marketplace, ATDP v1 Device Drivers & System Embedding
 
-AeroTest v1.3.1 follows a **Core-Closed, Ecosystem-Open** philosophy built around three ecosystem pillars:
+AeroTest follows a **Core-Closed, Ecosystem-Open** philosophy built around **5 plugin scenario categories**, a **3-tier security & trust chain**, the open **`ATDP v1` Device Driver Protocol**, and **Full/Chromeless system embedding** — so any engineering team can build custom panels, connect non-standard hardware, or embed real phones into internal R&D portals in 10–30 minutes.
 
-1. **UI Extension Plugins (3rd-Pane Sandbox Slot)**: Use the lightweight MIT TypeScript Plugin SDK to build and mount custom panels in 10 minutes — multi-language copy audits, test-data generators, environment switchers, and analytics validators;
-2. **Community-Driven Device & Scenario Evolution**: Grow community plugins, patrol skill templates, and evolving device/ROM compatibility rule packs together under MIT;
-3. **Seamless System Embedding (Full & Chromeless)**: Integrate live device views, the full studio, or test reports directly into your R&D portal, CI dashboard, or issue tracker.
+::: tip Ready to Author Your Own Plugin, Rule Pack, or `ATDP v1` Driver?
+Follow our step-by-step **[Plugin & Driver Authoring Guide](/guide/plugin-authoring)** for complete manifest schemas, 3-language driver SDK tutorials, offline `.atplugin`/`.zip` packaging, and SHA-256 trust workflows.
+:::
 
 ![Sandboxed 3rd-Pane Plugin Slot](/screenshots/05-plugin-sandbox.png)
 
 ---
 
-## 1. TypeScript Plugin SDK (`plugin-runtime.d.ts` & `plugin-client.ts`)
+## 1. Extensions Center Architecture, Five Categories & 3-Tier Security Model
+
+In AeroTest Studio, the **Extensions (`⌘6` / `Alt+6`)** main navigation organizes extensibility and workspace administration into two clear groups:
+
+- **Ecosystem Core (3 Pillars)**:
+  1. **Plugin Center**: 5 marketplace categories, live open-source marketplace search (100% offline built-in catalog + on-demand refresh), offline `.atplugin` / `.zip` drag-and-drop archive import, and `ATDP v1` external driver SHA-256 trust authorization & per-device bindings;
+  2. **Skill Library**: **12** official Dual-Habitat `SKILL.md` workflows with 1-click fork, import/export, and external IDE install;
+  3. **MCP Gateway**: Outbound 3-tier Mobile MCP (**35** default `standard` / **14** `readonly` / **37** `full` built-in tools) plus inbound external MCP connectors.
+- **Governance Group**: **Alert Channels** (Feishu / DingTalk / WeCom / Slack / Webhook), **Team Members** (unlimited `admin` / `member` accounts with instant session revocation on disable & `aerotest auth reset-password` emergency reset), and **Enterprise Governance** (5-tier RBAC, SSO, watermarks, audit logs & license).
+
+In the open ecosystem index [`registry.json`](https://github.com/yingshuaichen/aerotest/blob/main/registry.json), every extension maps cleanly to one of **5 user-facing categories** (`category`) and **3 isolation tiers** (`trustTier`):
+
+| Category (`category`) | Mechanism (`kind`) | Trust Tier (`trustTier`) | Primary Use Case |
+| :--- | :--- | :--- | :--- |
+| **`device-driver`** | `device-driver` | Tier C · `native-process` | External `ATDP v1` child-process drivers taking over one or all capabilities (`discover`, `stream`, `control`, `install`, `ui-tree`, `logs`) for legacy ROMs, Unity/game engines, automotive head-units, or POS terminals |
+| **`rom-quirks`** | `rom-quirks` | Tier A · `declarative` | Pure declarative JSON rules hot-reloaded with zero code execution to dismiss OEM install/permission dialogs and apply recommended stream settings |
+| **`studio-panel`** | `ui-panel` | Tier B · `sandbox` | Zero-build HTML/TS companion panels mounted in the restricted 3rd-pane `iframe` slot for i18n, popup cleanup, foldable layout audits, and API monitoring |
+| **`automation-step`** | `preset-skill` / `automation-step` | Tier A · `declarative` | Reusable composite workflow steps and AI Workbench presets, optionally exposed to MCP |
+| **`integration`** | `webhook-tool` | Tier B · `sandbox` | Outbound test-data seeders, issue-tracker hooks, and CI notification webhooks guarded by SSRF and permission controls |
+
+### Three-Tier Trust Chain & 100% Offline-First Marketplace
+
+1. **Tier A (`declarative`)**: Pure JSON/YAML data with zero code execution — drop into `<dataDir>/quirks/` or `<dataDir>/plugins/` (default `<dataDir>` = `~/.aerotest/data`) to hot-reload immediately.
+2. **Tier B (`sandbox`)**: Companion UI panels run inside a restricted `iframe` (`sandbox="allow-scripts"`) and may only invoke RPC capabilities explicitly declared in `plugin.json` (`device:read`, `ui-tree:read`, `device:act`, etc.).
+3. **Tier C (`native-process`)**: External `ATDP v1` device drivers installed under `<dataDir>/drivers/` execute as isolated child processes communicating strictly over `stdin/stdout` and loopback `127.0.0.1` TCP under a **4-state integrity check**:
+   - `official_verified` (Ed25519 signature + SHA-256 verified)
+   - `user_authorized` (operator reviewed the SHA-256 checksum and recorded explicit approval in `<dataDir>/trusted-drivers.json`)
+   - `untrusted` (discovered on disk but blocked from running until explicitly authorized)
+   - `hash_mismatch` (entrypoint checksum drifted on disk — immediately blocked)
+4. **100% Offline Built-In Catalog + On-Demand Refresh + Offline Archive Import**: AeroTest ships an embedded offline marketplace catalog with zero automatic outbound requests; remote [`registry.json`](https://github.com/yingshuaichen/aerotest/blob/main/registry.json) is fetched only when explicitly refreshed, and air-gapped teams can drag-and-drop `.atplugin` / `.zip` archives directly into **Extensions → Plugin Center** (`POST /api/v1/plugins/import-archive` automatically routes `device-driver` archives to `<dataDir>/drivers/<id>/` and all other categories to `<dataDir>/plugins/<id>/`).
+
+---
+
+## 2. `ATDP v1` Open Device Driver Marketplace & 3-Language SDK
+
+The public [`drivers/`](https://github.com/yingshuaichen/aerotest/tree/main/drivers) directory publishes the **AeroTest Device Driver Protocol v1 (`ATDP v1`)** specification, **3 working MIT reference drivers**, and **zero-dependency SDKs in Python, TypeScript, and Go**:
+
+- **Full Protocol Specification**: [`drivers/ATDP-v1-SPEC.md`](https://github.com/yingshuaichen/aerotest/blob/main/drivers/ATDP-v1-SPEC.md)
+  - **Channel A (Control Plane)**: Line-delimited JSON-RPC 2.0 over `stdin`/`stdout` with 10 standard methods (`handshake`, `discover`, `session.start`, `session.stop`, `session.quality`, `session.keyframe`, `control`, `install_app`, `dump_ui`, `health`); logs go strictly to `stderr`.
+  - **Channel B (Media Data Plane)**: Dedicated local loopback TCP socket (`127.0.0.1:<port>`) carrying `4-byte big-endian FrameLength + exact 12-byte big-endian AeroTest binary frame header (Version=0x01 / FrameType / Flags / TimestampUs) + raw payload` — zero Base64, zero transcoding.
+  - **Per-Capability Takeover**: Drivers can override a single capability (such as `["stream"]` or `["ui-tree"]`) while AeroTest keeps using its built-in engines for everything else, with automatic watchdog recovery and circuit-breaker fallback.
+
+### First 3 Official Open-Source Reference Drivers (MIT)
+
+| Driver ID | Capabilities | Core Use Case | Diagnostic Triggers (`diagnosticTriggers`) |
+| :--- | :--- | :--- | :--- |
+| **[`driver-android-mjpeg-fallback`](https://github.com/yingshuaichen/aerotest/tree/main/drivers/driver-android-mjpeg-fallback)** | `["stream"]` | Rescues legacy or heavily customized Android ROMs where hardware H.264 encoding is blocked or outputs black screens by streaming `adb exec-out screencap -p` frames over ATDP v1 while keeping native control & diagnostics intact | `H264_ENCODER_FAILED`, `BLACK_SCREEN`, `H264_DECODE_ERROR`, `FLAG_SECURE`, `STREAM_DISCONNECTED` |
+| **[`driver-python-starter`](https://github.com/yingshuaichen/aerotest/tree/main/drivers/driver-python-starter)** | `["discover", "stream", "control", "ui-tree"]` | Clean ~130-line zero-dependency Python reference driver implementing all major ATDP v1 capabilities so automotive OEMs, POS vendors, and community contributors can integrate custom hardware in 30 minutes | `DRIVER_NOT_FOUND`, `UNSUPPORTED_DEVICE`, `CUSTOM_PROTOCOL` |
+| **[`driver-unity-poco`](https://github.com/yingshuaichen/aerotest/tree/main/drivers/driver-unity-poco)** | `["ui-tree"]` | Solves empty `SurfaceView` UI dumps in Unity and game-engine apps by querying the device's TCP JSON-RPC UI inspection port (default `5001`) and mapping nodes into AeroTest `UIHierarchyResult` (`#E1..#En` + `snapshotId`) | `EMPTY_UI_TREE`, `UI_TREE_EMPTY`, `GAME_CANVAS_ONLY`, `SURFACEVIEW_NO_NODES`, `UNITY_POCO` |
+
+### Zero-Dependency Driver SDKs ([`drivers/sdk/`](https://github.com/yingshuaichen/aerotest/tree/main/drivers/sdk))
+
+- **Python (stdlib only)**: [`drivers/sdk/atdp_sdk.py`](https://github.com/yingshuaichen/aerotest/blob/main/drivers/sdk/atdp_sdk.py)
+- **TypeScript / Node.js (zero dependencies)**: [`drivers/sdk/atdp_sdk.ts`](https://github.com/yingshuaichen/aerotest/blob/main/drivers/sdk/atdp_sdk.ts)
+- **Go (stdlib single-file reference)**: [`drivers/sdk/atdp_sdk.go`](https://github.com/yingshuaichen/aerotest/blob/main/drivers/sdk/atdp_sdk.go)
+
+### Proactive Diagnostic & AI Joint Plugin-Lookup Closed Loop
+
+Whenever a device hits a known hardware, ROM, or engine anomaly, AeroTest connects the 3-Tier Diagnostic Error Card directly to the marketplace and AI diagnosis (`GET /api/v1/plugins/recommend` & `POST /api/v1/ai/diagnose-error`):
+
+1. **Android black screen / H.264 encoder failure** (`BLACK_SCREEN` / `H264_ENCODER_FAILED`) -> recommends **`driver-android-mjpeg-fallback`** for the `stream` slot;
+2. **Empty UI tree in Unity / game-engine apps** (`EMPTY_UI_TREE` / `SURFACEVIEW_NO_NODES`) -> recommends **`driver-unity-poco`** for the `ui-tree` slot;
+3. **OEM ROM install or permission dialog blocks** (`INSTALL_CONFIRM_POPUP` / `TOUCH_INJECT_DENIED`) -> recommends the matching **`quirks-*`** rule pack or **`rom-compat-doctor`**;
+4. **iOS 17–26 WDA/tunnel or HarmonyOS `hdc` issues** (`WDA_LAUNCH_FAILED` / `HDC_CONNECT_FAILED`) -> recommends **`ios-harmony-bridge-helper`** with copy-ready commands;
+5. **No existing plugin matches yet**: Both the diagnostic card and AI Auto-Diagnosis return a tailored **`pluginCreationGuide`** — letting you **copy an AI plugin-authoring prompt in 1 click** or jump straight into **Extensions → Plugin Center** with a **prefilled plugin draft** to build your own solution alongside the [Plugin & Driver Authoring Guide](/guide/plugin-authoring).
+
+---
+
+## 3. TypeScript Panel SDK & 18-Item Open Marketplace Index
+
+The root [`registry.json`](https://github.com/yingshuaichen/aerotest/blob/main/registry.json) indexes all **18 official MIT-open projects** (**3 `device-driver`** + **5 `rom-quirks`** + **10 `studio-panel`**) with verified SHA-256 digests and diagnostic metadata.
+
+### TypeScript Panel Plugin SDK (`plugin-runtime.d.ts` & `plugin-client.ts`)
 
 Build a sandboxed 3rd-pane `iframe` companion panel in 10 minutes with zero runtime dependencies using the MIT-licensed SDK in [`sdk/`](https://github.com/yingshuaichen/aerotest/tree/main/sdk):
 
@@ -42,11 +114,11 @@ const snapshot = await client.getUISnapshot();
 console.log("Captured nodes:", snapshot.nodes.length);
 ```
 
-### Official Open-Source Plugin Matrix (10 Plugins · MIT)
+### Official Open-Source Studio Panels (10 `studio-panel` · Tier B `sandbox` · MIT)
 
-The public [`plugins/`](https://github.com/yingshuaichen/aerotest/tree/main/plugins) catalog ships **10** zero-build, dual-theme MIT open-source compatibility and quality companion plugins across three pillars:
+The public [`plugins/`](https://github.com/yingshuaichen/aerotest/tree/main/plugins) catalog ships **10** zero-build, dual-theme MIT open-source compatibility and quality panels (all tagged `category: "studio-panel"`, `trustTier: "sandbox"` while preserving `kind: "ui-panel"` for 100% compatibility):
 
-#### Compatibility Repair & Audit (6 Plugins)
+#### Compatibility Repair & Audit (6 Panels)
 
 | Plugin | Name | Core Capability & Best For |
 | :--- | :--- | :--- |
@@ -57,7 +129,7 @@ The public [`plugins/`](https://github.com/yingshuaichen/aerotest/tree/main/plug
 | **[`deeplink-scheme-runner`](https://github.com/yingshuaichen/aerotest/tree/main/plugins/deeplink-scheme-runner)** | Cross-Platform DeepLink & Route Runner | Persists team DeepLink / Universal Link lists via `storage:plugin`, generates standard launch commands across all 3 platforms, compares before/after foreground packages & snapshots, and exports verification tables |
 | **[`perf-thermal-guard`](https://github.com/yingshuaichen/aerotest/tree/main/plugins/perf-thermal-guard)** | Device Health & Soak Compatibility Guard | Displays device platform, OS version, resolution form factor, and health status alongside thermal, wake-lock, DPI, and secure-keyboard soak/concurrency checklists with 1-click baseline Markdown export |
 
-#### Quality & Network Diagnostics (3 Plugins)
+#### Quality & Network Diagnostics (3 Panels)
 
 | Plugin | Name | Core Capability & Best For |
 | :--- | :--- | :--- |
@@ -65,7 +137,7 @@ The public [`plugins/`](https://github.com/yingshuaichen/aerotest/tree/main/plug
 | **[`a11y-touch-auditor`](https://github.com/yingshuaichen/aerotest/tree/main/plugins/a11y-touch-auditor)** | Accessibility & Touch-Target Auditor | Flags undersized clickable targets (`< 44px` logical), missing accessibility labels, overlapping hitboxes, and deep view hierarchies with severity filters and Markdown/JSON export |
 | **[`api-error-radar`](https://github.com/yingshuaichen/aerotest/tree/main/plugins/api-error-radar)** | API Error & Slow Request Radar | Reads live device traffic capture to highlight `4xx/5xx` failures and slow requests (configurable `1500ms` threshold) with 1-click cURL or Markdown bug summary export |
 
-#### Ecosystem & Rule Contribution (1 Plugin)
+#### Ecosystem & Rule Contribution (1 Panel)
 
 | Plugin | Name | Core Capability & Best For |
 | :--- | :--- | :--- |
@@ -76,7 +148,7 @@ The public [`plugins/`](https://github.com/yingshuaichen/aerotest/tree/main/plug
 
 ---
 
-## 2. 12 Official Dual-Habitat `SKILL.md` Workflows & 5 `device-quirks` Rule Packs
+## 4. 12 Official Dual-Habitat `SKILL.md` Workflows & 5 `rom-quirks` Rule Packs
 
 ### 12 Official Dual-Habitat `SKILL.md` Workflows ([`skills/`](https://github.com/yingshuaichen/aerotest/tree/main/skills))
 
@@ -89,16 +161,16 @@ The public [`skills/`](https://github.com/yingshuaichen/aerotest/tree/main/skill
 | **Release Patrol, Fault Tolerance & Flows (4)** | `pre-release-multi-persona-patrol`, `first-screen-popup-cleaner`, `weak-net-502-fault-walkthrough`, `universal-login-env-switch` | Covers multi-device multi-persona pre-release patrols, first-screen ad & permission popup cleanup, weak-network & 502/timeout fault walkthroughs, and parameterized env-switching & `secret: true` redacted login templates |
 | **Crash Forensics & 1-to-N Regression Triage (2)** | `crash-network-root-cause-triage`, `ci-smoke-regression-triage` | Covers millisecond-aligned crash stack & failed API root-cause attribution, and 3-in-1 automated triage for 1-to-N CI regression failures (separating App bugs, backend failures, and ROM quirks) |
 
-### 5 Open Device Compatibility Rule Packs ([`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks))
+### 5 Open Device Compatibility Rule Packs ([`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) · Tier A `declarative`)
 
-Mobile hardware fragmentation is driven by OEM ROM customizations — permission prompts, install confirmation dialogs, display cutouts, and OS quirks. The MIT-open [`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) repository ships **5** declarative compatibility rule packs (covering Xiaomi HyperOS/MIUI, Huawei EMUI/Honor MagicOS, OPPO ColorOS/vivo OriginOS, HarmonyOS NEXT, and iOS 17–26):
+Mobile hardware fragmentation is driven by OEM ROM customizations — permission prompts, install confirmation dialogs, display cutouts, and OS quirks. The MIT-open [`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) repository ships **5** declarative compatibility rule packs (indexed in `registry.json` as `quirks-xiaomi-hyperos`, `quirks-huawei-honor`, `quirks-oppo-vivo`, `quirks-harmonyos-next`, and `quirks-ios-17-26`):
 
-- **Local Hot-Reload (`~/.aerotest/quirks/`)**: Drop custom or updated quirk rules into `~/.aerotest/quirks/` on your machine and AeroTest hot-reloads them immediately — no binary rebuild or release cycle required.
-- **Collect → Verify → PR Community Loop**: When encountering a new handset or OEM dialog, open **`device-quirk-collector`** in the 3rd pane to generate a redacted rule draft, verify it locally in `~/.aerotest/quirks/`, and submit a Pull Request to `yingshuaichen/aerotest` so the entire community benefits.
+- **Local Hot-Reload (`<dataDir>/quirks/`)**: Drop custom or updated quirk rules into `<dataDir>/quirks/` (default `~/.aerotest/data/quirks/`) on your machine and AeroTest hot-reloads them immediately — no binary rebuild or release cycle required, immediately powering automated playback popup auto-dismissal retries and the install-time popup guard.
+- **Collect → Verify → PR Community Loop**: When encountering a new handset or OEM dialog, open **`device-quirk-collector`** in the 3rd pane to generate a redacted rule draft, verify it locally via `POST /api/v1/quirks/reload`, and submit a Pull Request to `yingshuaichen/aerotest` so the entire community benefits. See the [Plugin & Driver Authoring Guide](/guide/plugin-authoring) for full authoring instructions.
 
 ---
 
-## 3. Seamless System Embedding (Full & Chromeless)
+## 5. Seamless System Embedding (Full & Chromeless)
 
 Embed AeroTest cleanly into your internal R&D portal, CI dashboard, or Jira/Feishu ticket viewer in either Full Portal mode or distraction-free Chromeless mode. A working interactive showcase is provided in [`examples/iframe-dual-mode-embed.html`](https://github.com/yingshuaichen/aerotest/blob/main/examples/iframe-dual-mode-embed.html).
 
@@ -106,7 +178,7 @@ Embed AeroTest cleanly into your internal R&D portal, CI dashboard, or Jira/Feis
 
 | Mode | Layout Option | Best For |
 | :--- | :--- | :--- |
-| **Full Portal Mode** | `layout=full` | Embedding the complete AeroTest Studio (Device Matrix, AI Workbench, Diagnostics Lab, Test Projects) inside a company R&D portal tab. |
+| **Full Portal Mode** | `layout=full` | Embedding the complete AeroTest Studio (**Devices / AI / Remote / Engineering / Diagnostics / Extensions**) inside a company R&D portal tab. |
 | **Chromeless Mode** | `layout=chromeless` | Embedding a distraction-free single real-device screen (`scope=device`) or a single test execution report (`scope=run`) inside a bug ticket or CI detail drawer. |
 
 ### Complete Query Parameters & Security Controls
@@ -134,6 +206,6 @@ Embed AeroTest cleanly into your internal R&D portal, CI dashboard, or Jira/Feis
 
 ### Edition Availability & Security Hardening
 
-- **`Personal`**: Localhost (`127.0.0.1`) solo use; intranet embedding requires `Team` or higher (available via the built-in 1-click 14-day Team free trial).
-- **`Team`**: Intranet `full` & `chromeless` dual-mode embedding with scoped `at_emb_...` tokens and configurable `Content-Security-Policy: frame-ancestors` origin allowlists.
+- **`Personal`**: Localhost (`127.0.0.1`) solo use; LAN team access & intranet embedding require `Team` or higher (available via the built-in 1-click 14-day Team free trial).
+- **`Team`**: Single-host LAN deployment with unlimited team member accounts via browser, intranet `full` & `chromeless` dual-mode embedding with scoped `at_emb_...` tokens, and configurable `Content-Security-Policy: frame-ancestors` origin allowlists.
 - **`Enterprise`**: White-label seamless embedding (`hideBranding=1`), SSO session bridging, blind watermarks, and 5-tier RBAC audit trails.

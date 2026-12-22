@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
   "description": "Persists team DeepLink, Universal Link, and HarmonyOS Want routes via plugin storage, compares foreground package and UI snapshots before and after navigation, and exports compatibility matrices.",
   "enabled": true,
   "exposeToMcp": false,

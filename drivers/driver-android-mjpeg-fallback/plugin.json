@@ -1,0 +1,66 @@
+{
+  "id": "driver-android-mjpeg-fallback",
+  "name": "Android MJPEG Screencap Fallback Driver",
+  "version": "1.0.0",
+  "author": "AeroTest Ecosystem",
+  "kind": "device-driver",
+  "category": "device-driver",
+  "trustTier": "native-process",
+  "description": "Takes over only the stream capability for legacy or heavily customized Android devices whose hardware H.264 encoder is blocked or renders black frames, streaming adb screencap frames over ATDP v1.",
+  "enabled": true,
+  "exposeToMcp": false,
+  "capabilities": [
+    "stream"
+  ],
+  "deviceMatcher": {
+    "platforms": [
+      "android"
+    ],
+    "brands": [
+      "*"
+    ],
+    "models": [
+      "*"
+    ],
+    "osVersionPrefix": [
+      "4.",
+      "5.",
+      "6.",
+      "7.",
+      "8.",
+      "9.",
+      "10.",
+      "11.",
+      "12.",
+      "13.",
+      "14.",
+      "15."
+    ],
+    "priority": 60
+  },
+  "diagnosticTriggers": [
+    "H264_ENCODER_FAILED",
+    "BLACK_SCREEN",
+    "H264_DECODE_ERROR",
+    "FLAG_SECURE",
+    "STREAM_DISCONNECTED"
+  ],
+  "driver": {
+    "protocol": "atdp/1",
+    "runtime": "python3",
+    "entry": {
+      "default": "driver.py",
+      "darwin-arm64": "driver.py",
+      "darwin-amd64": "driver.py",
+      "linux-amd64": "driver.py",
+      "linux-arm64": "driver.py",
+      "windows-amd64": "driver.py"
+    },
+    "args": [
+      "-u"
+    ],
+    "sha256": {
+      "default": "7bedbed6197f3e917b621782b709ad5c3d787e4acf6dd78a62f9f58fa0901c0e"
+    }
+  }
+}

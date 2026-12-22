@@ -4,6 +4,13 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
+  "diagnosticTriggers": [
+    "THERMAL_ALERT",
+    "HIGH_TEMP",
+    "LONG_RUN_STABILITY"
+  ],
   "description": "Displays live device platform, OS version, resolution, and health state with a pre-flight checklist for long-running and concurrent compatibility runs, and generates standardized baseline Markdown.",
   "enabled": true,
   "exposeToMcp": false,

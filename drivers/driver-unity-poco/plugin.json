@@ -1,0 +1,54 @@
+{
+  "id": "driver-unity-poco",
+  "name": "Unity Engine UI Tree Driver",
+  "version": "1.0.0",
+  "author": "AeroTest Ecosystem",
+  "kind": "device-driver",
+  "category": "device-driver",
+  "trustTier": "native-process",
+  "description": "Takes over only the ui-tree capability for Unity and game-engine apps by querying the device's TCP JSON-RPC UI inspection port (default 5001) and converting nodes into AeroTest UIHierarchyResult with #E1..#En refs.",
+  "enabled": true,
+  "exposeToMcp": false,
+  "capabilities": [
+    "ui-tree"
+  ],
+  "deviceMatcher": {
+    "platforms": [
+      "android",
+      "ios",
+      "harmonyos"
+    ],
+    "brands": [
+      "*"
+    ],
+    "models": [
+      "*"
+    ],
+    "priority": 70
+  },
+  "diagnosticTriggers": [
+    "EMPTY_UI_TREE",
+    "UI_TREE_EMPTY",
+    "GAME_CANVAS_ONLY",
+    "SURFACEVIEW_NO_NODES",
+    "UNITY_POCO"
+  ],
+  "driver": {
+    "protocol": "atdp/1",
+    "runtime": "python3",
+    "entry": {
+      "default": "driver.py",
+      "darwin-arm64": "driver.py",
+      "darwin-amd64": "driver.py",
+      "linux-amd64": "driver.py",
+      "linux-arm64": "driver.py",
+      "windows-amd64": "driver.py"
+    },
+    "args": [
+      "-u"
+    ],
+    "sha256": {
+      "default": "f297ec71a930faefe2088e5b9b593e194260756906518c63ba40f27b8c7150fc"
+    }
+  }
+}

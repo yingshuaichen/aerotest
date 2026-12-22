@@ -1,12 +1,12 @@
 # HarmonyOS NEXT Troubleshooting
 
-AeroTest v1.3.1 natively supports **HarmonyOS NEXT**, covering 60fps remote control, `.hap`/`.hsp` installation, UI hierarchy inspection (`uitest`), ArkWeb WebView CDP debugging, transparent remote HDC tunnels, and live `hilog` streaming.
+AeroTest v1.4.0 natively supports **HarmonyOS NEXT**, covering 60fps remote control, `.hap`/`.hsp` installation, UI hierarchy inspection (`uitest`), ArkWeb WebView CDP debugging, transparent remote HDC tunnels, and live `hilog` streaming.
 
 ---
 
 ## 1. `hdc` Driver Detection & `PATH` Setup
 
-AeroTest communicates with HarmonyOS NEXT devices through the local `hdc` (HarmonyOS Device Connector) toolchain. If your device does not appear in Device Hub:
+AeroTest communicates with HarmonyOS NEXT devices through the local `hdc` (HarmonyOS Device Connector) toolchain. If your device does not appear in **Devices (`⌘1`)**:
 
 ### Step 1: Verify `hdc` via `aerotest doctor` or Terminal
 ```bash
@@ -88,3 +88,4 @@ During transient USB hiccups, resolution switches, or heavy CPU load, video fram
   aerotest connect <DEVICE_SERIAL> --target harmony_hdc
   ```
   If your local `hdc` cannot talk to the tunneled port, verify that your local `hdc` major version matches the `hdc` version running on the AeroTest host.
+- **Built-In Rules & Diagnostic Plugin Lookup**: When encountering `HDC_CONNECT_FAILED`, `HDC_TRUST_POPUP`, or `HARMONY_BRIDGE_ERROR`, the 3-Tier Error Card automatically recommends **`quirks-harmonyos-next`** and **`ios-harmony-bridge-helper`** (with copy-ready `hdc` fix commands), and 1-click **AI Auto-Diagnosis** returns joint plugin recommendations plus a custom plugin creation guide if needed.

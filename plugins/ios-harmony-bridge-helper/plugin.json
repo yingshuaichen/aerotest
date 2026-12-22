@@ -4,6 +4,15 @@
   "version": "1.0.0",
   "author": "AeroTest Ecosystem",
   "kind": "ui-panel",
+  "category": "studio-panel",
+  "trustTier": "sandbox",
+  "diagnosticTriggers": [
+    "WDA_LAUNCH_FAILED",
+    "DDI_MOUNT_FAILED",
+    "HDC_CONNECT_FAILED",
+    "IOS_TUNNEL_ERROR",
+    "HARMONY_BRIDGE_ERROR"
+  ],
   "description": "Audits cross-platform element locator stability across Android, iOS, and HarmonyOS NEXT, flags fragile XPath-only controls, and provides copy-ready iOS 17-26 and HarmonyOS hdc troubleshooting commands.",
   "enabled": true,
   "exposeToMcp": false,

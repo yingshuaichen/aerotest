@@ -4,6 +4,33 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.4.0
+
+**Theme: Unified 5-Category Plugin Marketplace, `ATDP v1` External Device Driver Host Engine, Playback & Install `device-quirks` Popup Auto-Dismissal, Diagnostic/AI Plugin Lookup Loop & Official Plugin Authoring Guide**
+
+### Open Plugin Ecosystem & `ATDP v1` Device Driver Engine
+- **Unified 5-Category Plugin Center & Offline-First Marketplace**:
+  - Reorganized **Extensions** navigation into two clear groups: **Ecosystem Core** (Plugin Center / Skill Library / MCP Gateway) and **Governance** (Alert Channels / Team Members / Enterprise Governance).
+  - Unified the Plugin Center around **5 scenario categories** — **Device Drivers** (`device-driver`), **ROM Compatibility** (`rom-quirks`), **Diagnostics Panels** (`studio-panel`), **Automation Steps** (`automation-step`), and **Integrations** (`integration`) — backed by a **100% offline default marketplace catalog** (18 official MIT extensions) with live search, drag-and-drop `.atplugin` / `.zip` offline archive import, and the `aerotest plugin` CLI.
+- **`ATDP v1` External Device Driver Host Engine & First 3 Open-Source Drivers**:
+  - Shipped the **AeroTest Device Driver Protocol v1 (`ATDP v1`)** host runtime featuring a **dual-channel architecture** (Stdio NDJSON JSON-RPC 2.0 control plane + local loopback TCP socket raw binary media frames with zero Base64 overhead) and **per-capability partial takeover** (`discover`, `stream`, `control`, `install`, `ui-tree`, `logs`) so teams can onboard custom hardware or game engines without modifying core binaries.
+  - Enforced **Tier C security and crash resilience**: external drivers require **Ed25519 signature verification or explicit SHA-256 operator authorization** before launch (with instant hash-drift blocking) and feature **automatic circuit-breaking after 3 consecutive crashes** that seamlessly falls back to AeroTest's built-in engine.
+  - Published **3 working MIT reference drivers** — **`driver-android-mjpeg-fallback`** (stream fallback for legacy or H.264-restricted Android devices), **`driver-python-starter`** (~130-line zero-dependency full-capability template for automotive, POS, and IoT onboarding), and **`driver-unity-poco`** (game-engine TCP UI-tree adapter emitting standard `#E1..#En` refs) — alongside **zero-dependency Go, Python, and TypeScript Driver SDKs**.
+
+### Real-Device Resilience & Diagnostic-to-Plugin Closed Loop
+- **Automatic `device-quirks` Popup Dismissal During Playback & App Install**:
+  - Before failing a step on element-lookup errors during automated playback, the runner now checks `device-quirks` rules to silently dismiss safe OEM/system dialogs and retry automatically — protected by a built-in **`warn_manual` safety gate** that halts auto-tapping on high-risk security prompts.
+  - Wired a **non-blocking confirmation guard** into app installation flows to smooth out vendor install confirmation dialogs during batch deployments.
+- **Proactive Diagnostic Plugin Lookup + AI Joint Lookup + 30-Second Plugin Creation**:
+  - Site-wide 3-Tier Diagnostic Error Cards and 1-click AI Auto-Diagnosis now automatically query the marketplace and recommend matching drivers, ROM rule packs, or companion panels for black screens, empty UI trees, OEM popups, or bridge errors.
+  - When no ready-made plugin matches yet, users get **1-click keyword marketplace search**, **1-click AI plugin-authoring prompt copy**, and **1-click prefilled manifest draft creation** to bootstrap a tailored extension in 30 seconds.
+
+### Official Authoring Manual & Site-Wide Documentation Alignment
+- **Bilingual Official Plugin Authoring Guide**: Launched the authoritative [Plugin Authoring Guide](/guide/plugin-authoring) covering the 4-step extension decision model, manifests across all 5 categories, 3-language `ATDP v1` driver walkthroughs, 3-tier trust verification, and offline packaging.
+- **Site-Wide Docs & Protocol Alignment**: Calibrated MCP tool counts across all three safety profiles (`readonly` **14** / `standard` **35** / `full` **37**), local data & extension directory paths, and CLI/HTTP API references across the entire documentation site and READMEs.
+
+---
+
 ## v1.3.1
 
 **Theme: 6-Platform Native `npx` Binary Distribution, Actionable CLI Server-Not-Running Hints & Streamlined Onboarding Docs**
@@ -34,7 +61,7 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
   - Loaded **100% offline by default** on the server, with live local override support under `<dataDir>/quirks/` and optional safe on-demand sync to adapt quickly to OEM ROM and OS quirks.
 - **10 Official Open-Source Plugins + Automatic `<dataDir>/plugins` Discovery**:
   - Expanded the official zero-build, dual-theme MIT plugin suite to **10 plugins**: **6 compatibility repair & audit plugins** (`rom-compat-doctor`, `popup-guard`, `foldable-dpi-guard`, `ios-harmony-bridge-helper`, `deeplink-scheme-runner`, `perf-thermal-guard`), **3 quality & network diagnostics plugins** (`i18n-inspector`, `a11y-touch-auditor`, `api-error-radar`), and **1 ecosystem rule collector** (`device-quirk-collector`).
-  - Added native server support for `ui-panel` and `hybrid` plugin protocols alongside automatic directory scanning of `~/.aerotest/plugins/` (`<dataDir>/plugins`) for drop-in extensibility.
+  - Added native server support for `ui-panel` and `hybrid` plugin protocols alongside automatic directory scanning of `<dataDir>/plugins/` (default `~/.aerotest/data/plugins/`) for drop-in extensibility.
 - **12 Official Dual-Habitat `SKILL.md` Workflows for Real-Device Compatibility & Triage**:
   - Shipped **12** MIT Dual-Habitat `SKILL.md` workflows covering **1 external coding-agent master skill** (`aerotest-cli-mcp`), **5 real-device compatibility & OS adaptation skills** (OEM ROM install & multi-layer permission popups, HarmonyOS NEXT migration audits, iOS 17–26 safe-area/permission/keyboard checklists, foldable & large-font scaling patrols, and `FLAG_SECURE` black-screen payment UI-tree verification), **4 release patrol & fault walkthrough skills** (multi-persona patrol, first-screen popup cleanup, weak-net & 502 resilience, and redacted env-switch login), and **2 forensics & 1-to-N CI regression triage skills** (joint crash-stack & API root-cause attribution and 3-in-1 1-to-N regression triage).
 - **60-Second Mobile MCP Onboarding & 100% Offline Zero-Telemetry Pledge**:

@@ -1,12 +1,12 @@
 # HarmonyOS NEXT 专项排障
 
-AeroTest v1.3.1 原生支持纯血鸿蒙 **HarmonyOS NEXT**，完整覆盖实时投屏远控、`.hap` / `.hsp` 安装、控件树检视（`uitest`）、ArkWeb WebView CDP 调试、透明远程 HDC 隧道与实时 `hilog` 日志。本页汇总了鸿蒙真机接入与调试的高频排障方法。
+AeroTest v1.4.0 原生支持纯血鸿蒙 **HarmonyOS NEXT**，完整覆盖实时投屏远控、`.hap` / `.hsp` 安装、控件树检视（`uitest`）、ArkWeb WebView CDP 调试、透明远程 HDC 隧道与实时 `hilog` 日志。本页汇总了鸿蒙真机接入与调试的高频排障方法。
 
 ---
 
 ## 1. `hdc` 驱动检测与环境变量配置
 
-AeroTest 通过本机 `hdc`（HarmonyOS Device Connector）工具链与鸿蒙真机通信。如果插上手机后设备矩阵未显示，请按以下步骤检查：
+AeroTest 通过本机 `hdc`（HarmonyOS Device Connector）工具链与鸿蒙真机通信。如果插上手机后 **设备（`⌘1`）** 视图未显示，请按以下步骤检查：
 
 ### 第一步：运行 `aerotest doctor` 或检查 `hdc` 路径
 ```bash
@@ -88,3 +88,4 @@ hdc shell bm get --udid
   aerotest connect <DEVICE_SERIAL> --target harmony_hdc
   ```
   如果隧道建立后本机 `hdc` 无法发现映射端口，请确认本机 `hdc` 版本与服务端主机版本一致，避免跨大版本协议不兼容。
+- **内置规则与报错卡片自动寻插件**：当触发 `HDC_CONNECT_FAILED`、`HDC_TRUST_POPUP` 或 `HARMONY_BRIDGE_ERROR` 时，三层报错卡片会自动推荐 **`quirks-harmonyos-next`** 规则包与 **`ios-harmony-bridge-helper`** 面板（内置一键 `hdc` 排障命令），点击 **AI 自动诊断** 还可联合检索插件或在暂无现成插件时一键复制 AI 写插件提示词。

@@ -19,7 +19,7 @@ When you run into an unrecognized device, a black screen, UI hierarchy timeouts,
 
 ## 2. 1-Minute Root-Cause Check: `aerotest doctor`
 
-`aerotest doctor` is AeroTest v1.3.1's built-in environment health inspector. It scans the host and all connected physical devices for drivers, ports, toolchains, and device health, and prints copy-pasteable fix commands.
+`aerotest doctor` is AeroTest v1.4.0's built-in environment health inspector. It scans the host and all connected physical devices for drivers, ports, toolchains, and device health, and prints copy-pasteable fix commands.
 
 ```bash
 # Human-readable terminal report with actionable fix suggestions
@@ -41,13 +41,18 @@ aerotest doctor --json
 
 ---
 
-## 3. 3-Tier Error Cards & 1-Click AI Auto-Diagnosis
+## 3. 3-Tier Error Cards, Automatic Plugin Lookup & AI Authoring Loop
 
-Whenever a missing driver, device disconnect, app install error, or script failure occurs in the Web UI or desktop app, AeroTest renders a unified **3-Tier Error Card** instead of raw stack traces:
+Whenever a missing driver, device disconnect, black screen, empty UI tree, app install error, or script failure occurs in the Web UI or desktop app, AeroTest renders a unified **3-Tier Error Card** wired directly into the open plugin marketplace and AI diagnostics:
 
-1. **Tier 1 (Plain-Language Cause & Guidance)**: Explains clearly what went wrong (e.g., Xiaomi "USB debugging (Security settings)" is disabled or APK version downgrade detected) and what to do next.
+1. **Tier 1 (Plain-Language Cause + Automatic Plugin Recommendation)**: Explains clearly what went wrong (e.g., Xiaomi "USB debugging (Security settings)" is disabled, black screen H.264 failure, or Unity empty UI tree) and automatically queries `GET /api/v1/plugins/recommend` to surface matching official plugins or `ATDP v1` drivers (e.g., `driver-android-mjpeg-fallback`, `driver-unity-poco`, `rom-compat-doctor`, `ios-harmony-bridge-helper`) with a 1-click jump to **Extensions → Plugin Center (`⌘6`)**.
 2. **Tier 2 (Collapsible Raw Context & 1-Click Copy)**: Expand to inspect raw exit codes, command output, and scoped logs, then click **Copy Sanitized Context** to share safely with your team.
-3. **Tier 3 (1-Click AI Auto-Diagnosis)**: Click **AI Auto-Diagnose** on the card to send the sanitized device state and error context to your configured model (works out-of-the-box with the built-in free fallback quota or on-prem Ollama / vLLM) and get root-cause analysis plus runnable fix commands.
+3. **Tier 3 (1-Click AI Auto-Diagnosis + Custom Plugin Creation Guide)**: Click **AI Auto-Diagnose** (`POST /api/v1/ai/diagnose-error`) to get root-cause analysis, runnable fix commands, **`recommendedPlugins`**, and a tailored **`pluginCreationGuide`** (works out of the box with the built-in free fallback quota or on-prem Ollama / vLLM). When no off-the-shelf plugin matches yet, click **Copy AI Plugin Prompt** or open a **prefilled plugin draft** directly in **Extensions → Plugin Center** to build a tailored solution alongside the [Plugin & Driver Authoring Guide](/guide/plugin-authoring).
+
+```bash
+# You can also query matching plugins/drivers from the terminal anytime:
+aerotest plugin recommend --error-code BLACK_SCREEN --platform android --json
+```
 
 ---
 
@@ -69,7 +74,7 @@ All diagnostics and forensics bundles exported by AeroTest pass through a built-
 
 ## 5. Checklist Before Filing an Issue
 
-1. AeroTest version (`aerotest --version`, e.g., `v1.3.1`) and OS/arch (e.g., `macOS arm64`, `Linux amd64`, `Windows amd64`).
+1. AeroTest version (`aerotest --version`, e.g., `v1.4.0`) and OS/arch (e.g., `macOS arm64`, `Linux amd64`, `Windows amd64`).
 2. Output of `aerotest doctor --json`.
 3. Target device model, OS version (e.g., `Android 14`, `iOS 17.5`, `HarmonyOS NEXT 5.0`), and redacted device serial/UDID.
 4. Minimal reproduction steps and blast radius (single device, single view, or all devices).

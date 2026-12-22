@@ -1,4 +1,4 @@
-# Deep Diagnostics Lab (`⌘5`)
+# Diagnostics Lab (`Diagnostics · ⌘5`)
 
 Diagnose crashes, slow APIs, janky animations, and overseas network failures right beside your live device screen — without switching to external proxies or rooting phones.
 
@@ -52,3 +52,5 @@ Click **AI Bug Forensics** in Remote Studio or Diagnostics Lab (or call `capture
 3. Filtered crash / exception / ANR logs
 4. Performance summary (FPS, Jank, PSS, CPU, temperature)
 5. Root-cause classification (`client_crash` / `backend_error` / `network_slow` / `perf_jank`) + copy-ready Markdown report or **ZIP archive**
+
+> **Proactive Plugin Lookup on Diagnostics Errors**: Any error card triggered during capture, performance profiling, or device checks automatically recommends matching official panels (such as **`api-error-radar`** or **`perf-thermal-guard`**) and returns `recommendedPlugins` + `pluginCreationGuide` on 1-click AI Auto-Diagnosis.

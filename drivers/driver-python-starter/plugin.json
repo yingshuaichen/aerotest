@@ -1,0 +1,58 @@
+{
+  "id": "driver-python-starter",
+  "name": "ATDP v1 Python Starter Driver",
+  "version": "1.0.0",
+  "author": "AeroTest Ecosystem",
+  "kind": "device-driver",
+  "category": "device-driver",
+  "trustTier": "native-process",
+  "description": "Clean ~130-line zero-dependency Python reference driver implementing discover, stream, control, and ui-tree over ATDP v1 so OEMs and developers can onboard custom hardware in 30 minutes.",
+  "enabled": true,
+  "exposeToMcp": false,
+  "capabilities": [
+    "discover",
+    "stream",
+    "control",
+    "ui-tree"
+  ],
+  "deviceMatcher": {
+    "platforms": [
+      "custom",
+      "android",
+      "ios",
+      "harmonyos"
+    ],
+    "brands": [
+      "AeroTest",
+      "*"
+    ],
+    "models": [
+      "Starter Virtual Device",
+      "*"
+    ],
+    "priority": 10
+  },
+  "diagnosticTriggers": [
+    "DRIVER_NOT_FOUND",
+    "UNSUPPORTED_DEVICE",
+    "CUSTOM_PROTOCOL"
+  ],
+  "driver": {
+    "protocol": "atdp/1",
+    "runtime": "python3",
+    "entry": {
+      "default": "driver.py",
+      "darwin-arm64": "driver.py",
+      "darwin-amd64": "driver.py",
+      "linux-amd64": "driver.py",
+      "linux-arm64": "driver.py",
+      "windows-amd64": "driver.py"
+    },
+    "args": [
+      "-u"
+    ],
+    "sha256": {
+      "default": "4f52b508ffb9c5074c466ec47826949296d3839c393ceca3f493ba2c12487568"
+    }
+  }
+}

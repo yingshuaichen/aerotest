@@ -479,12 +479,18 @@ aerotest devices --json</code></pre>
             <a class="at-contact-value" href="https://github.com/yingshuaichen/aerotest/issues" target="_blank" rel="noreferrer">github.com/yingshuaichen/aerotest</a>
           </div>
           <p class="at-contact-hint">
-            使用飞书扫描右侧二维码加入 <strong>Aerotest 沟通群</strong>，或直接发送邮件沟通技术支持与商业合作。
+            使用飞书扫描二维码直接加入 <strong>Aerotest 外部交流群（永久有效）</strong>，或微信扫码添加作者（备注 <code>AeroTest</code>），也欢迎直接发邮件交流技术支持与商业合作。
           </p>
         </div>
-        <div class="at-contact-qr">
-          <img :src="withBase('/community-qr.jpg')" alt="Aerotest 沟通群二维码" />
-          <span>Aerotest 沟通群（飞书扫码）</span>
+        <div class="at-contact-qrs">
+          <div class="at-contact-qr">
+            <img :src="withBase('/feishu-group-qr.png')" alt="Aerotest 飞书交流群二维码" />
+            <span>飞书交流群（扫码直接进群）</span>
+          </div>
+          <div class="at-contact-qr">
+            <img :src="withBase('/wechat-contact-qr.jpg')" alt="AeroTest 作者微信二维码" />
+            <span>作者微信（备注 AeroTest）</span>
+          </div>
         </div>
       </div>
     </div>

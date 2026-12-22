@@ -277,10 +277,19 @@ This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ec
 - **Issues & Device Compatibility**: Click **Copy Diagnostics** on any in-app error card or run `aerotest doctor --json`, then open an issue at [GitHub Issues](https://github.com/yingshuaichen/aerotest/issues).
 - **Contributions**: Pull requests for `ATDP v1` device drivers (`drivers/`), studio panels (`plugins/`), `SKILL.md` workflows (`skills/`), device quirks (`device-quirks/`), and CI templates (`examples/`) are always welcome — register new entries in [`registry.json`](./registry.json).
 
-### Community Group
+### Community & Direct Contact
 
-Scan the QR code below with Feishu (Lark) to join the **AeroTest Discussion Group**:
+Scan either QR code below to join the **Feishu (Lark) Discussion Group** (permanent external QR) or add the author on **WeChat** (note `AeroTest`):
 
-<p>
-  <img src="./docs-site/public/community-qr.jpg" alt="AeroTest Discussion Group QR Code" width="220" />
-</p>
+<table>
+  <tr>
+    <td align="center">
+      <img src="./docs-site/public/feishu-group-qr.png" alt="AeroTest Feishu Discussion Group QR Code" width="210" /><br />
+      <strong>Feishu Discussion Group (Permanent)</strong>
+    </td>
+    <td align="center">
+      <img src="./docs-site/public/wechat-contact-qr.jpg" alt="AeroTest Author WeChat QR Code" width="210" /><br />
+      <strong>WeChat Contact (Add for Group / Support)</strong>
+    </td>
+  </tr>
+</table>

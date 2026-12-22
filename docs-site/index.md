@@ -478,12 +478,18 @@ aerotest devices --json</code></pre>
             <a class="at-contact-value" href="https://github.com/yingshuaichen/aerotest/issues" target="_blank" rel="noreferrer">github.com/yingshuaichen/aerotest</a>
           </div>
           <p class="at-contact-hint">
-            Scan the QR code with Feishu (Lark) to join the <strong>AeroTest Discussion Group</strong>, or email us directly for POC and technical support.
+            Scan with Feishu (Lark) to join the permanent <strong>AeroTest Discussion Group</strong>, add the author on <strong>WeChat</strong> (note <code>AeroTest</code>), or email us directly for POC and technical support.
           </p>
         </div>
-        <div class="at-contact-qr">
-          <img :src="withBase('/community-qr.jpg')" alt="AeroTest Discussion Group QR Code" />
-          <span>AeroTest Discussion Group</span>
+        <div class="at-contact-qrs">
+          <div class="at-contact-qr">
+            <img :src="withBase('/feishu-group-qr.png')" alt="AeroTest Feishu Discussion Group QR Code" />
+            <span>Feishu Group (Permanent)</span>
+          </div>
+          <div class="at-contact-qr">
+            <img :src="withBase('/wechat-contact-qr.jpg')" alt="AeroTest Author WeChat QR Code" />
+            <span>WeChat (Note: AeroTest)</span>
+          </div>
         </div>
       </div>
     </div>

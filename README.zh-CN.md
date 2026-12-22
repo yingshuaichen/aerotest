@@ -277,10 +277,19 @@ docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingsh
 - **缺陷与机型兼容反馈**：点击界面报错卡片上的 **`[复制异常信息]`** 或运行 `aerotest doctor --json`，前往 [GitHub Issues](https://github.com/yingshuaichen/aerotest/issues) 提交。
 - **参与共建**：欢迎通过 Pull Request 提交 `ATDP v1` 设备驱动（`drivers/`）、通用面板插件（`plugins/`）、高质量 `SKILL.md`（`skills/`）、机型规则（`device-quirks/`）或 CI 流水线示例（`examples/`），并同步登记到 [`registry.json`](./registry.json)。
 
-### 飞书交流群
+### 社区交流群与作者微信
 
-使用飞书扫描下方二维码加入 **Aerotest 沟通群**：
+扫描下方二维码，直接加入 **Aerotest 飞书外部交流群（永久有效）**，或添加作者微信（备注 `AeroTest` 拉进微信交流群 / 技术与商业咨询）：
 
-<p>
-  <img src="./docs-site/public/community-qr.jpg" alt="Aerotest 沟通群二维码" width="220" />
-</p>
+<table>
+  <tr>
+    <td align="center">
+      <img src="./docs-site/public/feishu-group-qr.png" alt="Aerotest 飞书交流群二维码" width="210" /><br />
+      <strong>飞书交流群（扫码直接进群 · 永久有效）</strong>
+    </td>
+    <td align="center">
+      <img src="./docs-site/public/wechat-contact-qr.jpg" alt="AeroTest 作者微信二维码" width="210" /><br />
+      <strong>微信联系（备注 AeroTest）</strong>
+    </td>
+  </tr>
+</table>

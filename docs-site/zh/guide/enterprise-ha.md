@@ -31,10 +31,24 @@ AeroTest v1.4.0 采用清晰的 **Core-Closed, Ecosystem-Open（核心引擎闭�
 
 - **立即体验**：在 AeroTest v1.4.0 界面内即可一键开启 **14 天 Team 免费试用**。
 - **商业与 POC 咨询**：发送邮件至 [yingshuai.chen@gmail.com](mailto:yingshuai.chen@gmail.com)，说明预计纳管真机数量、部署方式（局域网 / 内网离线 / 多机房）与目标平台即可。
-- **飞书交流群**：使用飞书扫描下方二维码加入 Aerotest 沟通群：
+- **交流群与微信联系**：使用飞书扫码直接加入 Aerotest 交流群（永久有效），或微信扫码添加作者（备注 `AeroTest`）：
+
+<div class="at-qr-inline-grid">
 
 <div class="at-qr-inline">
 
-![Aerotest 沟通群二维码](/community-qr.jpg)
+![Aerotest 飞书交流群二维码](/feishu-group-qr.png)
+
+*飞书交流群（永久有效）*
+
+</div>
+
+<div class="at-qr-inline">
+
+![AeroTest 作者微信二维码](/wechat-contact-qr.jpg)
+
+*微信联系（备注 AeroTest）*
+
+</div>
 
 </div>

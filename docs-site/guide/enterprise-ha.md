@@ -31,10 +31,24 @@ AeroTest v1.4.0 uses a transparent **Core-Closed, Ecosystem-Open** architecture:
 
 - **Instant Trial**: Click **Start 14-Day Team Trial** directly inside AeroTest v1.4.0.
 - **Commercial Contact**: Email [yingshuai.chen@gmail.com](mailto:yingshuai.chen@gmail.com) with your approximate device count, deployment topology (LAN / on-prem / air-gapped), and target platforms.
-- **Discussion Group**: Scan with Feishu (Lark) to join the AeroTest Discussion Group:
+- **Community & Direct Contact**: Scan with Feishu (Lark) to join the permanent AeroTest Discussion Group, or scan with WeChat (note `AeroTest`):
+
+<div class="at-qr-inline-grid">
 
 <div class="at-qr-inline">
 
-![AeroTest Discussion Group QR Code](/community-qr.jpg)
+![AeroTest Feishu Discussion Group QR Code](/feishu-group-qr.png)
+
+*Feishu Group (Permanent)*
+
+</div>
+
+<div class="at-qr-inline">
+
+![AeroTest Author WeChat QR Code](/wechat-contact-qr.jpg)
+
+*WeChat (Note: AeroTest)*
+
+</div>
 
 </div>

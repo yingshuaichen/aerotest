@@ -4,6 +4,26 @@
 
 ---
 
+## v1.4.2
+
+**核心主题：macOS 全版本 iOS 60fps 硬件级 H.264 音画同步投屏（CoreMediaIO 原生直采）、零 WDA 即插即看只读镜像、越界滑动与 2GB 老机桌面控件树防 OOM 深度加固**
+
+### macOS 全版本 iOS 60fps 音画同步投屏（CoreMediaIO Engine 0）
+- **原生硬件 60fps H.264 视频流 + 48kHz 立体声音频同步**：
+  - 新增零 CGO macOS 通用架构（`arm64` + `x86_64`）CoreMediaIO 硬件采集引擎（`aerotest-ios-cmio`，随 macOS 桌面端、CLI 离线包与 `npx` 包自动内置），直接通过系统公开媒体框架零拷贝抓取 USB iPhone 画面与系统声音，借助 VideoToolbox 硬件编码输出零 B 帧超低延迟 60fps H.264 流与 48kHz PCM 立体声，手机端零编码发热负担。
+  - **全版本兼容与即插即看只读镜像（`cmio-mirror`）**：覆盖 iOS 12–26 全版本真机（含最新 iOS 26.5 与未安装 WDA 的设备）；当设备尚未部署触控代理时自动无缝降级为 60fps 只读音画镜像，无需任何签名或 Xcode 即可在浏览器中实时观看 60fps 画面、收听设备音频与高清截屏；安装并启动触控代理后自动合体为「CoreMediaIO 60fps 音画 + 超低延迟触控 + 控件树」。
+  - **Web Studio GPU 解码自动升级**：`AdaptiveVideoDecoderEngine` 收到 H.264 帧后自动从 MJPEG Canvas 无缝升档至 `WebCodecs GPU` / `JMuxer MSE` 硬件解码，断流或回退场景平稳切回，彻底告别卡顿与糊画质。
+
+### iOS 真机触控、控件树与连接稳定性加固
+- **越界拖滑零丢手、跟手响应大幅提速**：
+  - 前端触控映射新增全局 `window` 级 `pointerup / pointercancel` 兜底监听、长距离拖出画布自动晋升抬手释放与边缘重复采样去重；后端将触控坐标安全钳制在设备有效逻辑边界内并精确计算活跃滑动时长（上限 `280ms`），彻底修复鼠标滑出手机边框时偶尔不触发翻页或滑动发慢的问题。
+- **2GB 内存老机 SpringBoard 控件树零 OOM 与连接自愈**：
+  - 针对 SpringBoard 桌面控件树自动路由至轻量无障碍接口并控制快照深度，彻底避免 2GB 内存老款 iPhone 抓取桌面控件树时触发系统 Jetsam 内存终止；
+  - 完善 macOS CoreMediaIO 切换 USB 配置（Config 4 ↔ 5）期间的 4 秒防抖在线宽限窗与空闲 `usbmuxd` 连接池重置，消除开停投屏时的短暂假离线与连接复位报错；
+  - 修复 `lockdownd` 启动 `com.apple.afc` 服务时附带 `EscrowBag` 导致的连接提前断开问题，提升纯 Go `.ipa` 安装与 iOS 文件管理稳定性；同步加固自研 `AeroTestAgentRunner` 主线程 RunLoop 与 ARC 安全事件合成。
+
+---
+
 ## v1.4.1
 
 **核心主题：iOS 下一代自适应多引擎免签控制架构、HarmonyOS NEXT 零签名深度优化（常驻守护进程控机 / Smart FPS / 折叠屏自适应 / 文件管理 / 多模块 `.app` 安装）与默认端口自动避让**

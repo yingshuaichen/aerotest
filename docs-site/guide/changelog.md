@@ -4,6 +4,26 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.4.2
+
+**Theme: macOS All-Version iOS 60fps Hardware H.264 Video + 48kHz Audio Mirroring (Native CoreMediaIO), Zero-WDA Plug-and-View Mirror Mode, Boundary Swipe & 2GB-RAM SpringBoard UI-Tree Anti-OOM Hardening**
+
+### macOS All-Version iOS 60fps H.264 + 48kHz Audio Streaming (CoreMediaIO Engine 0)
+- **Native Hardware 60fps H.264 + 48kHz Stereo Audio Capture**:
+  - Shipped a zero-CGO universal macOS (`arm64` + `x86_64`) CoreMediaIO capture helper (`aerotest-ios-cmio`, automatically bundled with macOS Desktop installers, CLI archives, and `npx` darwin packages). Captures USB iPhone video and system audio directly through public macOS media frameworks and encodes zero-B-frame, ultra-low-latency 60fps H.264 via VideoToolbox alongside 48kHz stereo PCM audio — with zero encoding CPU/thermal overhead on the iPhone.
+  - **All-Version Compatibility & Zero-WDA Plug-and-View Mirroring (`cmio-mirror`)**: Works across iOS 12–26 physical devices (including iOS 26.5). On devices without a touch runner installed yet, AeroTest seamlessly opens a zero-signing 60fps read-only video/audio mirror with live screenshots; when a touch runner is available, it automatically pairs CoreMediaIO 60fps A/V with low-latency touch control and UI hierarchy inspection.
+  - **Automatic WebCodecs GPU Decoder Upgrade**: `AdaptiveVideoDecoderEngine` now automatically upgrades from MJPEG Canvas to `WebCodecs GPU` / `JMuxer MSE` as soon as H.264 frames arrive and falls back cleanly on JPEG streams.
+
+### iOS Real-Device Touch, UI Tree & Connection Stability Hardening
+- **Reliable Out-of-Bounds Swipes & Snappy Flick Timing**:
+  - Added window-level `pointerup` / `pointercancel` listeners, automatic cancel-to-up promotion after drag travel, duplicate edge-move suppression, safe logical-point boundary clamping, and active flick duration clamping (`<= 280ms`), eliminating dropped or sluggish swipes when dragging past the phone frame border.
+- **2GB-RAM SpringBoard UI-Tree Anti-OOM & USB Re-Enumeration Resilience**:
+  - Routed SpringBoard UI hierarchy inspection to lightweight bounded accessibility snapshots to prevent Jetsam OOM kills on 2GB-RAM iPhones.
+  - Added a 4-second USB Configuration 4↔5 transition grace window and idle `usbmuxd` connection reset to eliminate transient offline flickers and connection resets when starting or stopping CoreMediaIO streams.
+  - Fixed a `lockdownd` `EscrowBag` edge case on `com.apple.afc` that caused premature EOF during pure-Go `.ipa` installation and iOS file browsing, and hardened `AeroTestAgentRunner`'s main RunLoop and ARC-safe event synthesis.
+
+---
+
 ## v1.4.1
 
 **Theme: Next-Gen Adaptive Multi-Engine iOS Control Architecture, Zero-Signing HarmonyOS NEXT Deep Optimizations (Persistent Daemon Control / Smart FPS / Foldable Geometry / File Browser / Multi-Module `.app` Install) & Automatic Port Conflict Shifting**

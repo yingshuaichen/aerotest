@@ -1,6 +1,6 @@
 # Editions & Enterprise HA
 
-AeroTest v1.4.1 uses a transparent **Core-Closed, Ecosystem-Open** architecture: **one unified `aerotest` binary** ships all tiers (`Personal`, `Team`, and `Enterprise`) and upgrades in place via offline licenses — no reinstallation or data migration required. All surrounding ecosystem packages — the **18-item official plugin marketplace** (3 `ATDP v1` device drivers + 5 `device-quirks` ROM rule packs + 10 zero-build sandbox panels), **Go / Python / TypeScript driver SDKs**, **TypeScript Panel Plugin SDK**, **12 Dual-Habitat `SKILL.md` workflows**, and CI/embed examples — are MIT open source at [`yingshuaichen/aerotest`](https://github.com/yingshuaichen/aerotest).
+AeroTest v1.4.2 uses a transparent **Core-Closed, Ecosystem-Open** architecture: **one unified `aerotest` binary** ships all tiers (`Personal`, `Team`, and `Enterprise`) and upgrades in place via offline licenses — no reinstallation or data migration required. All surrounding ecosystem packages — the **18-item official plugin marketplace** (3 `ATDP v1` device drivers + 5 `device-quirks` ROM rule packs + 10 zero-build sandbox panels), **Go / Python / TypeScript driver SDKs**, **TypeScript Panel Plugin SDK**, **12 Dual-Habitat `SKILL.md` workflows**, and CI/embed examples — are MIT open source at [`yingshuaichen/aerotest`](https://github.com/yingshuaichen/aerotest).
 
 ---
 
@@ -29,7 +29,7 @@ AeroTest v1.4.1 uses a transparent **Core-Closed, Ecosystem-Open** architecture:
 
 ## Request a Team / Enterprise License or POC
 
-- **Instant Trial**: Click **Start 14-Day Team Trial** directly inside AeroTest v1.4.1.
+- **Instant Trial**: Click **Start 14-Day Team Trial** directly inside AeroTest v1.4.2.
 - **Commercial Contact**: Email [yingshuai.chen@gmail.com](mailto:yingshuai.chen@gmail.com) with your approximate device count, deployment topology (LAN / on-prem / air-gapped), and target platforms.
 - **Community & Direct Contact**: Scan with Feishu (Lark) to join the permanent AeroTest Discussion Group, or scan with WeChat (note `AeroTest`):
 

@@ -13,7 +13,7 @@ set -eu
 
 REPO="${AEROTEST_REPO:-yingshuaichen/aerotest}"
 VERSION="${AEROTEST_VERSION:-latest}"
-FALLBACK_VERSION="1.4.1"
+FALLBACK_VERSION="1.4.2"
 INSTALL_DIR="${AEROTEST_INSTALL_DIR:-$HOME/.aerotest/bin}"
 PRIMARY_BASE="${AEROTEST_GITHUB_BASE:-https://github.com}"
 CN_MIRROR_BASE="${AEROTEST_CN_MIRROR:-https://gh-proxy.com/https://github.com}"
@@ -256,7 +256,7 @@ main() {
 
   installed_count=0
   installed_unified=0
-  for bin_name in aerotest aerotest-server aerotest-agent; do
+  for bin_name in aerotest aerotest-server aerotest-agent aerotest-ios-cmio; do
     found_bin="$(find "${tmp_dir}" -maxdepth 3 -type f -name "${bin_name}" 2>/dev/null | head -n 1 || true)"
     if [ -n "$found_bin" ] && [ -f "$found_bin" ]; then
       # Atomic same-directory temp file + chmod 0755 + mv -f prevents ETXTBSY on running Linux binaries

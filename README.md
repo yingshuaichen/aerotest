@@ -232,6 +232,18 @@ docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingsh
 
 ## 开放生态共建
 
+### 独立开源的三端纯 Go 底层驱动引擎（AGPLv3 商业双授权）
+
+除本仓库的 MIT 插件/Skill/规则生态外，AeroTest 还将三大操作系统的底层真机控制引擎剥离为独立开源的零 CGO 单文件工具（内置 CLI、多标签 Web 远控流池、Go SDK 与原生 MCP Server），详见 **[《开源移动底层驱动矩阵》](https://yingshuaichen.github.io/aerotest/zh/guide/open-source-engines)**：
+
+| 开源驱动引擎 | 目标平台 | 核心能力亮点 |
+| :--- | :--- | :--- |
+| **[`aero-android`](https://github.com/yingshuaichen/aero-android)** | **Android 5–16+** | 纯 Go ADB Smart Socket + 60fps Scrcpy + 零装包常驻 `aero-u2.dex`（14KB）+ 内嵌中文 IME + WebView CDP + 24 工具 MCP |
+| **[`aero-harmony`](https://github.com/yingshuaichen/aero-harmony)** | **HarmonyOS NEXT (API 12+)** | 纯 Go `hdc` + `uitest` 长连接 RPC + 流式画面 + ArkWeb CDP + 折叠屏自适应 + `.hap/.app` 安装 + 23 工具 MCP |
+| **[`aero-ios`](https://github.com/yingshuaichen/aero-ios)** | **iOS 15–27+ 与模拟器** | 纯 Go `usbmuxd` + CoreMediaIO 60fps H.264/48kHz 音频流池 + RSD/DTX + WDA + WebKit + ESP32-S3 HID + 23 工具 MCP |
+
+### 插件、驱动、双栖 Skill 与机型规则生态
+
 本公开仓（`yingshuaichen/aerotest`）托管 AeroTest 周边全部 MIT 开源生态资源，统一通过根索引 **[`registry.json`](./registry.json)** 收录 **18 项官方开源扩展**（3 款 `ATDP v1` 开源设备驱动 + 5 份 `device-quirks` ROM 兼容规则包 + 10 款零构建沙箱面板），覆盖 **5 大插件场景分类**（`device-driver` / `rom-quirks` / `studio-panel` / `automation-step` / `integration`）与 **三层安全信任链**（`declarative` / `sandbox` / `native-process`），并配套 **12 套双栖实战 `SKILL.md`** 与 **Go / Python / TypeScript 三语言驱动 SDK**：
 
 > **想快速定制专属沙箱面板、机型规则包或 `ATDP v1` 设备驱动？** 请阅读 **[《插件与驱动开发实战指南》](https://yingshuaichen.github.io/aerotest/zh/guide/plugin-authoring)**（当故障诊断卡暂未匹配现成插件时，还可一键复制 AI 写插件提示词或预填草稿直接创建）。

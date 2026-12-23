@@ -24,6 +24,7 @@ const enSidebar = [
   {
     text: "3. Open Plugin & Skill Ecosystem",
     items: [
+      { text: "Open-Source Mobile Engines (Trident)", link: "/guide/open-source-engines" },
       { text: "Plugins SDK & Seamless System Embedding", link: "/guide/plugins-and-harness" },
       { text: "Plugin Authoring Guide", link: "/guide/plugin-authoring" },
       { text: "CLI, MCP & Dual-Habitat Skills", link: "/guide/mcp-server" },
@@ -95,6 +96,7 @@ const zhSidebar = [
   {
     text: "3. 开放插件与技能生态",
     items: [
+      { text: "开源移动底层驱动矩阵（三叉戟）", link: "/zh/guide/open-source-engines" },
       { text: "插件 SDK 与系统无缝嵌入", link: "/zh/guide/plugins-and-harness" },
       { text: "插件开发总手册", link: "/zh/guide/plugin-authoring" },
       { text: "CLI、MCP 与双栖 Skill", link: "/zh/guide/mcp-server" },
@@ -220,6 +222,7 @@ export default defineConfig({
               {
                 text: "3. Open Plugin & Skill Ecosystem",
                 items: [
+                  { text: "Open-Source Mobile Engines (Trident)", link: "/guide/open-source-engines" },
                   { text: "Plugins SDK & Seamless System Embedding", link: "/guide/plugins-and-harness" },
                   { text: "Plugin Authoring Guide", link: "/guide/plugin-authoring" },
                   { text: "CLI, MCP & Dual-Habitat Skills", link: "/guide/mcp-server" },
@@ -327,6 +330,7 @@ export default defineConfig({
               {
                 text: "3. 开放插件与技能生态",
                 items: [
+                  { text: "开源移动底层驱动矩阵（三叉戟）", link: "/zh/guide/open-source-engines" },
                   { text: "插件 SDK 与系统无缝嵌入", link: "/zh/guide/plugins-and-harness" },
                   { text: "插件开发总手册", link: "/zh/guide/plugin-authoring" },
                   { text: "CLI、MCP 与双栖 Skill", link: "/zh/guide/mcp-server" },

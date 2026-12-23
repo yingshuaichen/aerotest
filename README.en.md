@@ -232,6 +232,18 @@ docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingsh
 
 ## Open Ecosystem
 
+### Standalone Open-Source Pure-Go Mobile Control Engines (AGPLv3 Dual-Licensed)
+
+In addition to the MIT plugin, Skill, and quirk packs in this repository, AeroTest open-sources its three single-binary zero-CGO platform engines (each shipping CLI, multi-tab Web Remote pool, Go SDK, and built-in MCP Server) — see **[Open-Source Mobile Control Engines](https://yingshuaichen.github.io/aerotest/guide/open-source-engines)**:
+
+| Open Engine | Target OS | Highlights |
+| :--- | :--- | :--- |
+| **[`aero-android`](https://github.com/yingshuaichen/aero-android)** | **Android 5–16+** | Pure-Go ADB Smart Socket + 60fps Scrcpy + zero-install `aero-u2.dex` (14 KB) + embedded CJK IME + WebView CDP + 24-tool MCP |
+| **[`aero-harmony`](https://github.com/yingshuaichen/aero-harmony)** | **HarmonyOS NEXT (API 12+)** | Pure-Go `hdc` + `uitest` daemon RPC + streaming capture + ArkWeb CDP + foldable adaptation + `.hap/.app` install + 23-tool MCP |
+| **[`aero-ios`](https://github.com/yingshuaichen/aero-ios)** | **iOS 15–27+ & Simulators** | Pure-Go `usbmuxd` + CoreMediaIO 60fps H.264/48kHz audio pool + RSD/DTX + WDA + WebKit + ESP32-S3 HID + 23-tool MCP |
+
+### Plugins, Device Drivers, Dual-Habitat Skills & Quirk Packs
+
 This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ecosystem around AeroTest, indexed in root **[`registry.json`](./registry.json)** (**18 official open-source entries**: 3 `device-driver` + 5 `rom-quirks` + 10 `studio-panel`) across **5 marketplace categories** (`device-driver`, `rom-quirks`, `studio-panel`, `automation-step`, `integration`) and a **3-tier security trust chain** (`declarative`, `sandbox`, `native-process`), alongside **12 official Dual-Habitat `SKILL.md` workflows** and **Go / Python / TypeScript driver SDKs**:
 
 > **Want to build your own studio panel, ROM rule pack, or `ATDP v1` device driver?** Read the step-by-step **[Plugin & Driver Authoring Guide](https://yingshuaichen.github.io/aerotest/guide/plugin-authoring)** (or copy the AI plugin-authoring prompt directly from any in-app Diagnostic Error Card when no off-the-shelf plugin matches).

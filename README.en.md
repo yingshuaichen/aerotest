@@ -1,12 +1,10 @@
 <div align="center">
 
-<img src="./docs-site/public/logo.svg" width="56" height="56" alt="AeroTest Logo" />
+<img src="./docs-site/public/logo.svg" width="48" height="48" alt="AeroTest Logo" />
 
 # AeroTest
 
-**Real-Device Verification Infrastructure for the AI Era**
-
-*AI has dramatically accelerated coding, yet mobile testing and verification still rely heavily on manual effort. AeroTest covers real **Android, iOS & HarmonyOS NEXT** devices in one zero-dependency binary — launch in 30s, wire up AI coding agents in 60s, 100% offline with zero telemetry.*
+**Real-Device Verification Infrastructure for the AI Era** · Single zero-dependency binary for **Android · iOS · HarmonyOS NEXT** · Launch in 30s · Connect AI agents in 60s · 100% Offline & Zero Telemetry
 
 [![Release](https://img.shields.io/github/v/release/yingshuaichen/aerotest?color=18181b&label=Release)](https://github.com/yingshuaichen/aerotest/releases/latest)
 [![Docs](https://img.shields.io/badge/Docs-Official%20Portal-2563eb.svg)](https://yingshuaichen.github.io/aerotest/)
@@ -15,9 +13,13 @@
 [![Offline & Zero Telemetry](https://img.shields.io/badge/100%25%20Offline-Zero%20Telemetry-0f172a.svg)](#privacy--security-100-offline-zero-telemetry-verifiable-by-packet-capture)
 [![License](https://img.shields.io/badge/Ecosystem-MIT%20Open-6366f1.svg)](./LICENSE)
 
-[**`简体中文`**](./README.md) | **`English`**
+[**`简体中文`**](./README.md) | **`English`** · [**Official Docs**](https://yingshuaichen.github.io/aerotest/) · [**30s Install**](#30-second-install--launch) · [**60s MCP**](#connect-ai-coding-agents-in-60s-mobile-mcp--dual-habitat-skills) · [**Privacy**](#privacy--security-100-offline-zero-telemetry-verifiable-by-packet-capture) · [**Preview**](#product-preview) · [**Downloads**](#editions--downloads) · [**Ecosystem**](#open-ecosystem)
 
-[**Official Docs**](https://yingshuaichen.github.io/aerotest/) · [**30s Install & Launch**](#30-second-install--launch) · [**60s Mobile MCP**](#connect-ai-coding-agents-in-60s-mobile-mcp--dual-habitat-skills) · [**Offline & Privacy**](#privacy--security-100-offline-zero-telemetry-verifiable-by-packet-capture) · [**Product Preview**](#product-preview) · [**Editions & Downloads**](#editions--downloads) · [**Open Ecosystem**](#open-ecosystem)
+<p align="center">
+  <img src="./docs-site/public/screenshots/01-ai-workbench.png" alt="AeroTest 1:1:1 Tri-Pane AI & Real-Device Control Workbench" width="100%" />
+  <br />
+  <sub>1:1:1 Tri-Pane AI Real-Device Control Workbench: Natural-Language AI Command Stream · 60fps Live Real-Device Control & Human Takeover · Real-Time UI Tree (#E1/#E2) & Plugin Sandbox</sub>
+</p>
 
 </div>
 
@@ -163,9 +165,7 @@ aerotest devices --json
 ## Product Preview
 
 ### 1. AI Omni-Workbench & High-Freedom Workspace
-Drive real phones in natural language with live execution traces, mid-run steering, compact button numbering with anti-popup mis-click protection, 4-state mutex takeover on login/CAPTCHA, 1-click YAML export, and a sandboxed 3rd-pane plugin slot. Built with progressive `1:1:1` split expansion, centered-handle resizing, double-click reset, edge-dock minimize, pop-out secondary windows, and instant AI/Classic mode switching.
-
-![AI Omni-Workbench](./docs-site/public/screenshots/01-ai-workbench.png)
+Drive real phones in natural language with live execution traces, mid-run steering, compact button numbering with anti-popup mis-click protection, 4-state mutex takeover on login/CAPTCHA, 1-click YAML export, and a sandboxed 3rd-pane plugin slot. Built with progressive `1:1:1` split expansion, centered-handle resizing, double-click reset, edge-dock minimize, pop-out secondary windows, and instant AI/Classic mode switching *(see the full tri-pane control workbench preview at the [top of this README](#aerotest))*.
 
 ### 2. Script Automation Recording, Dual-Mode Playback & 4-Stage Studio
 **Record once on 1 device → reuse your Page & Element Library → replay deterministically across N devices.**

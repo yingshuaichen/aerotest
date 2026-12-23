@@ -1,12 +1,10 @@
 <div align="center">
 
-<img src="./docs-site/public/logo.svg" width="56" height="56" alt="AeroTest Logo" />
+<img src="./docs-site/public/logo.svg" width="48" height="48" alt="AeroTest Logo" />
 
 # AeroTest
 
-**AI 时代的移动真机测试与验证基础设施**
-
-*AI 时代极大加速了编码，但移动端的测试与验证仍需大量人工参与。AeroTest 用一个零依赖单文件二进制覆盖 **Android、iOS 与 HarmonyOS NEXT**，30 秒启动本机真机工作台，60 秒接入 AI 编程助手，100% 纯离线零遥测。*
+**AI 时代的移动真机测试与验证基础设施** · 单文件零依赖覆盖 **Android · iOS · HarmonyOS NEXT** · 30 秒本地启动 · 60 秒接入 AI 编程助手 · 100% 纯离线零遥测
 
 [![Release](https://img.shields.io/github/v/release/yingshuaichen/aerotest?color=18181b&label=Release)](https://github.com/yingshuaichen/aerotest/releases/latest)
 [![Docs](https://img.shields.io/badge/Docs-%E5%AE%98%E6%96%B9%E6%96%87%E6%A1%A3-2563eb.svg)](https://yingshuaichen.github.io/aerotest/zh/)
@@ -15,9 +13,13 @@
 [![Offline & Zero Telemetry](https://img.shields.io/badge/100%25%20Offline-Zero%20Telemetry-0f172a.svg)](#隐私与安全承诺100-纯离线零遥测可抓包自证)
 [![License](https://img.shields.io/badge/Ecosystem-MIT%20Open-6366f1.svg)](./LICENSE)
 
-**`简体中文`** | [**`English`**](./README.en.md)
+**`简体中文`** | [**`English`**](./README.en.md) · [**官方文档**](https://yingshuaichen.github.io/aerotest/zh/) · [**30 秒启动**](#30-秒安装与启动) · [**60 秒接入 MCP**](#60-秒接入-ai-编程助手mobile-mcp-与双栖-skill) · [**隐私与安全**](#隐私与安全承诺100-纯离线零遥测可抓包自证) · [**产品预览**](#产品预览) · [**版本与下载**](#版本与下载) · [**开放生态**](#开放生态共建)
 
-[**官方文档**](https://yingshuaichen.github.io/aerotest/zh/) · [**30 秒安装与启动**](#30-秒安装与启动) · [**60 秒接入 MCP**](#60-秒接入-ai-编程助手mobile-mcp-与双栖-skill) · [**隐私与安全**](#隐私与安全承诺100-纯离线零遥测可抓包自证) · [**产品预览**](#产品预览) · [**版本与下载**](#版本与下载) · [**开放生态**](#开放生态共建)
+<p align="center">
+  <img src="./docs-site/public/screenshots/01-ai-workbench.png" alt="AeroTest 1:1:1 三联屏 AI 真机协同与控件树控制工作台" width="100%" />
+  <br />
+  <sub>1:1:1 三联屏 AI 真机控制工作台：左侧自然语言总控与执行流 · 中间 60fps 实时真机操控与人工接管 · 右侧实时控件树（#E1/#E2）与插件沙箱</sub>
+</p>
 
 </div>
 
@@ -163,9 +165,7 @@ aerotest devices --json
 ## 产品预览
 
 ### 1. AI 三联总控台与高自由度工作台
-左侧自然语言指挥与运行中随时口头纠偏，中间 60fps 实时真机画布与 4 态互斥一键人工接管，右侧实时控件树与沙箱插件槽。支持渐进式 `1:1:1` 分屏展开、居中抓手无级拖拽、双击复位、侧栏贴边折叠、真机画面副屏飞出，以及 AI 工作台与经典模式一键切换。
-
-![AI 三联总控台](./docs-site/public/screenshots/01-ai-workbench.png)
+左侧自然语言指挥与运行中随时口头纠偏，中间 60fps 实时真机画布与 4 态互斥一键人工接管，右侧实时控件树与沙箱插件槽。支持渐进式 `1:1:1` 分屏展开、居中抓手无级拖拽、双击复位、侧栏贴边折叠、真机画面副屏飞出，以及 AI 工作台与经典模式一键切换（完整三联屏控制界面见[顶部首屏预览](#aerotest)）。
 
 ### 2. 脚本自动化录制、双模回放与四阶测试工程中心
 **单机录制一次 → 优先复用页面与元素库 → 确定性双模回放 → 驱动 1 控 N 与批量自动化。**

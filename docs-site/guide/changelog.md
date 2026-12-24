@@ -4,6 +4,27 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.4.3
+
+**Theme: Four-Tier Edition Architecture (Personal / Pro / Team / Enterprise), Dual-Mode Ed25519 Licensing (Air-Gapped Offline & 35-Day Subscription Lease), System Auto-Locale Detection & Open-Source Mobile Driver Unification**
+
+### Four-Tier Commercial Architecture & Dual-Mode Licensing
+- **New `Pro` Tier & Zero-Rollback `Personal` Free Commitment**:
+  - Introduced the individual **Pro** tier (1 node, up to 10 devices, 2 bound personal computers, 5 scheduled patrols, 2 alert channels, AI self-healing test diagnosis, one-click AI bug forensics bundles in UI & MCP, and natural-language Mock generation) alongside **Personal** (Free Forever, 1 node / 5 local USB devices), **Team** (LAN `0.0.0.0`, unlimited seats, 2 nodes / 15 devices base + capacity add-ons), and **Enterprise** (HA cluster, RBAC/SSO/approvals/audit, white-label embed, air-gapped offline delivery).
+  - Every local Personal Free capability shipped in v1.3.x–v1.4.2 remains 100% free forever with zero data lockout upon license expiry.
+- **Dual-Mode Ed25519 Licensing (`AERO1 v2`) & License Management UI**:
+  - Supports both **100% Offline** mode (zero outbound HTTP requests, optional hardware-independent instance fingerprint binding, 14-day grace period) and opt-in **Online Subscription** mode (activation code exchange for a 35-day offline lease with automatic 7-day background refresh and self-serve remote machine unbinding).
+  - Upgraded **Extensions → License & Plan** with a topbar tier indicator, dual-currency (`USD / CNY`) plan matrix, one-click 14-day Team trial, drag-and-drop `.lic` import, and direct links to the bilingual Pricing guide and Self-Serve Customer Portal.
+
+### Global Localization, Auto-Locale & Driver Engine Unification
+- **Automatic System Locale Detection & Full English UI Coverage**:
+  - Web Studio, Desktop Client, and the VitePress documentation portal now automatically match your OS/browser language (`English` / `简体中文`) with one-click switching at any time, paired with refreshed Retina screenshots and new bilingual **Pricing** documentation pages (`/guide/pricing` & `/zh/guide/pricing`).
+  - Added Linux AppStream desktop metadata for cleaner Linux desktop integration.
+- **Unified Open-Source Mobile Driver Engines**:
+  - Consolidated Android, iOS, and HarmonyOS NEXT low-level device drivers onto the standalone open-source driver releases (`aero-ios` v0.3.1, `aero-harmony` v0.3.0, `aero-android` v0.3.0) via thin adapters.
+
+---
+
 ## v1.4.2
 
 **Theme: macOS All-Version iOS 60fps Hardware H.264 Video + 48kHz Audio Mirroring (Native CoreMediaIO), Zero-WDA Plug-and-View Mirror Mode, Boundary Swipe & 2GB-RAM SpringBoard UI-Tree Anti-OOM Hardening**

@@ -2,7 +2,7 @@
 
 Diagnose crashes, slow APIs, janky animations, and overseas network failures right beside your live device screen — without switching to external proxies or rooting phones.
 
-![Deep Diagnostics Lab](/screenshots/04-diagnostics-lab.png)
+![Deep Diagnostics Lab](/screenshots/en/04-diagnostics-lab.png)
 
 ---
 

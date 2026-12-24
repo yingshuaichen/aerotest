@@ -40,7 +40,7 @@ import { withBase } from 'vitepress'
         <span class="at-eyebrow">Step 01 · Install &amp; Launch</span>
         <h2 class="at-section-title">30 秒安装并启动 AeroTest</h2>
         <p class="at-section-subtitle">
-          以下方式<strong>任选其一即可</strong>：原生桌面客户端（<code>.dmg</code> / <code>.exe</code> / <code>.AppImage</code>）、一行安装脚本或 <code>npx</code> 免安装直启（启动后自动打开 <code>http://localhost:8080</code>，支持 <code>--no-open</code>）。内置单文件 SQLite 保存在 <code>~/.aerotest/</code>；默认<strong>简体中文</strong>，<strong>右上角随时切换英文</strong>。
+          以下方式<strong>任选其一即可</strong>：原生桌面客户端（<code>.dmg</code> / <code>.exe</code> / <code>.AppImage</code>）、一行安装脚本或 <code>npx</code> 免安装直启（启动后自动打开 <code>http://localhost:8080</code>，支持 <code>--no-open</code>）。内置单文件 SQLite 保存在 <code>~/.aerotest/</code>；界面默认<strong>自动跟随系统语言</strong>（中文环境显示简体中文，非中文环境显示英文），<strong>顶栏随时一键切换中/英文</strong>。
         </p>
       </div>
       <div class="at-quickstart-grid">

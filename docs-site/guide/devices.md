@@ -2,7 +2,7 @@
 
 AeroTest automatically discovers connected USB devices across all three mobile platforms — no manual daemon juggling required — unlocking sub-40ms remote control, **multi-tab seamless stream pooling & multi-viewer control arbitration**, **built-in Device File Manager** (browse, upload & download), **persistent screenshot & screen-recording capture with 1-click sharing**, concurrent installs with **install-time popup guard**, and an **adaptive multi-device live wall (2/3/4-column switch, not capped at 2×2) with 1-to-N semantic sync**.
 
-![Multi-Platform Device Hub](/screenshots/03-device-hub.png)
+![Multi-Platform Device Hub](/screenshots/en/03-device-hub.png)
 
 ---
 

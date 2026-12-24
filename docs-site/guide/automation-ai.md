@@ -2,7 +2,7 @@
 
 Scale smoothly from operating one real phone to **Script Automation Recording & Dual-Mode Playback** — the core foundation for **1-to-N multi-device orchestration, batch operations, parallel regression suites, and deterministic CI/CD release gates**.
 
-![4-Stage Test Engineering Studio](/screenshots/02-engineering-studio.png)
+![4-Stage Test Engineering Studio](/screenshots/en/02-engineering-studio.png)
 
 ---
 
@@ -85,7 +85,7 @@ aerotest run ./tests/checkout-smoke.yaml \
 | **`1`** | One or more assertions failed or timed out |
 | **`2`** | Invalid CLI arguments, YAML syntax, or server connection error |
 
-![Multi-Device Suites & 3-State Release Gates](/screenshots/07-suites-and-gates.png)
+![Multi-Device Suites & 3-State Release Gates](/screenshots/en/07-suites-and-gates.png)
 
 ---
 
@@ -95,7 +95,7 @@ aerotest run ./tests/checkout-smoke.yaml \
 - **Scheduled Cron Patrols**: Configure recurring 5-field Cron or `@every` schedules in **Engineering → Scheduled Patrols (`⌘4`)** to run saved suites, test cases, or AI smoke patrols automatically with overlap protection.
 - **Multi-Channel Alerting**: Connect **Feishu**, **DingTalk** (HMAC-SHA256 signed), **WeCom**, **Slack** (Block Kit), or custom signed **Webhooks** in **Extensions → Alert Channels (`⌘6`)** for suite/patrol/visual failures, unexpected device disconnects, and battery thermal alerts (`≥ 42°C`).
 
-![Unified Execution Runs & Reports](/screenshots/08-unified-runs.png)
+![Unified Execution Runs & Reports](/screenshots/en/08-unified-runs.png)
 
 ::: tip Migrating Large Legacy W3C WebDriver Suites?
 **AeroTest Enterprise** includes a built-in pure-Go `/wd/hub` W3C WebDriver gateway so existing Python/Java/JS W3C WebDriver suites can target your AeroTest fleet directly without maintaining heavy external hub clusters.

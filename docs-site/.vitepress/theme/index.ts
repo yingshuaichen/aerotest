@@ -1,6 +1,188 @@
 import DefaultTheme from "vitepress/theme";
-import type { Theme } from "vitepress";
+import type { Router, Theme } from "vitepress";
 import "./custom.css";
+
+type DocsLocale = "en" | "zh";
+
+const DOCS_LOCALE_KEY = "aerotest.docs.locale";
+const DOCS_AUTO_REDIRECT_FLAG = "aerotest.docs.auto_redirected";
+
+function normalizeBase(base: string | undefined): string {
+  let normalized = base || "/";
+  if (!normalized.startsWith("/")) normalized = `/${normalized}`;
+  if (!normalized.endsWith("/")) normalized = `${normalized}/`;
+  return normalized;
+}
+
+function stripBase(pathname: string, base: string): string {
+  const normalizedBase = normalizeBase(base);
+  const baseNoTrail = normalizedBase.slice(0, -1);
+  if (normalizedBase !== "/" && pathname === baseNoTrail) {
+    return "/";
+  }
+  if (pathname.startsWith(normalizedBase)) {
+    return `/${pathname.slice(normalizedBase.length)}`;
+  }
+  return pathname.startsWith("/") ? pathname : `/${pathname}`;
+}
+
+function isZhRelPath(relPath: string): boolean {
+  return relPath === "/zh" || relPath.startsWith("/zh/");
+}
+
+function isEnRootRelPath(relPath: string): boolean {
+  return relPath === "/" || relPath === "/index.html";
+}
+
+function getLocaleFromPathname(pathname: string, base: string): DocsLocale {
+  return isZhRelPath(stripBase(pathname, base)) ? "zh" : "en";
+}
+
+function safeGetStoredLocale(): DocsLocale | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const val = window.localStorage.getItem(DOCS_LOCALE_KEY);
+    return val === "en" || val === "zh" ? val : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStoredLocale(locale: DocsLocale): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(DOCS_LOCALE_KEY, locale);
+  } catch {
+    // Ignore SecurityError / QuotaExceededError in restricted storage environments
+  }
+}
+
+function safeMarkAutoRedirectFlag(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(DOCS_AUTO_REDIRECT_FLAG, "1");
+  } catch {
+    // Ignore restricted sessionStorage errors
+  }
+}
+
+function safeConsumeAutoRedirectFlag(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const flagged = window.sessionStorage.getItem(DOCS_AUTO_REDIRECT_FLAG) === "1";
+    if (flagged) {
+      window.sessionStorage.removeItem(DOCS_AUTO_REDIRECT_FLAG);
+    }
+    return flagged;
+  } catch {
+    return false;
+  }
+}
+
+function detectBrowserLocale(): DocsLocale {
+  if (typeof navigator === "undefined") return "en";
+  const primary =
+    (Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages[0]
+      : navigator.language) || "";
+  return primary.toLowerCase().startsWith("zh") ? "zh" : "en";
+}
+
+function isReferrerFromSameSiteZh(base: string): boolean {
+  if (typeof window === "undefined" || typeof document === "undefined") return false;
+  if (!document.referrer) return false;
+  try {
+    const refUrl = new URL(document.referrer);
+    if (refUrl.origin !== window.location.origin) return false;
+    return isZhRelPath(stripBase(refUrl.pathname, base));
+  } catch {
+    return false;
+  }
+}
+
+function resolveZhRootUrl(pathname: string, base: string): string {
+  const normalizedBase = normalizeBase(base);
+  const baseNoTrail = normalizedBase.slice(0, -1);
+  const prefix =
+    normalizedBase !== "/" &&
+    (pathname === baseNoTrail || pathname.startsWith(normalizedBase))
+      ? normalizedBase
+      : "/";
+  return `${prefix}zh/${window.location.search}${window.location.hash}`;
+}
+
+/**
+ * Auto-detects browser language on first visit to the English root entry while
+ * always respecting explicit user locale selection and preventing redirect loops.
+ * Returns true if an immediate redirect to `/zh/` was triggered.
+ */
+function setupLocaleRouting(router: Router, siteBase: string): boolean {
+  if (typeof window === "undefined") return false;
+
+  const base = normalizeBase(siteBase);
+  const pathname = window.location.pathname;
+  const relPath = stripBase(pathname, base);
+  const storedLocale = safeGetStoredLocale();
+
+  if (isEnRootRelPath(relPath)) {
+    if (isReferrerFromSameSiteZh(base)) {
+      // User came from same-site `/zh/` back to English root (e.g. open in new tab or full reload).
+      safeSetStoredLocale("en");
+    } else if (!storedLocale && detectBrowserLocale() === "zh") {
+      safeMarkAutoRedirectFlag();
+      window.location.replace(resolveZhRootUrl(pathname, base));
+      return true;
+    }
+  } else if (isZhRelPath(relPath)) {
+    const wasAutoRedirected = safeConsumeAutoRedirectFlag();
+    if (!wasAutoRedirected && !storedLocale) {
+      safeSetStoredLocale("zh");
+    }
+  }
+
+  let activeLocale: DocsLocale = getLocaleFromPathname(pathname, base);
+
+  const win = window as Window & { __atLocaleSwitcherReady?: boolean };
+  if (!win.__atLocaleSwitcherReady) {
+    win.__atLocaleSwitcherReady = true;
+    document.addEventListener(
+      "click",
+      (ev) => {
+        const target = ev.target as HTMLElement | null;
+        const anchor = target?.closest<HTMLAnchorElement>(
+          ".VPNavBarTranslations a[href], .VPNavBarExtra .translations a[href], .VPNavScreenTranslations a[href]",
+        );
+        if (!anchor) return;
+        try {
+          const targetUrl = new URL(anchor.href, window.location.origin);
+          if (targetUrl.origin !== window.location.origin) return;
+          safeSetStoredLocale(getLocaleFromPathname(targetUrl.pathname, base));
+        } catch {
+          // Ignore malformed URLs
+        }
+      },
+      true,
+    );
+  }
+
+  const prevAfterRouteChange =
+    router.onAfterRouteChange ?? router.onAfterRouteChanged;
+  router.onAfterRouteChange = (to: string) => {
+    prevAfterRouteChange?.(to);
+    try {
+      const targetUrl = new URL(to, window.location.origin);
+      const nextLocale = getLocaleFromPathname(targetUrl.pathname, base);
+      if (nextLocale !== activeLocale) {
+        activeLocale = nextLocale;
+        safeSetStoredLocale(nextLocale);
+      }
+    } catch {
+      // Ignore malformed route strings
+    }
+  };
+
+  return false;
+}
 
 const COPY_ICON =
   '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
@@ -153,22 +335,29 @@ function initImageLightbox() {
 
 export default {
   extends: DefaultTheme,
-  enhanceApp({ router }) {
-    initImageLightbox();
-    if (typeof window !== "undefined") {
-      const scheduleEnhance = () => {
-        window.requestAnimationFrame(() => enhanceCommandCards());
-      };
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", scheduleEnhance);
-      } else {
-        scheduleEnhance();
-      }
-      const prevAfterRouteChanged = router.onAfterRouteChanged;
-      router.onAfterRouteChanged = (to: string) => {
-        prevAfterRouteChanged?.(to);
-        scheduleEnhance();
-      };
+  enhanceApp({ router, siteData }) {
+    if (typeof window === "undefined") return;
+
+    if (setupLocaleRouting(router, siteData.value.base)) {
+      return;
     }
+
+    initImageLightbox();
+
+    const scheduleEnhance = () => {
+      window.requestAnimationFrame(() => enhanceCommandCards());
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", scheduleEnhance);
+    } else {
+      scheduleEnhance();
+    }
+
+    const prevAfterRouteChange =
+      router.onAfterRouteChange ?? router.onAfterRouteChanged;
+    router.onAfterRouteChange = (to: string) => {
+      prevAfterRouteChange?.(to);
+      scheduleEnhance();
+    };
   },
 } satisfies Theme;

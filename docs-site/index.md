@@ -28,7 +28,7 @@ import { withBase } from 'vitepress'
         <a class="at-btn at-btn-ghost" href="https://github.com/yingshuaichen/aerotest/releases" target="_blank" rel="noreferrer">GitHub Releases</a>
       </div>
       <div class="at-media-frame at-hero-media">
-        <video :src="withBase('/screenshots/aerotest-demo.mp4')" :poster="withBase('/screenshots/01-ai-workbench.png')" controls playsinline preload="metadata"></video>
+        <video :src="withBase('/screenshots/aerotest-demo.mp4')" :poster="withBase('/screenshots/en/01-ai-workbench.png')" controls playsinline preload="metadata"></video>
       </div>
     </div>
   </section>
@@ -40,7 +40,7 @@ import { withBase } from 'vitepress'
         <span class="at-eyebrow">Step 01 · Install &amp; Launch</span>
         <h2 class="at-section-title">Install &amp; Launch in 30 Seconds</h2>
         <p class="at-section-subtitle">
-          Choose <strong>any one</strong> option below — native Desktop App (<code>.dmg</code> / <code>.exe</code> / <code>.AppImage</code>), 1-line CLI script, or zero-install <code>npx</code> (auto-opens <code>http://localhost:8080</code>; pass <code>--no-open</code> in headless/CI). Embedded zero-config SQLite lives in <code>~/.aerotest/</code>; defaults to <strong>Simplified Chinese</strong> with <strong>1-click switching to English</strong> in the top-right header.
+          Choose <strong>any one</strong> option below — native Desktop App (<code>.dmg</code> / <code>.exe</code> / <code>.AppImage</code>), 1-line CLI script, or zero-install <code>npx</code> (auto-opens <code>http://localhost:8080</code>; pass <code>--no-open</code> in headless/CI). Embedded zero-config SQLite lives in <code>~/.aerotest/</code>; the UI automatically follows your system language (English by default outside Chinese locales; Simplified Chinese in Chinese locales) with <strong>1-click switching</strong> in the top bar.
         </p>
       </div>
       <div class="at-quickstart-grid">
@@ -269,7 +269,7 @@ aerotest devices --json</code></pre>
           </div>
           <div class="at-showcase-media">
             <div class="at-media-frame">
-              <img :src="withBase('/screenshots/03-device-hub.png')" alt="AeroTest Device Coverage & Remote Control" loading="lazy" />
+              <img :src="withBase('/screenshots/en/03-device-hub.png')" alt="AeroTest Device Coverage & Remote Control" loading="lazy" />
             </div>
           </div>
         </div>
@@ -291,7 +291,7 @@ aerotest devices --json</code></pre>
           </div>
           <div class="at-showcase-media">
             <div class="at-media-frame">
-              <img :src="withBase('/screenshots/01-ai-workbench.png')" alt="AeroTest AI-Native Workbench" loading="lazy" />
+              <img :src="withBase('/screenshots/en/01-ai-workbench.png')" alt="AeroTest AI-Native Workbench" loading="lazy" />
             </div>
           </div>
         </div>
@@ -317,7 +317,7 @@ aerotest devices --json</code></pre>
           </div>
           <div class="at-showcase-media">
             <div class="at-media-frame">
-              <img :src="withBase('/screenshots/05-plugin-sandbox.png')" alt="AeroTest Open Plugin & Skill Ecosystem" loading="lazy" />
+              <img :src="withBase('/screenshots/en/05-plugin-sandbox.png')" alt="AeroTest Open Plugin & Skill Ecosystem" loading="lazy" />
             </div>
           </div>
         </div>
@@ -339,7 +339,7 @@ aerotest devices --json</code></pre>
           </div>
           <div class="at-showcase-media">
             <div class="at-media-frame">
-              <img :src="withBase('/screenshots/02-engineering-studio.png')" alt="AeroTest Script Recording, Dual-Mode Playback & Test Engineering" loading="lazy" />
+              <img :src="withBase('/screenshots/en/02-engineering-studio.png')" alt="AeroTest Script Recording, Dual-Mode Playback & Test Engineering" loading="lazy" />
             </div>
           </div>
         </div>

@@ -76,7 +76,7 @@ Ask your AI coding agent — e.g. *"Install the newly built APK on my phone, wal
 2. **Read Real UI Tree / Screenshot**: Calls `dump_ui_hierarchy` first for compact button numbers (`#E1`, `#E2`) and `snapshotId` stale-page protection (calling `capture_screenshot` only when visual verification is needed);
 3. **Test, Triage & Fix**: Drives the flow via `tap` / `input_text` / `batch_actions`, pulls `read_device_logs` and `capture_bug_triage_pack` on failure, patches the bug, and re-verifies right away.
 
-![Dual-Habitat Skills Library](/screenshots/06-skills-library.png)
+![Dual-Habitat Skills Library](/screenshots/en/06-skills-library.png)
 
 ---
 

@@ -6,7 +6,7 @@ AeroTest follows a **Core-Closed, Ecosystem-Open** philosophy built around **5 p
 Follow our step-by-step **[Plugin & Driver Authoring Guide](/guide/plugin-authoring)** for complete manifest schemas, 3-language driver SDK tutorials, offline `.atplugin`/`.zip` packaging, and SHA-256 trust workflows.
 :::
 
-![Sandboxed 3rd-Pane Plugin Slot](/screenshots/05-plugin-sandbox.png)
+![Sandboxed 3rd-Pane Plugin Slot](/screenshots/en/05-plugin-sandbox.png)
 
 ---
 

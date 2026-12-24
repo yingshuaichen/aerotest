@@ -8,7 +8,7 @@ Great testing tools are defined not only by architecture, but by the daily detai
 
 The AI Workbench opens as a clean, centered command input with zero visual clutter. Once a task targets a phone, a live 60fps device canvas smoothly glides open beside it; when deeper inspection is needed, a third pane expands into an equal `1:1:1` tri-pane studio for UI trees, network tools, or plugins.
 
-![AI Tri-Pane Workbench](/screenshots/01-ai-workbench.png)
+![AI Tri-Pane Workbench](/screenshots/en/01-ai-workbench.png)
 
 - **Instant Mode Switching**: Toggle freely between **AI Workbench Mode** and **Classic Mode (Device Hub first)** from the top bar at any time.
 
@@ -78,7 +78,7 @@ Instead of dumping raw stack traces on screen, every error across AeroTest uses 
 
 Editing a 15-step flow should never force you to replay from step 1 every time. AeroTest's Test Engineering Studio supports iterative debugging out of the box:
 
-![Test Engineering Studio](/screenshots/02-engineering-studio.png)
+![Test Engineering Studio](/screenshots/en/02-engineering-studio.png)
 
 - **Disable Individual Steps**: Temporarily toggle steps off while isolating an issue;
 - **Run From This Step**: Start execution directly from any intermediate step against the current screen state;
@@ -90,7 +90,7 @@ Editing a 15-step flow should never force you to replay from step 1 every time. 
 
 Standard pass/fail flags can hide untested flows or empty network captures behind misleading green badges:
 
-![Unified Run Report & Tri-State Gates](/screenshots/08-unified-runs.png)
+![Unified Run Report & Tri-State Gates](/screenshots/en/08-unified-runs.png)
 
 - **Strict Tri-State Outcomes**: Explicitly separates **Passed / Failed / Not Tested** so skipped steps never masquerade as passing gates;
 - **Zero-Traffic Detection**: Flags zero-traffic network runs automatically to prevent false greens when requests never fired.

@@ -16,7 +16,7 @@ import { withBase } from 'vitepress'
     <div class="at-container at-container-hero at-hero">
       <div class="at-hero-badge">
         <span class="at-hero-dot"></span>
-        <span>AEROTEST v1.4.3 · ANDROID · iOS · HARMONYOS NEXT · 100% OFFLINE &amp; ZERO TELEMETRY</span>
+        <span>AEROTEST v1.5.0 · ANDROID · iOS · HARMONYOS NEXT · 100% OFFLINE &amp; ZERO TELEMETRY</span>
       </div>
       <h1 class="at-hero-title">Real-Device Verification for the AI Era</h1>
       <p class="at-hero-tagline">
@@ -64,8 +64,8 @@ aerotest up</code></pre>
       <div class="at-downloads-grid">
         <div class="at-dl-card">
           <div class="at-dl-head">
-            <h3>Native Desktop App Installers (v1.4.3 · Double-Click)</h3>
-            <a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
+            <h3>Native Desktop App Installers (v1.5.0 · Double-Click)</h3>
+            <a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
           </div>
           <div class="at-dl-table-wrap">
             <table class="at-dl-table">
@@ -73,18 +73,18 @@ aerotest up</code></pre>
                 <tr><th>Platform</th><th>Downloads</th></tr>
               </thead>
               <tbody>
-                <tr><td>macOS Apple Silicon (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/AeroTest-Desktop-1.4.3-mac-arm64.dmg">mac-arm64.dmg</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/AeroTest-Desktop-1.4.3-mac-arm64.zip">.zip</a></td></tr>
-                <tr><td>macOS Intel (<code>x64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/AeroTest-Desktop-1.4.3-mac-x64.dmg">mac-x64.dmg</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/AeroTest-Desktop-1.4.3-mac-x64.zip">.zip</a></td></tr>
-                <tr><td>Windows (<code>x64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/AeroTest-Desktop-1.4.3-win-x64.exe">win-x64.exe</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/AeroTest-Desktop-1.4.3-win-x64.zip">.zip</a></td></tr>
-                <tr><td>Linux (<code>x86_64</code> / <code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/AeroTest-Desktop-1.4.3-linux-x86_64.AppImage">linux-x86_64.AppImage</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/AeroTest-Desktop-1.4.3-linux-amd64.deb">.deb</a></td></tr>
+                <tr><td>macOS Apple Silicon (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/AeroTest-Desktop-1.5.0-mac-arm64.dmg">mac-arm64.dmg</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/AeroTest-Desktop-1.5.0-mac-arm64.zip">.zip</a></td></tr>
+                <tr><td>macOS Intel (<code>x64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/AeroTest-Desktop-1.5.0-mac-x64.dmg">mac-x64.dmg</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/AeroTest-Desktop-1.5.0-mac-x64.zip">.zip</a></td></tr>
+                <tr><td>Windows (<code>x64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/AeroTest-Desktop-1.5.0-win-x64.exe">win-x64.exe</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/AeroTest-Desktop-1.5.0-win-x64.zip">.zip</a></td></tr>
+                <tr><td>Linux (<code>x86_64</code> / <code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/AeroTest-Desktop-1.5.0-linux-x86_64.AppImage">linux-x86_64.AppImage</a><span class="at-dl-sep">/</span><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/AeroTest-Desktop-1.5.0-linux-amd64.deb">.deb</a></td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="at-dl-card">
           <div class="at-dl-head">
-            <h3>6-Platform Single-File Binaries (v1.4.3 · Servers / CI)</h3>
-            <a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
+            <h3>6-Platform Single-File Binaries (v1.5.0 · Servers / CI)</h3>
+            <a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/SHA256SUMS.txt" target="_blank" rel="noreferrer">SHA256SUMS.txt</a>
           </div>
           <div class="at-dl-table-wrap">
             <table class="at-dl-table">
@@ -92,12 +92,12 @@ aerotest up</code></pre>
                 <tr><th>Platform</th><th>Binary Archive</th></tr>
               </thead>
               <tbody>
-                <tr><td>macOS Apple Silicon (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/aerotest-v1.4.3-darwin-arm64.tar.gz">aerotest-v1.4.3-darwin-arm64.tar.gz</a></td></tr>
-                <tr><td>macOS Intel (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/aerotest-v1.4.3-darwin-amd64.tar.gz">aerotest-v1.4.3-darwin-amd64.tar.gz</a></td></tr>
-                <tr><td>Linux (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/aerotest-v1.4.3-linux-amd64.tar.gz">aerotest-v1.4.3-linux-amd64.tar.gz</a></td></tr>
-                <tr><td>Linux (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/aerotest-v1.4.3-linux-arm64.tar.gz">aerotest-v1.4.3-linux-arm64.tar.gz</a></td></tr>
-                <tr><td>Windows x64 (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/aerotest-v1.4.3-windows-amd64.zip">aerotest-v1.4.3-windows-amd64.zip</a></td></tr>
-                <tr><td>Windows ARM64 (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.4.3/aerotest-v1.4.3-windows-arm64.zip">aerotest-v1.4.3-windows-arm64.zip</a></td></tr>
+                <tr><td>macOS Apple Silicon (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/aerotest-v1.5.0-darwin-arm64.tar.gz">aerotest-v1.5.0-darwin-arm64.tar.gz</a></td></tr>
+                <tr><td>macOS Intel (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/aerotest-v1.5.0-darwin-amd64.tar.gz">aerotest-v1.5.0-darwin-amd64.tar.gz</a></td></tr>
+                <tr><td>Linux (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/aerotest-v1.5.0-linux-amd64.tar.gz">aerotest-v1.5.0-linux-amd64.tar.gz</a></td></tr>
+                <tr><td>Linux (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/aerotest-v1.5.0-linux-arm64.tar.gz">aerotest-v1.5.0-linux-arm64.tar.gz</a></td></tr>
+                <tr><td>Windows x64 (<code>amd64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/aerotest-v1.5.0-windows-amd64.zip">aerotest-v1.5.0-windows-amd64.zip</a></td></tr>
+                <tr><td>Windows ARM64 (<code>arm64</code>)</td><td><a href="https://github.com/yingshuaichen/aerotest/releases/download/v1.5.0/aerotest-v1.5.0-windows-arm64.zip">aerotest-v1.5.0-windows-arm64.zip</a></td></tr>
               </tbody>
             </table>
           </div>

@@ -15,24 +15,37 @@ AeroTest 将三端底层真机控制引擎剥离并以 **AGPLv3 + 商业双授�
 学会一个引擎，零成本上手另外两个平台：
 
 - **一行启动多标签远控台（`up`）**：内置暗色/浅色零构建远控工作台，多标签共享同一条硬件流、支持多机 **Grid Wall 监控墙**、WebM 录屏、右侧 `#E1` 控件树高亮与混合 H5 CDP 控制台。
-- **智能共享通道 MCP（`mcp` & `mcp install`）**：自动感知本机运行中的 `up` 服务并共享真机流池（零 USB 争抢），未启动远控台时无头 `stdio` 直连真机；一行注册至 **Codex、Claude Code、Claude Desktop、Cursor、Trae、Antigravity**。
+- **智能共享通道 MCP（`mcp` & `mcp install`）**：自动感知本机运行中的 `up` 服务并共享真机流池（零 USB 争抢），未启动远控台时无头 `stdio` 直连真机；一行注册至 **16 款国内外主流 AI 客户端**（**Codex、Claude Code、Claude Desktop、Antigravity、Cursor、Trae、Trae CN、Windsurf、VS Code、Cline、Roo Code、Kiro、Gemini CLI、Qwen Code、OpenCode、Cherry Studio**），支持 `--npx` 零安装便携配置与通用 `~/.agents/skills/` Skill 同步。
 - **`#E1..#En` 极简索引 + `STALE_SNAPSHOT` 防弹窗误触**：避免 AI 盲目截图烧 Token，操作前核对页面指纹，遇突发系统权限弹窗立即阻断误点。
 - **反哺 AeroTest 主引擎**：AeroTest 自身的真机接入层直接消费这三套开源引擎包作为单一事实来源，社区提交的每一条机型/ROM 修复都会同步赋能 AeroTest 全线产品。
 
-## 一键安装体验
+## 多渠道一键安装（`npx` / 国内镜像 / Homebrew / Scoop / 脚本）
+
+三款引擎（`aero-android@v0.3.1`、`aero-harmony@v0.3.1`、`aero-ios@v0.3.2`）全面支持 **npm (`npx`)**、**国内 `npmmirror` CDN**、**macOS/Linux Homebrew Tap**、**Windows Scoop Bucket** 与一键安装脚本：
 
 ```bash
-# Android
+# 方式 1：npx 免安装直启（国内高速镜像推荐）
+npx --registry=https://registry.npmmirror.com -y aero-android@latest up
+npx --registry=https://registry.npmmirror.com -y aero-harmony@latest up
+npx --registry=https://registry.npmmirror.com -y aero-ios@latest up
+
+# 方式 2：macOS / Linux Homebrew Tap
+brew tap yingshuaichen/tap
+brew install aero-android aero-harmony aero-ios
+
+# 方式 3：Windows Scoop Bucket
+scoop bucket add aerotest https://github.com/yingshuaichen/scoop-bucket
+scoop install aerotest/aero-android aerotest/aero-harmony aerotest/aero-ios
+
+# 方式 4：一键 Shell 脚本（自动探测国内镜像加速）
 curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aero-android/main/scripts/install.sh | sh
-aero-android doctor && aero-android up
-
-# HarmonyOS NEXT（纯血鸿蒙）
 curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aero-harmony/main/scripts/install.sh | sh
-aero-harmony doctor && aero-harmony up
-
-# iOS
 curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aero-ios/main/scripts/install.sh | sh
-aero-ios doctor && aero-ios up
+
+# 一行注册至 16 款主流 AI 客户端（加 --npx 生成免安装便携配置）
+aero-android mcp install --client cursor --npx
+aero-harmony mcp install --client trae-cn --npx
+aero-ios mcp install --client claude-code --npx
 ```
 
 ## 何时升级到完整版 AeroTest

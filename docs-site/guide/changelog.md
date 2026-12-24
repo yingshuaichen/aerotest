@@ -4,6 +4,37 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.0
+
+**Theme: AI Self-Healing Write-Back Closed Loop, AI Visual Semantic Assertion (`assertAI`), Per-Step Recorder Live Tryout, CSV/JSON Data-Driven Execution, 3-in-1 Lightweight HTML Triage Reports, Flaky Governance Dashboard, 1-Click Wireless Debug & iOS 5-Step Preflight Wizard**
+
+### AI-Powered Automation Closed Loop
+- **1-Click AI Self-Heal Write-Back to Case & Element Library**:
+  - Whenever automated playback heals a drifted UI locator via semantic fallback or pure-Go image template matching, AeroTest now synthesizes a structured `HealedLocatorSuggestion` (resolved strategy, selector, semantic fingerprint, and cropped snapshot) directly inside the run timeline.
+  - Click **Apply & Save to Assets** (`POST /api/v1/test-runs/{id}/steps/{order}/apply-heal`) to persist the healed locator back into both the test case step and the shared page/element library in one click — turning one-time healing into permanent asset hygiene.
+- **AI Visual Semantic Assertion (`assertAI`)**:
+  - Added the new `assertAI` step type across the authoring editor and live recorder. Describe expected visual or business state in plain language (with `${VAR}` variable interpolation), and AeroTest's multimodal vision verifier evaluates the live screenshot — degrading cleanly to deterministic text verification in offline environments.
+
+### Recording, Data-Driven Regression & Quality Governance
+- **Per-Step Live Tryout & Resume in the Recorder**:
+  - Added `POST /api/v1/test-cases/ad-hoc-run` and inline per-step **Run Step** / **Resume from Here** controls inside the Recorder drawer so QA engineers can verify or debug any recorded step directly on the connected phone without saving or re-running from step 1.
+- **CSV / JSON Data-Driven Parameterization**:
+  - Test cases now persist structured `dataRows` across both SQLite and PostgreSQL with click + drag-and-drop CSV/JSON import and inline table editing (`${column}` references).
+  - Playback schedules multiple data rows sequentially per device (and concurrently across distinct devices) with automatic credential scrubbing for sensitive columns (`password`, `token`, `secret`).
+- **3-in-1 Lightweight HTML Triage Report & Flaky Governance Analytics**:
+  - Export standalone single-file HTML triage reports (`GET /api/v1/test-runs/{id}/report.html`) featuring pure-Go JPEG thumbnails for passed steps, full-resolution lightbox screenshots for failed/healed steps, and automatically correlated 4xx/5xx network errors captured during the failure window.
+  - Runs that recover on retry are automatically tagged `FLAKY` with retry counts, powering the new **Flaky Governance & Quality Trend** dashboard (`GET /api/v1/projects/{id}/analytics/stability`) with 7/14/30-day pass-rate charts, Top Flaky Cases, and per-device stability matrices.
+
+### Hardware Ergonomics, Performance & Multi-Channel Ecosystem
+- **1-Click Wireless Switch (Wi-Fi ADB / HDC) & iOS 5-Step Preflight Wizard**:
+  - USB Android and HarmonyOS NEXT device cards now offer a 1-click **Wi-Fi** switch (`POST /api/v1/devices/{serial}/wireless`) so you can unplug the cable immediately after pairing.
+  - iOS device cards add a 5-step traffic-light **Preflight Wizard** (`GET /api/v1/devices/{serial}/ios-preflight`) checking USB trust, Developer Mode, Developer Disk Image (DDI), RSD tunnel, and active control channel with one-click remediation.
+- **Faster First Paint & Expanded Distribution Channels**:
+  - Enabled route-level `React.lazy` code splitting in Web Studio, wired `AllowPDUGuard` enforcement into thermal protection, and added official **Homebrew Tap** (`brew install yingshuaichen/tap/aerotest`) and **Windows Scoop Bucket** (`scoop bucket add aerotest https://github.com/yingshuaichen/scoop-bucket`) alongside `npx` and `npmmirror`.
+  - Upgraded the standalone open-source mobile driver engines (`aero-ios@v0.3.2`, `aero-harmony@v0.3.1`, `aero-android@v0.3.1`) with native `npx` packages, `npmmirror` CN sync, Homebrew/Scoop formulas, and 16 global & Chinese MCP client integrations (`--npx` portable mode).
+
+---
+
 ## v1.4.3
 
 **Theme: Four-Tier Edition Architecture (Personal / Pro / Team / Enterprise), Dual-Mode Ed25519 Licensing (Air-Gapped Offline & 35-Day Subscription Lease), System Auto-Locale Detection & Open-Source Mobile Driver Unification**

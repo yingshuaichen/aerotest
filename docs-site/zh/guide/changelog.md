@@ -4,6 +4,37 @@
 
 ---
 
+## v1.5.0
+
+**核心主题：AI 自愈一键回写资产库、视觉语义断言（`assertAI`）、录制单步/断点试跑、CSV/JSON 数据驱动参数化、三合一轻量化 HTML 排障报告、Flaky 稳定性治理看板、一键切无线调试与 iOS 5 步绿灯体检向导**
+
+### AI 自动化闭环升级
+- **AI 自愈结果一键回写用例与元素库**：
+  - 自动化回放触发语义或纯 Go 图像模板匹配自愈时，引擎自动提炼结构化 `HealedLocatorSuggestion`（新定位策略、选择器、语义特征与裁剪快照）并展示在运行报告步骤卡片中。
+  - 点击 **「一键采纳并回写资产库」**（`POST /api/v1/test-runs/{id}/steps/{order}/apply-heal`），即可将自愈定位器同步沉淀回测试用例步骤与页面元素库，避免下次运行反复自愈。
+- **AI 视觉语义断言步骤（`assertAI`）**：
+  - 在步骤编排器与录制器快捷断言菜单新增 `assertAI` 步骤类型。用自然语言描述期望页面状态（支持 `${VAR}` 变量引用），由多模态视觉模型对当前真机截图进行语义裁决，离线环境自动降级为确定性文本核验。
+
+### 录制提效、数据驱动与质量治理
+- **录制器每步实时「单步试跑 / 从此步继续」**：
+  - 新增 `POST /api/v1/test-cases/ad-hoc-run` 实时试跑通道，录制器每条步骤直接提供单步试跑与断点续跑按钮并回显 `PASS / HEALED / FAIL` 徽章，长流程调试无需先保存或从头重来。
+- **CSV / JSON 参数化数据驱动（Data-Driven）**：
+  - SQLite 与 PostgreSQL 同步持久化 `TestCase.dataRows`，前端支持点击与拖拽导入 CSV/JSON 及内联表格编辑（步骤中以 `${列名}` 引用）。
+  - 执行引擎按「同设备串行逐行、跨设备并发」调度运行，并对含 `password / token / secret` 的敏感列自动脱敏。
+- **失败现场三合一轻量化 HTML 报告 & Flaky 稳定性治理看板**：
+  - 新增 `GET /api/v1/test-runs/{id}/report.html` 单文件排障报告导出：成功步由纯 Go 压缩为 JPEG 缩略图、失败/自愈步保留高清截图并支持灯箱缩放、自动关联失败时间窗内的 4xx/5xx 异常网络请求，兼顾体积轻量与排障完整度。
+  - 重试后通过的运行自动标记 `FLAKY` 与重试次数；工程报告页新增 **Flaky 稳定性治理与质量趋势看板**（`GET /api/v1/projects/{id}/analytics/stability`），呈现近 7/14/30 天通过率趋势、Top Flaky 用例榜与分机型通过率矩阵。
+
+### 真机交互提效、首屏瘦身与多渠道分发
+- **一键切无线真机调试（Wi-Fi ADB / HDC）与 iOS 5 步绿灯体检向导**：
+  - Android / HarmonyOS NEXT 有线设备卡片新增 **「切无线」** 一键切换按钮（`POST /api/v1/devices/{serial}/wireless`），切换成功后即可安全拔掉数据线手持测试。
+  - iOS 设备卡片新增 **「体检向导」**（`GET /api/v1/devices/{serial}/ios-preflight`），以 5 项红绿灯逐项诊断 USB 信任、开发者模式、DDI、隧道与控制通道并提供一键挂载/拉起修复。
+- **首屏按需拆包与全渠道包管理器上线**：
+  - Web Studio 落地路由级 `React.lazy` 按需拆包大幅降低首屏体积；补齐 `AllowPDUGuard` 企业护机门禁校验；正式上线官方 **Homebrew Tap**（`brew install yingshuaichen/tap/aerotest`）与 **Windows Scoop Bucket**（`scoop bucket add aerotest https://github.com/yingshuaichen/scoop-bucket`）。
+  - 独立开源底层驱动三叉戟全面升级（`aero-ios@v0.3.2`、`aero-harmony@v0.3.1`、`aero-android@v0.3.1`），全线支持 `npx` 免装直启、国内 `npmmirror` 热同步、Homebrew / Scoop 安装及 16 款国内外主流 AI 客户端一键 MCP 接入（含 `--npx` 便携模式）。
+
+---
+
 ## v1.4.3
 
 **核心主题：四档版本体系（Personal / Pro / Team / Enterprise）、双模 Ed25519 授权引擎（纯离线零外联 + 35 天离线租约在线订阅）、系统语言自动识别与三端开源底层驱动统一升级**

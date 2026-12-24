@@ -15,24 +15,38 @@ AeroTest extracts and open-sources its three single-binary, zero-CGO **Pure-Go m
 Learn one CLI and immediately master all three platforms:
 
 - **One-command Multi-Tab Web Remote (`up`)**: Opens an embedded dark/light remote studio with shared single-stream multi-tab pooling, multi-device **Grid Wall**, WebM recording, live `#E1` UI inspector, and hybrid WebView/ArkWeb CDP console.
-- **Smart AI MCP (`mcp` & `mcp install`)**: Auto-attaches to a running `up` server (sharing hardware streams with zero contention) or runs headless over `stdio`; one-line registration for **Codex, Claude Code, Claude Desktop, Cursor, Trae, and Antigravity**.
+- **Smart AI MCP (`mcp` & `mcp install`)**: Auto-attaches to a running `up` server (sharing hardware streams with zero contention) or runs headless over `stdio`; one-line registration for **16 global & Chinese AI clients** (**Codex, Claude Code, Claude Desktop, Antigravity, Cursor, Trae, Trae CN, Windsurf, VS Code, Cline, Roo Code, Kiro, Gemini CLI, Qwen Code, OpenCode, Cherry Studio**) — including `--npx` zero-install portable mode and universal `~/.agents/skills/` skill installation.
 - **`#E1..#En` Compact Refs + `STALE_SNAPSHOT` Popup Guard**: Prevents AI agents from burning vision tokens on blind screenshots or mis-clicking when an unexpected system permission popup appears.
 - **Importable Pure-Go SDKs**: AeroTest's own `apps/agent` consumes these exact open-source engines as its single source of truth — every community hardware/ROM fix directly strengthens AeroTest.
 
-## Quick Install
+## Quick Install (`npx`, Homebrew, Scoop, or Shell)
+
+All three engines (`aero-android@v0.3.1`, `aero-harmony@v0.3.1`, `aero-ios@v0.3.2`) ship prebuilt binaries across **npm (`npx`)**, **npmmirror (China CDN)**, **Homebrew Tap**, **Windows Scoop**, and direct shell scripts:
 
 ```bash
-# Android
+# Option 1: Zero-install via npx (global / China npmmirror)
+npx -y aero-android@latest up
+npx -y aero-harmony@latest up
+npx -y aero-ios@latest up
+# China CDN: add --registry=https://registry.npmmirror.com
+
+# Option 2: macOS / Linux Homebrew Tap
+brew tap yingshuaichen/tap
+brew install aero-android aero-harmony aero-ios
+
+# Option 3: Windows Scoop Bucket
+scoop bucket add aerotest https://github.com/yingshuaichen/scoop-bucket
+scoop install aerotest/aero-android aerotest/aero-harmony aerotest/aero-ios
+
+# Option 4: 1-line shell installer (macOS / Linux)
 curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aero-android/main/scripts/install.sh | sh
-aero-android doctor && aero-android up
-
-# HarmonyOS NEXT
 curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aero-harmony/main/scripts/install.sh | sh
-aero-harmony doctor && aero-harmony up
-
-# iOS
 curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aero-ios/main/scripts/install.sh | sh
-aero-ios doctor && aero-ios up
+
+# Register MCP into 16 AI clients (use --npx for portable config)
+aero-android mcp install --client cursor --npx
+aero-harmony mcp install --client trae-cn --npx
+aero-ios mcp install --client claude-code --npx
 ```
 
 ## When to Upgrade to Full AeroTest

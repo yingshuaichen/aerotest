@@ -57,6 +57,7 @@ const enSidebar = [
   {
     text: "Editions & Security",
     items: [
+      { text: "Pricing", link: "/guide/pricing" },
       { text: "Editions & Enterprise HA", link: "/guide/enterprise-ha" },
       { text: "Financial App Testing", link: "/guide/financial-security" },
       { text: "Device Lab Hardware BOM", link: "/guide/hardware-lab-bom" },
@@ -129,6 +130,7 @@ const zhSidebar = [
   {
     text: "版本体系与安全",
     items: [
+      { text: "定价与购买", link: "/zh/guide/pricing" },
       { text: "版本体系与企业高可用", link: "/zh/guide/enterprise-ha" },
       { text: "金融与高安全测试", link: "/zh/guide/financial-security" },
       { text: "真机机柜 BOM 指南", link: "/zh/guide/hardware-lab-bom" },
@@ -251,11 +253,13 @@ export default defineConfig({
           {
             text: "Editions",
             items: [
+              { text: "Pricing", link: "/guide/pricing" },
               { text: "Personal / Team / Enterprise", link: "/guide/enterprise-ha" },
               { text: "Financial & High-Security Apps", link: "/guide/financial-security" },
               { text: "Device Lab Hardware BOM", link: "/guide/hardware-lab-bom" },
             ],
           },
+          { text: "Pricing", link: "/guide/pricing" },
           { text: "API", link: "/reference/api-protocol" },
           {
             text: "v1.4.2",
@@ -359,11 +363,13 @@ export default defineConfig({
           {
             text: "版本与安全",
             items: [
+              { text: "定价与购买", link: "/zh/guide/pricing" },
               { text: "Personal / Team / Enterprise", link: "/zh/guide/enterprise-ha" },
               { text: "金融与高安全实践", link: "/zh/guide/financial-security" },
               { text: "真机机柜 BOM 指南", link: "/zh/guide/hardware-lab-bom" },
             ],
           },
+          { text: "定价与购买", link: "/zh/guide/pricing" },
           { text: "API 参考", link: "/zh/reference/api-protocol" },
           {
             text: "v1.4.2",

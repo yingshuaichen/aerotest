@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-25",
   "repository": "https://github.com/yingshuaichen/aerotest",
   "categories": [
     {
@@ -193,7 +193,7 @@
       },
       "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-xiaomi-hyperos.json",
       "repoPath": "device-quirks/android-xiaomi-hyperos.json",
-      "sha256": "1f6a7339aaff924fea0700614473ffb32988c4aef9589c0594138baf68e89acc",
+      "sha256": "5f2d63e7b9b47b32941cfdad76d7de360a51d7c519af6812063050f96cb5f5c6",
       "official": true
     },
     {
@@ -228,13 +228,14 @@
           "12",
           "13",
           "14",
-          "15"
+          "15",
+          "16"
         ],
         "priority": 90
       },
       "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-huawei-honor.json",
       "repoPath": "device-quirks/android-huawei-honor.json",
-      "sha256": "facdeb46f46dae6e3c567aca23fbf7600c52848c7b99b7ee5500c727d95a4be9",
+      "sha256": "1398982c3b8e43cf42f5ba70c09ca33869524e03eb2201bccdae20457aa36803",
       "official": true
     },
     {
@@ -278,7 +279,7 @@
       },
       "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-oppo-vivo.json",
       "repoPath": "device-quirks/android-oppo-vivo.json",
-      "sha256": "631028b52e2a48a99ce2c61686df7add20fa7d9023e6debb65434d48ff47325c",
+      "sha256": "57bff0d043237c7f2343d0fb146e16de8bf4acbcde46729ecdd65fa29a74c061",
       "official": true
     },
     {
@@ -308,18 +309,23 @@
           "harmonyos"
         ],
         "osVersionPrefix": [
+          "5",
           "5.",
           "6.",
           "12",
           "13",
           "14",
-          "15"
+          "15",
+          "16",
+          "17",
+          "18",
+          "20"
         ],
         "priority": 90
       },
       "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/harmonyos-next.json",
       "repoPath": "device-quirks/harmonyos-next.json",
-      "sha256": "d69987afce8370480e74c48ea64a01a54bc4ee0cf53e7f94ffa387fffbe6bf73",
+      "sha256": "808bcc830191d15a0b746ccccecb79ef6ae912ae3404f74eb382a1daaa33795d",
       "official": true
     },
     {
@@ -345,7 +351,9 @@
           "ios"
         ],
         "brands": [
-          "apple"
+          "apple",
+          "iphone",
+          "ipad"
         ],
         "osVersionPrefix": [
           "17.",
@@ -357,7 +365,133 @@
       },
       "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/ios-17-26.json",
       "repoPath": "device-quirks/ios-17-26.json",
-      "sha256": "ee0203a4696446009cf7766cc724a8b1d89c79a017e8094dd461da3badf4bf19",
+      "sha256": "fa8729cd54b37f6d9a68bb71c522b75d3ec2dc4d389f3b2e0e2bb62c5283c7a0",
+      "official": true
+    },
+    {
+      "id": "quirks-samsung-oneui",
+      "name": "Samsung One UI (Android 12–16) 兼容规则包",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "rom-quirks",
+      "kind": "rom-quirks",
+      "trustTier": "declarative",
+      "description": "Samsung One UI Auto Blocker 安全拦截提示、未知来源安装确认、Knox 调试提醒与 Android 12–16 运行时权限弹窗自动放行规则。",
+      "platforms": [
+        "android"
+      ],
+      "diagnosticTriggers": [
+        "INSTALL_CONFIRM_POPUP",
+        "USB_INSTALL_BLOCKED",
+        "PERMISSION_POPUP",
+        "SAMSUNG_AUTO_BLOCKER"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android"
+        ],
+        "brands": [
+          "samsung"
+        ],
+        "osVersionPrefix": [
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "priority": 90
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-samsung-oneui.json",
+      "repoPath": "device-quirks/android-samsung-oneui.json",
+      "sha256": "b29e5851a7cee6a951c5145312610286fba7d14ecd6a19d29da00178828c2455",
+      "official": true
+    },
+    {
+      "id": "quirks-google-pixel-aosp",
+      "name": "Google Pixel / Stock AOSP & 模拟器兼容规则包",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "rom-quirks",
+      "kind": "rom-quirks",
+      "trustTier": "declarative",
+      "description": "Google Pixel 与原生 AOSP / CI 模拟器 Play Protect 安装确认、USB 调试 RSA 信任提示与标准 GMS 运行时权限弹窗放行规则。",
+      "platforms": [
+        "android"
+      ],
+      "diagnosticTriggers": [
+        "INSTALL_CONFIRM_POPUP",
+        "PLAY_PROTECT_BLOCKED",
+        "PERMISSION_POPUP",
+        "USB_DEBUG_RSA"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android"
+        ],
+        "brands": [
+          "google",
+          "pixel",
+          "aosp",
+          "generic",
+          "android"
+        ],
+        "osVersionPrefix": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "priority": 85
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-google-pixel-aosp.json",
+      "repoPath": "device-quirks/android-google-pixel-aosp.json",
+      "sha256": "36d6c538e6322237920ace8c4f04d372ef14425651438096f8c3058cb07893f3",
+      "official": true
+    },
+    {
+      "id": "quirks-transsion-hios",
+      "name": "传音 TECNO / Infinix / itel (HiOS / XOS) 兼容规则包",
+      "version": "1.0.0",
+      "author": "AeroTest Ecosystem",
+      "category": "rom-quirks",
+      "kind": "rom-quirks",
+      "trustTier": "declarative",
+      "description": "传音 HiOS / XOS 未知来源安装确认、Phone Master / Hiber 后台冻结提示与运行时权限弹窗自动放行规则。",
+      "platforms": [
+        "android"
+      ],
+      "diagnosticTriggers": [
+        "INSTALL_CONFIRM_POPUP",
+        "BACKGROUND_FREEZE",
+        "PERMISSION_POPUP",
+        "TRANSSION_HIBER"
+      ],
+      "deviceMatcher": {
+        "platforms": [
+          "android"
+        ],
+        "brands": [
+          "tecno",
+          "infinix",
+          "itel",
+          "transsion"
+        ],
+        "osVersionPrefix": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "priority": 90
+      },
+      "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/android-transsion-hios.json",
+      "repoPath": "device-quirks/android-transsion-hios.json",
+      "sha256": "b3b8dd36be5911076faf9719369251d8fa7422c66592468d9542cc6ff7b7f4c6",
       "official": true
     },
     {

@@ -4,22 +4,39 @@
   "version": "1.0.0",
   "platform": "harmonyos",
   "brands": ["huawei", "harmonyos"],
-  "osVersionPrefix": ["5.", "6.", "12", "13", "14", "15"],
+  "osVersionPrefix": ["5", "5.", "6.", "12", "13", "14", "15", "16", "17", "18", "20"],
   "popupMatchers": [
     {
       "id": "harmony-hdc-trust",
-      "titlePattern": "(是否允许\\s*USB\\s*调试|信任此设备|允许计算机调试)",
-      "buttonTexts": ["始终允许", "允许", "信任", "Allow"],
+      "titlePattern": "(?i:是否允许\\s*USB\\s*调试|信任此设备|允许计算机调试|Allow\\s*USB\\s*debugging|Trust\\s*this\\s*device)",
+      "caseInsensitive": true,
+      "buttonTexts": [],
       "action": "warn_manual",
-      "packageNames": ["com.ohos.systemui", "com.huawei.hmos.settings"],
-      "notes": "首次通过 hdc 连接宿主机时需在真机屏幕手动勾选『始终允许』并确认，之后重新插拔可免确认。"
+      "packageNames": ["com.ohos.systemui", "com.ohos.sceneboard", "com.huawei.hmos.settings"],
+      "notes": "首次通过 hdc 连接宿主机时需在真机屏幕手动勾选『始终允许』并点击『允许』/『信任』（Allow / Trust）完成授权，不可自动点击；授权完成后重新插拔可免确认。"
     },
     {
       "id": "harmony-runtime-permission",
-      "titlePattern": "(是否允许.*访问|权限申请|获取您的)",
-      "buttonTexts": ["仅在使用期间允许", "始终允许", "允许", "Allow"],
+      "titlePattern": "(?i:是否允许.*(?:访问|获取|使用|粘贴|发送)|权限申请|获取您的|Allow.*(?:to access|to use|to paste|send you notifications|take pictures|phone calls|nearby devices|location|camera|photos|microphone|contacts))",
+      "caseInsensitive": true,
+      "buttonTexts": [
+        "仅使用期间允许",
+        "仅在使用期间允许",
+        "仅本次允许",
+        "允许粘贴",
+        "始终允许",
+        "允许",
+        "While using the app",
+        "Only this time",
+        "Allow paste",
+        "Allow"
+      ],
       "action": "tap_button",
-      "packageNames": ["com.ohos.permissionmanager", "com.huawei.hmos.permissionmanager"]
+      "packageNames": [
+        "com.ohos.permissionmanager",
+        "com.huawei.hmos.permissionmanager",
+        "com.ohos.sceneboard"
+      ]
     }
   ],
   "recommendedStream": {

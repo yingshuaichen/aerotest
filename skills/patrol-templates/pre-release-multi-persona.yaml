@@ -18,14 +18,15 @@ spec:
     - ios
     - harmonyos
 
-  safetyGuardrails:
+  guardrails:
     requireSnapshotIdGuard: true
-    pauseOnHumanVerification:
+    maxStepsPerPersona: "{{maxStepsPerPersona}}"
+    pauseOnHumanVerify:
       - captcha
       - sms_otp
-      - biometric_face_touch
-      - real_payment_confirm
-    restoreDeviceEnvironmentOnExit: true
+      - biometric
+      - real_payment
+    restoreEnvOnExit: true
 
   parameters:
     - name: packageName
@@ -38,45 +39,82 @@ spec:
       type: string
       required: true
       default: "完成首页浏览 -> 搜索商品 -> 进入详情页 -> 加入购物车 -> 进入结算确认页（停在支付前）"
+    - name: targetLocale
+      label: 多语种走查目标 Locale
+      type: string
+      required: false
+      default: "en-US"
+    - name: networkPreset
+      label: 弱网抖动人设网络预设
+      type: select
+      required: false
+      default: sea_4g_jitter
+      options:
+        - sea_4g_jitter
+        - overseas_3g
+        - emerging_2g
+        - lossy_wifi
     - name: maxStepsPerPersona
       label: 单人设最大探索步数
-      type: integer
+      type: number
+      required: false
       default: 18
 
   personas:
-    - id: dark_mode_large_font
-      title: 深色主题 + 系统 1.3x 关怀大字号人设
+    - id: dark_mode
+      title: 深色模式视觉与对比度人设
+      maxSteps: "{{maxStepsPerPersona}}"
       preconditions:
         uiDarkMode: true
-        fontScale: 1.3
+        fontScale: 1.0
+        locale: system_default
         networkPreset: direct
       prompt: >
-        在深色模式与 1.3 倍系统字体下启动 {{packageName}}，执行「{{entryGoal}}」。
+        核验设备/应用已切换至深色模式（单人设探索步数上限 {{maxStepsPerPersona}} 步），启动 {{packageName}} 并执行「{{entryGoal}}」。
         每进入一个新页面抓取真实控件树与截图，重点核查：
-        1) 是否存在深色背景下黑字不可读或对比度严重缺失；
-        2) 底部主操作按钮是否被大字号顶出屏幕可视边界（bounds 越界或高度截断为 0）。
+        1) 页面背景、卡片容器、弹窗与底部导航栏是否存在未适配的刺眼漏白区域；
+        2) 是否存在深色背景下黑字不可读、分割线或返回图标隐身等严重对比度缺陷。
 
-    - id: i18n_expansion_audit
-      title: 多语种长文案与裸露 i18n Key 走查人设
+    - id: large_font
+      title: 系统 1.3x 关怀大字号排版弹性人设
+      maxSteps: "{{maxStepsPerPersona}}"
       preconditions:
         uiDarkMode: false
-        fontScale: 1.0
+        fontScale: 1.3
+        locale: system_default
         networkPreset: direct
       prompt: >
-        启动 {{packageName}} 并切换或检查当前语言环境，沿「{{entryGoal}}」逐页采集控件树文本节点。
-        核查是否存在形如 `module.page.key_name` 或 `{{placeholder}}` 的未翻译裸露键值，
-        并记录所有末尾被异常截断或重叠的按钮与标题控件。
+        核验系统字体缩放已切换至 1.3 倍（单人设探索步数上限 {{maxStepsPerPersona}} 步），启动 {{packageName}} 并执行「{{entryGoal}}」。
+        每进入一个新页面抓取真实控件树与截图，重点核查：
+        1) 固定高度按钮、顶部标题栏、多列宫格与价格标签是否存在文本截断或相邻节点 bounds 重叠；
+        2) 底部主操作按钮是否被大字号顶出屏幕可视边界（bounds 越界或高度截断为 0 导致不可点击）。
 
-    - id: weak_network_resilience
-      title: 东南亚 4G 弱网抖动与断网恢复人设
+    - id: multi_lang_i18n
+      title: 多语种长文案与裸露 i18n Key 走查人设
+      maxSteps: "{{maxStepsPerPersona}}"
       preconditions:
         uiDarkMode: false
         fontScale: 1.0
-        networkPreset: sea_4g_jitter
+        locale: "{{targetLocale}}"
+        networkPreset: direct
       prompt: >
-        在东南亚 4G 高抖动弱网（延迟 180ms±90ms，丢包 3%）下启动 {{packageName}}，执行「{{entryGoal}}」。
+        核验设备/应用语言已切换至 {{targetLocale}}（单人设探索步数上限 {{maxStepsPerPersona}} 步），启动 {{packageName}} 并沿「{{entryGoal}}」逐页采集控件树文本节点。
+        核查是否存在形如 `module.page.key_name` 或 `{{placeholder}}` 的未翻译裸露键值、混合语种残留，
+        并记录所有长文案下末尾被异常截断、换行重叠或溢出容器边界的按钮与标题控件。
+
+    - id: weak_net_jitter
+      title: 弱网高抖动与断网恢复韧性人设
+      maxSteps: "{{maxStepsPerPersona}}"
+      preconditions:
+        uiDarkMode: false
+        fontScale: 1.0
+        locale: system_default
+        networkPreset: "{{networkPreset}}"
+      prompt: >
+        在弱网预设 {{networkPreset}} 下启动 {{packageName}}，执行「{{entryGoal}}」（单人设探索步数上限 {{maxStepsPerPersona}} 步）。
         验证骨架屏/Loading 态是否优雅呈现、是否存在连续点击导致重复提交或白屏卡死；
         在中途切换为断网（offline）5 秒后恢复直连（direct），确认页面具备重试恢复能力且零 Crash / ANR。
+        退出前（包括失败或中止）务必还原网络节流（direct）以及前述人设修改的全部系统外观、字体缩放与语言 Locale 配置。
 
   verdictOracle:
     failOnAppCrashOrAnr: true

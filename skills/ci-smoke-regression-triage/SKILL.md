@@ -38,7 +38,7 @@ parameters:
     type: number
     description: 每台失败设备拉取的最近错误日志最大行数。
     required: false
-    default: "150"
+    default: 150
 ---
 
 # 1 控 N 回归失败三合一自动定界
@@ -81,7 +81,7 @@ MCP `tools/call` (`run_skill`):
     "failedSerials": "<SERIAL_1>,<SERIAL_2>",
     "failedStepSummary": "首页登录按钮点击后 10s 未进入主页面",
     "packageName": "<PACKAGENAME>",
-    "logLines": "150"
+    "logLines": 150
   }
 }
 ```

@@ -52,7 +52,7 @@ parameters:
     type: number
     description: 每次触发安装或启动后等待系统弹窗渲染稳定的时长（毫秒）。
     required: false
-    default: "1200"
+    default: 1200
 ---
 
 # 国产 ROM 安装二次确认与多层权限弹窗兼容处理
@@ -95,12 +95,16 @@ MCP `tools/call` (`run_skill`):
     "apkPath": "./build/app-release.apk",
     "packageName": "<PACKAGENAME>",
     "romVendor": "auto",
-    "settleWaitMs": "1200"
+    "settleWaitMs": 1200
   }
 }
 ```
 
 ## Deterministic Steps Template (`steps_yaml`)
+
+> **参数与安全作用域说明**：
+> 1. **`apkPath` 与 `romVendor` 用法对齐**：在确定性 `steps_yaml` 模式下，模板假定 APK 安装命令已通过 `aerotest app install` 或外部流程触发（直接处理当前安装拦截与启动后权限弹窗），仅消费 `packageName` 与 `settleWaitMs`；如需由技能本身自动调用 `install_app` 安装 `apkPath` 并按 `romVendor` 分支应用不同 ROM 的倒计时/勾选框启发式策略，请以 `ai_goal` 模式执行。
+> 2. **通用按钮（`继续` / `完成` / `允许`）上下文约束**：下述通用按钮步骤**仅应在当前顶层窗口属于系统安装器或权限控制器包名**（如 `com.android.packageinstaller`、`com.google.android.packageinstaller`、`com.miui.securitycenter`、`com.huawei.packageinstaller`、`com.hihonor.packageinstaller`、`com.oplus.appdetail`、`com.vivo.appstore`、`com.bbk.appstore`、`com.lbe.security.miui`、`com.android.permissioncontroller`、`com.google.android.permissioncontroller`）时使用；若团队在业务页面中途调用本模板，请移除或注释掉 `继续` / `完成` / `允许` 等泛匹配步骤，避免误点业务弹窗。
 
 ```yaml aerotest-steps
 steps:
@@ -135,7 +139,8 @@ steps:
     onError: continue
   - id: confirm_rom_continue
     order: 5
-    name: 确认系统二次提示继续按钮
+    # 仅限系统安装器包名上下文（如 packageinstaller / securitycenter / appdetail / appstore），非安装界面请勿触发
+    name: 确认安装器二次提示继续按钮（仅限系统安装器包名上下文）
     type: ifExistsTap
     strategy: text
     selector: 继续
@@ -143,7 +148,8 @@ steps:
     onError: continue
   - id: confirm_install_done
     order: 6
-    name: 点击安装完成页完成按钮
+    # 仅限系统安装完成页上下文（packageinstaller / appdetail / appstore），非安装结果页请勿触发
+    name: 点击安装完成页完成按钮（仅限系统安装器包名上下文）
     type: ifExistsTap
     strategy: text
     selector: 完成
@@ -178,7 +184,8 @@ steps:
     onError: continue
   - id: allow_perm_once_or_generic
     order: 11
-    name: 授权通用允许按钮
+    # 仅限系统权限控制器包名上下文（permissioncontroller / lbe.security.miui / systemmanager / permissionmanager）
+    name: 授权系统权限通用允许按钮（仅限 OS 权限控制器上下文）
     type: ifExistsTap
     strategy: text
     selector: 允许

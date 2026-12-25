@@ -51,6 +51,7 @@ parameters:
     options:
       - sea_4g_jitter
       - overseas_3g
+      - emerging_2g
       - lossy_wifi
       - offline
 ---
@@ -71,7 +72,7 @@ parameters:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `urlPattern` | `string` | yes | no | */api/* | 需要注入 502/高延迟故障的核心业务 API 路径或通配符（例如 */api/v1/feed*）。 |
 | `faultStatus` | `select` | no | no | 502 | Mock 规则返回的异常 HTTP 状态码。 |
-| `throttlePreset` | `select` | no | no | lossy_wifi | 并发施加的弱网延迟与丢包模型。 |
+| `throttlePreset` | `select` | no | no | lossy_wifi | 并发施加的弱网延迟与丢包模型（`sea_4g_jitter` / `overseas_3g` / `emerging_2g` / `lossy_wifi` / `offline`）。 |
 
 ## Invocation (AeroTest CLI & MCP)
 
@@ -106,8 +107,12 @@ MCP `tools/call` (`run_skill`):
 - 弱网节流预设：{{throttlePreset}}
 
 请按以下四个阶段严格执行容错验收：
-1. 开启网络抓包与弱网节流（set_network_throttle preset={{throttlePreset}}），并针对 {{urlPattern}} 配置状态码为 {{faultStatus}}（附带 1500ms 响应延迟）的 Mock 规则（upsert_network_mock）。
-2. 在真机触发依赖 {{urlPattern}} 的页面刷新或业务操作（始终使用 #E1 + expectedSnapshotId），通过控件树核对客户端是否展示友好错误态、缓存兜底数据或「重试」按钮，同时通过 read_device_logs(errorsOnly=true) 确认未发生未捕获异常（Uncaught Exception / JSON 解析空指针崩溃 / 白屏无控件）。
-3. 禁用该异常 Mock 规则并将网络节流恢复为 direct，点击客户端页面上的「点击重试」或执行下拉刷新，校验页面能否无需杀进程重启即原地恢复正常业务数据渲染。
-4. 输出完整的容错体验评估报告（Loading 反馈及时性、{{faultStatus}} 错误文案友好度、崩溃/错误日志数、网络恢复后重试自愈是否通过），并确保退出前所有 Mock 与节流配置均已清理复原。
+1. 调用 control_network_capture 开启网络抓包，并调用 set_network_throttle(preset="{{throttlePreset}}") 启用弱网节流，再通过 upsert_network_mock 为 {{urlPattern}} 配置状态码 {{faultStatus}}（附带 1500ms 响应延迟、`enabled=true`）的故障 Mock 规则。
+2. 在真机触发依赖 {{urlPattern}} 的页面刷新或业务操作（始终使用 #E1 + expectedSnapshotId），通过控件树核对客户端是否展示友好错误态、缓存兜底数据或「重试」按钮，同时通过 read_device_logs(errorsOnly=true) 与 list_network_requests 确认未发生未捕获异常（Uncaught Exception / JSON 解析空指针崩溃 / 白屏无控件）。
+3. 调用 upsert_network_mock(..., enabled=false) 禁用该异常 Mock 规则，并调用 set_network_throttle(preset="direct") 将网络节流恢复为直连；随后点击客户端页面上的「点击重试」或执行下拉刷新，校验页面能否无需杀进程重启即原地恢复正常业务数据渲染。
+4. 强制清理收尾（无论前述阶段成功、失败、超时或提前中止都必须执行）：
+   - 调用 upsert_network_mock(..., enabled=false) 确认目标故障 Mock 已关闭；
+   - 调用 set_network_throttle(preset="direct") 确认设备网络已恢复直连；
+   - 调用 control_network_capture 停止抓包会话，避免遗留弱网或 502 Mock 污染后续用例；
+   - 输出完整的容错体验评估报告（Loading 反馈及时性、{{faultStatus}} 错误文案友好度、崩溃/错误日志数、网络恢复后重试自愈是否通过）。
 ```

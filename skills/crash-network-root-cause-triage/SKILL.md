@@ -27,7 +27,7 @@ parameters:
     type: number
     description: 从真机缓冲区提取的最近异常日志最大行数。
     required: false
-    default: "120"
+    default: 120
 ---
 
 # 崩溃堆栈与异常网络报文联合定责
@@ -63,7 +63,7 @@ MCP `tools/call` (`run_skill`):
   "serials": ["<DEVICE_SERIAL>"],
   "params": {
     "symptom": "页面操作后出现异常报错、卡顿或闪退",
-    "logLines": "120"
+    "logLines": 120
   }
 }
 ```

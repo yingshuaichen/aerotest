@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-25",
   "schema": "schema.json",
   "packs": [
     {
@@ -9,7 +9,7 @@
       "platform": "android",
       "version": "1.0.0",
       "file": "android-xiaomi-hyperos.json",
-      "brands": ["xiaomi", "redmi", "poco"],
+      "brands": ["xiaomi", "redmi", "poco", "blackshark"],
       "description": "MIUI 与 HyperOS 安装二次确认弹窗、USB 调试安全设置提示、权限弹窗及推荐投屏参数。"
     },
     {
@@ -31,8 +31,35 @@
       "description": "ColorOS 与 OriginOS 安装密码/风险确认弹窗、禁止权限监控白名单与推荐投屏参数。"
     },
     {
+      "id": "android-samsung-oneui",
+      "name": "Samsung One UI (Android 12–16)",
+      "platform": "android",
+      "version": "1.0.0",
+      "file": "android-samsung-oneui.json",
+      "brands": ["samsung"],
+      "description": "Samsung One UI 6.1+ Auto Blocker 拦截提示、未知来源安装确认、运行时权限弹窗及 Knox/休眠白名单注意事项。"
+    },
+    {
+      "id": "android-google-pixel-aosp",
+      "name": "Google Pixel / Stock AOSP & Emulator (Android 11–16)",
+      "platform": "android",
+      "version": "1.0.0",
+      "file": "android-google-pixel-aosp.json",
+      "brands": ["google", "pixel", "aosp", "generic", "android"],
+      "description": "Google Pixel、原生 AOSP 与 CI 模拟器 Play Protect 安装确认、运行时权限弹窗、RSA USB 调试提示及投屏建议。"
+    },
+    {
+      "id": "android-transsion-hios",
+      "name": "Transsion TECNO / Infinix / itel (HiOS / XOS)",
+      "platform": "android",
+      "version": "1.0.0",
+      "file": "android-transsion-hios.json",
+      "brands": ["tecno", "infinix", "itel", "transsion"],
+      "description": "传音 TECNO / Infinix / itel（HiOS / XOS）未知来源安装确认、运行时权限弹窗及 Phone Master / Hiber 后台冻结规避规则。"
+    },
+    {
       "id": "harmonyos-next",
-      "name": "HarmonyOS NEXT",
+      "name": "HarmonyOS NEXT (API 12+ / 5.0+)",
       "platform": "harmonyos",
       "version": "1.0.0",
       "file": "harmonyos-next.json",
@@ -45,7 +72,7 @@
       "platform": "ios",
       "version": "1.0.0",
       "file": "ios-17-26.json",
-      "brands": ["apple"],
+      "brands": ["apple", "iphone", "ipad"],
       "description": "iOS 17–26 信任此电脑弹窗、系统权限弹窗、WDA 与 CoreDevice 隧道注意事项及推荐投屏参数。"
     }
   ]

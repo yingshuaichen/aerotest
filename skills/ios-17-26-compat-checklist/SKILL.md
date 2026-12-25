@@ -110,7 +110,7 @@ MCP `tools/call` (`run_skill`):
    - 对目标输入框 #E* 调用 tap 与 input_text（输入无害测试文本，遇到短信验证码或 Face ID 时调用 request_human_takeover）；
    - 键盘弹起后立即重抓 dump_ui_hierarchy 与 capture_screenshot，检查输入框焦点区域及主提交按钮是否被软键盘遮挡、页面是否支持 swipe 滚动露出按钮，收起键盘后页面底部空白与布局是否完整恢复。
 5. 【前后台切换恢复验证】
-   - 在业务停留页调用 press_key 返回主屏幕将应用退入后台，等待 2-3 秒后再次调用 launch_app 切回前台；
+   - 在业务停留页调用 press_key(key="HOME") 返回主屏幕将应用退入后台，等待 2-3 秒后再次调用 launch_app 切回前台；
    - 重抓 dump_ui_hierarchy 核对页面路由与输入状态是否保留、无白屏/黑屏或列表错位；调用 read_device_logs(lines=120, errorsOnly=true) 排查 iOS syslog 中的 Swift fatalError、NSException 或内存回收异常。
 
 若任一检查项失败，调用 capture_bug_triage_pack 留存证据包，并输出结构化 5 项走查报告（机型与 iOS 版本、每项结果、异常控件 bounds 与修复建议）。

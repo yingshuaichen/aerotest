@@ -3,28 +3,46 @@
   "name": "Apple iOS 17–26",
   "version": "1.0.0",
   "platform": "ios",
-  "brands": ["apple"],
+  "brands": ["apple", "iphone", "ipad"],
   "osVersionPrefix": ["17.", "18.", "19.", "26."],
   "popupMatchers": [
     {
       "id": "ios-trust-computer",
-      "titlePattern": "(要信任此电脑吗|Trust This Computer)",
-      "buttonTexts": ["信任", "Trust"],
+      "titlePattern": "(?i:要信任此电脑吗|Trust This Computer)",
+      "caseInsensitive": true,
+      "buttonTexts": [],
       "action": "warn_manual",
-      "notes": "首次 USB 配对必须在 iOS 设备上手动点击『信任』并输入锁屏密码，系统不允许自动化跳过配对确认。"
-    },
-    {
-      "id": "ios-system-permission",
-      "titlePattern": "(想给您发送通知|允许.*使用您的位置|想要查找并连接到本地网络|允许.*访问|Would Like to|Allow.*to)",
-      "buttonTexts": ["使用 App 时允许", "允许", "好", "Allow While Using App", "Allow", "OK"],
-      "action": "tap_button",
-      "notes": "常见 iOS 系统级权限弹窗（通知、定位、本地网络、相册、相机），可通过 WDA alert 处理自动确认。"
+      "packageNames": ["com.apple.springboard"],
+      "notes": "首次 USB 配对必须在 iOS 设备上手动点击『信任』（Trust）并输入锁屏密码，系统不允许自动化跳过配对确认。"
     },
     {
       "id": "ios-app-tracking",
-      "titlePattern": "(允许.*跟踪您在其他公司的|Ask App Not to Track)",
-      "buttonTexts": ["要求 App 不跟踪", "允许", "Ask App Not to Track", "Allow"],
-      "action": "tap_button"
+      "titlePattern": "(?i:允许.*跟踪您在其他公司|跟踪您在其他公司的|track your activity across other companies)",
+      "caseInsensitive": true,
+      "buttonTexts": ["要求 App 不跟踪", "Ask App Not to Track", "允许", "Allow"],
+      "action": "tap_button",
+      "packageNames": ["com.apple.springboard"],
+      "notes": "iOS App Tracking Transparency (ATT) 追踪授权弹窗；必须排在 ios-system-permission 之前防止被通用系统权限规则吞并，默认优先点击『要求 App 不跟踪 / Ask App Not to Track』。"
+    },
+    {
+      "id": "ios-system-permission",
+      "titlePattern": "(?i:想给您发送通知|允许.*使用您的位置|本地网络|访问您的相机|访问您的照片|访问麦克风|访问通讯录|使用蓝牙|粘贴自|Would Like to Send You Notifications|Allow.*to use your location|find and connect to devices on your local network|Would Like to Access the Camera|Would Like to Access Your Photos|Would Like to Access the Microphone|Would Like to Access Your Contacts|Would Like to Use Bluetooth|would like to paste from)",
+      "excludeTitlePattern": "(?i:支付|付款|转账|扣款|购买|订阅|删除|注销|卸载|重置|授权登录|Pay|Payment|Transfer|Purchase|Subscribe|Delete|Erase|Remove|Reset|Sign In|OAuth)",
+      "caseInsensitive": true,
+      "buttonTexts": [
+        "使用 App 时允许",
+        "允许",
+        "允许完全访问",
+        "允许粘贴",
+        "Allow While Using App",
+        "Allow Once",
+        "Allow Full Access",
+        "Allow Paste",
+        "Allow"
+      ],
+      "action": "tap_button",
+      "packageNames": ["com.apple.springboard"],
+      "notes": "严格限定为 com.apple.springboard 托管的 iOS 系统级权限弹窗（通知、定位、本地网络、相机、照片、麦克风、通讯录、蓝牙、剪贴板粘贴），结合 excludeTitlePattern 排除支付/转账/删除/购买等高敏业务弹窗，且不包含裸 OK/好；排在 ios-app-tracking 之后避免抢占 ATT 弹窗。"
     }
   ],
   "recommendedStream": {

@@ -4,19 +4,22 @@
   "version": "1.0.0",
   "platform": "android",
   "brands": ["huawei", "honor"],
-  "osVersionPrefix": ["10", "11", "12", "13", "14", "15"],
+  "osVersionPrefix": ["10", "11", "12", "13", "14", "15", "16"],
   "popupMatchers": [
     {
       "id": "huawei-install-verify",
-      "titlePattern": "(外部来源应用|风险提示|安全检测|继续安装|已了解风险)",
-      "buttonTexts": ["继续安装", "了解风险并继续", "允许", "始终允许", "Continue"],
+      "titlePattern": "(?i:外部来源应用|风险应用.*安装|安全检测.*继续安装|已了解风险.*安装|应用来源不明|安装未知应用|Install unknown apps)",
+      "caseInsensitive": true,
+      "buttonTexts": ["继续安装", "了解风险并继续", "仍要安装", "Install anyway"],
       "action": "tap_button",
       "packageNames": [
         "com.android.packageinstaller",
+        "com.huawei.packageinstaller",
+        "com.hihonor.packageinstaller",
         "com.huawei.appmarket",
         "com.hihonor.appmarket"
       ],
-      "notes": "EMUI/MagicOS 默认启用外部来源应用检查，未签名或调试包安装时会弹出安全校验窗。"
+      "notes": "EMUI/MagicOS 默认启用外部来源应用检查，未签名或调试包安装时会弹出安全校验窗；已收紧正则要求明确安装上下文并移除通用『允许/Continue』按钮以防误触。"
     },
     {
       "id": "huawei-secure-ime-blackscreen",
@@ -28,10 +31,26 @@
     },
     {
       "id": "huawei-runtime-permission",
-      "titlePattern": "(是否允许|权限请求|Allow.*to access)",
-      "buttonTexts": ["仅使用期间允许", "始终允许", "允许", "While using the app", "Allow"],
+      "titlePattern": "(?i:是否允许|权限请求|权限申请|Allow.*(?:send you notifications|take pictures|phone calls|nearby devices|access))",
+      "caseInsensitive": true,
+      "buttonTexts": [
+        "仅使用期间允许",
+        "仅在使用中允许",
+        "仅本次允许",
+        "始终允许",
+        "允许",
+        "While using the app",
+        "Only this time",
+        "Allow all",
+        "Allow"
+      ],
       "action": "tap_button",
-      "packageNames": ["com.android.permissioncontroller", "com.huawei.systemmanager", "com.hihonor.systemmanager"]
+      "packageNames": [
+        "com.android.permissioncontroller",
+        "com.google.android.permissioncontroller",
+        "com.huawei.systemmanager",
+        "com.hihonor.systemmanager"
+      ]
     }
   ],
   "recommendedStream": {

@@ -8,26 +8,46 @@
   "popupMatchers": [
     {
       "id": "xiaomi-usb-install-confirm",
-      "titlePattern": "(通过\\s*USB\\s*安装|继续安装|允许安装|Install via USB)",
+      "titlePattern": "(?i:通过\\s*USB\\s*安装|继续安装|允许安装|Install via USB)",
+      "caseInsensitive": true,
       "buttonTexts": ["继续安装", "允许", "始终允许", "Continue installing", "Allow"],
       "action": "tap_button",
-      "packageNames": ["com.miui.securitycenter", "com.android.packageinstaller"],
+      "packageNames": [
+        "com.miui.securitycenter",
+        "com.android.packageinstaller",
+        "com.google.android.packageinstaller"
+      ],
       "notes": "MIUI/HyperOS 通过 adb install 安装 APK 时常弹出 10 秒倒计时二次确认窗，需点击继续安装。"
     },
     {
       "id": "xiaomi-usb-debugging-security",
-      "titlePattern": "(USB\\s*调试\\s*\\(安全设置\\)|允许通过\\s*USB\\s*修改权限或模拟点击)",
-      "buttonTexts": ["下一步", "确定", "允许", "Accept", "OK"],
+      "titlePattern": "(?i:USB\\s*调试\\s*[\\(（]安全设置[\\)）]|允许通过\\s*USB\\s*修改权限或模拟点击|USB\\s*debugging\\s*[\\(（]Security\\s*settings[\\)）])",
+      "caseInsensitive": true,
+      "buttonTexts": [],
       "action": "warn_manual",
       "packageNames": ["com.miui.securitycenter", "com.android.settings"],
-      "notes": "首次开启『USB 调试（安全设置）』需要插入 SIM 卡并登录小米账号后手动确认三次倒计时，否则远控点击与输入事件会被系统拦截。"
+      "notes": "首次开启『USB 调试（安全设置）』需要插入 SIM 卡并登录小米账号后在设备端手动点击『下一步』/『确定』/『允许』（Accept / OK）完成三次倒计时确认，不可自动点击；否则远控点击与输入事件会被系统拦截。"
     },
     {
       "id": "xiaomi-runtime-permission",
-      "titlePattern": "(允许.*获取|允许.*访问|权限申请|Allow.*to access)",
-      "buttonTexts": ["仅在使用中允许", "始终允许", "允许", "While using the app", "Allow"],
+      "titlePattern": "(?i:允许.*获取|允许.*访问|权限申请|Allow.*(?:send you notifications|take pictures|phone calls|nearby devices|access))",
+      "caseInsensitive": true,
+      "buttonTexts": [
+        "仅在使用中允许",
+        "仅本次允许",
+        "始终允许",
+        "允许",
+        "While using the app",
+        "Only this time",
+        "Allow all",
+        "Allow"
+      ],
       "action": "tap_button",
-      "packageNames": ["com.lbe.security.miui", "com.android.permissioncontroller"]
+      "packageNames": [
+        "com.lbe.security.miui",
+        "com.android.permissioncontroller",
+        "com.google.android.permissioncontroller"
+      ]
     }
   ],
   "recommendedStream": {

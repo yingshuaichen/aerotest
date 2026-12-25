@@ -1,6 +1,6 @@
 # AeroTest Device Quirks 开源机型与 ROM 兼容规则库
 
-`device-quirks` 是 AeroTest 的开源声明式机型与 ROM 兼容规则库，用于沉淀不同手机厂商、定制 ROM（MIUI / HyperOS、EMUI / MagicOS、ColorOS / OriginOS、HarmonyOS NEXT、iOS 17–26 等）在真机调试、自动化测试与低延迟投屏过程中遇到的系统弹窗、权限策略与推荐投屏参数。
+`device-quirks` 是 AeroTest 的开源声明式机型与 ROM 兼容规则库（共 8 份官方规则包），用于沉淀不同手机厂商、定制 ROM（MIUI / HyperOS、EMUI / MagicOS、ColorOS / OriginOS、Samsung One UI、Google Pixel / Stock AOSP、传音 HiOS / XOS、HarmonyOS NEXT、iOS 17–26 等）在真机调试、自动化测试与低延迟投屏过程中遇到的系统弹窗、权限策略与推荐投屏参数。
 
 AeroTest Server 内置了基础规则快照，同时支持通过本地热覆盖目录或手动同步规则包 URL 实现**零重启、零重新编译**的规则更新。
 
@@ -13,11 +13,14 @@ device-quirks/
 ├── README.md                     # 本说明文档
 ├── schema.json                   # 规则包 JSON Schema（Draft 2020-12）
 ├── index.json                    # 规则库索引清单
-├── android-xiaomi-hyperos.json   # 小米 / Redmi / POCO（MIUI & HyperOS）
-├── android-huawei-honor.json     # 华为（EMUI）& 荣耀（MagicOS）
-├── android-oppo-vivo.json        # OPPO / OnePlus / realme（ColorOS）& vivo / iQOO（OriginOS）
-├── harmonyos-next.json           # HarmonyOS NEXT（hdc & 权限/信任弹窗）
-└── ios-17-26.json                # iOS 17–26（信任此电脑、系统权限与 WDA 建议）
+├── android-xiaomi-hyperos.json    # 小米 / Redmi / POCO / BlackShark（MIUI & HyperOS）
+├── android-huawei-honor.json      # 华为（EMUI）& 荣耀（MagicOS）
+├── android-oppo-vivo.json         # OPPO / OnePlus / realme（ColorOS）& vivo / iQOO（OriginOS）
+├── android-samsung-oneui.json     # 三星 Samsung One UI（Auto Blocker / Knox / 权限弹窗）
+├── android-google-pixel-aosp.json # Google Pixel / Stock AOSP 与模拟器（Play Protect / RSA）
+├── android-transsion-hios.json    # 传音 TECNO / Infinix / itel（HiOS / XOS / Hiber）
+├── harmonyos-next.json            # HarmonyOS NEXT（hdc & 权限/信任弹窗）
+└── ios-17-26.json                 # iOS 17–26（信任此电脑、ATT 与系统权限、WDA 建议）
 ```
 
 ---

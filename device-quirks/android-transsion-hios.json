@@ -1,0 +1,71 @@
+{
+  "id": "android-transsion-hios",
+  "name": "Transsion TECNO / Infinix / itel (HiOS / XOS)",
+  "version": "1.0.0",
+  "platform": "android",
+  "brands": ["tecno", "infinix", "itel", "transsion"],
+  "osVersionPrefix": ["11", "12", "13", "14", "15", "16"],
+  "popupMatchers": [
+    {
+      "id": "transsion-install-confirm",
+      "titlePattern": "(?i:安装未知来源|未知来源应用|继续安装|Install unknown|Security scan.*install)",
+      "excludeTitlePattern": "(?i:uninstall|卸载|delete|删除|payment|支付|transfer|转账)",
+      "caseInsensitive": true,
+      "buttonTexts": ["继续安装", "仍要安装", "Install anyway", "Install"],
+      "action": "tap_button",
+      "packageNames": [
+        "com.google.android.packageinstaller",
+        "com.android.packageinstaller",
+        "com.transsion.phonemaster",
+        "com.transsion.aivoiceassistant"
+      ],
+      "notes": "匹配传音 HiOS / XOS 通过 USB 或未知来源安装测试包时的安全扫描与继续安装确认窗，结合 excludeTitlePattern 排除卸载、删除、支付与转账类弹窗。"
+    },
+    {
+      "id": "transsion-runtime-permission",
+      "titlePattern": "(?i:(?:是否)?允许.*(?:发送通知|通知|相机|拍摄照片|录制视频|位置信息|位置|照片|媒体|麦克风|录制音频|附近的?设备|拨打电话|管理通话|通话记录|通讯录|访问|获取)|权限申请|权限请求|Allow.*(?:send you notifications|notifications|take pictures|camera|location|photos|media|record audio|microphone|nearby devices|phone calls|contacts|access))",
+      "excludeTitlePattern": "(?i:uninstall|卸载|delete|删除|payment|支付|付款|transfer|转账|purchase|购买|subscribe|订阅)",
+      "caseInsensitive": true,
+      "buttonTexts": [
+        "While using the app",
+        "Only this time",
+        "Allow all",
+        "Allow",
+        "仅在使用该应用时允许",
+        "仅本次允许",
+        "允许"
+      ],
+      "action": "tap_button",
+      "packageNames": [
+        "com.google.android.permissioncontroller",
+        "com.android.permissioncontroller"
+      ],
+      "notes": "匹配 HiOS / XOS（Android 11–16）中英文运行时权限弹窗，并通过 excludeTitlePattern 严格防护卸载、支付与转账类弹窗。"
+    },
+    {
+      "id": "transsion-hiber-freeze-warn",
+      "titlePattern": "(?i:App Freezer|Hiber|高耗电应用|后台冻结)",
+      "caseInsensitive": true,
+      "buttonTexts": [],
+      "action": "warn_manual",
+      "packageNames": [
+        "com.transsion.phonemaster",
+        "com.transsion.powercenter"
+      ],
+      "notes": "检测到传音 Phone Master / 省电中心触发 App Freezer 或 Hiber 后台冻结提醒；请勿依赖自动点击，应在 Phone Master 与 Battery Lab 中将被测 App 与 AeroTest 辅助服务加入后台白名单。"
+    }
+  ],
+  "recommendedStream": {
+    "maxSize": 1080,
+    "maxFps": 60,
+    "bitRateKbps": 5000,
+    "codec": "h264",
+    "audio": true,
+    "notes": "传音 TECNO / Infinix / itel 机型推荐 1080p / 60fps / 5000kbps H.264 并开启音频，在主流出海真机芯片上兼顾画面流畅度与 24/7 长跑温控。"
+  },
+  "notes": [
+    "请在『手机管家（Phone Master）/ Battery Lab』中关闭 App Freezer / Hiber 对被测应用与 AeroTest 辅助服务的后台冻结，并将其加入自启动与后台运行白名单（详见 docs-site/guide/troubleshooting-android.md 第 3 节）。",
+    "为保障 24/7 无人值守压测稳定性，请关闭『Marathon Power / 超级省电（Ultra Power Saving）』策略，并在『开发者选项』开启『充电时保持屏幕常亮（Stay awake）』，避免息屏后控件树拉取超时或抓包代理中断。",
+    "切勿手动修改系统全局 cgroup，统一通过『设置 -> 电池 -> 电池优化 -> 不优化』豁免测试相关进程即可。"
+  ]
+}

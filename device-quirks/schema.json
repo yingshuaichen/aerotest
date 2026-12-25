@@ -20,6 +20,7 @@
     },
     "version": {
       "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-.][0-9A-Za-z.]+)?$",
       "maxLength": 32,
       "description": "Semantic version of the rule pack (e.g. 1.0.0)."
     },
@@ -74,23 +75,48 @@
           "type": "string",
           "description": "Regular expression or keyword matching the dialog title/body."
         },
+        "excludeTitlePattern": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional negative regular expression; if matched against the dialog title/body, this matcher must not trigger (e.g. excluding payment, transfer, purchase, or account deletion prompts)."
+        },
+        "caseInsensitive": {
+          "type": "boolean",
+          "description": "Optional flag indicating titlePattern and excludeTitlePattern should be matched case-insensitively."
+        },
         "buttonTexts": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
-          "description": "Ordered candidate button labels to tap when the popup appears."
+          "description": "Ordered candidate button labels to tap when the popup appears. Required with at least 1 item when action is 'tap_button'; should be omitted or empty for 'warn_manual'."
         },
         "action": {
           "type": "string",
           "enum": ["tap_button", "dismiss", "warn_manual"],
-          "description": "Handling strategy when this system popup is detected."
+          "description": "Handling strategy when this system popup is detected: 'tap_button' taps the first matching label in buttonTexts; 'dismiss' closes the dialog without confirming (e.g. system Back key, close/cancel control, or outside tap); 'warn_manual' never auto-taps and raises a manual-intervention warning."
         },
         "packageNames": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
-          "description": "Optional Android/HarmonyOS package names owning the popup window."
+          "description": "Optional OS package names or bundle identifiers owning the popup window (e.g. Android package, HarmonyOS bundle, or iOS 'com.apple.springboard')."
         },
         "notes": {
           "type": "string"
+        }
+      },
+      "if": {
+        "properties": {
+          "action": { "const": "tap_button" }
+        },
+        "required": ["action"]
+      },
+      "then": {
+        "required": ["buttonTexts"],
+        "properties": {
+          "buttonTexts": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
         }
       }
     },

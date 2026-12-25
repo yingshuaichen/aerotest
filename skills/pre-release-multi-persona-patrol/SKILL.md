@@ -50,6 +50,7 @@ parameters:
       - direct
       - sea_4g_jitter
       - overseas_3g
+      - emerging_2g
       - lossy_wifi
 ---
 
@@ -69,7 +70,7 @@ parameters:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `packageName` | `string` | yes | no | - | Android packageName、iOS bundleId 或 HarmonyOS bundleName。 |
 | `entryFlow` | `string` | no | no | 首页核心导航、列表卡片详情页与个人中心设置页 | 需要重点探索走查的核心页面与交互链路说明。 |
-| `networkPreset` | `select` | no | no | sea_4g_jitter | weak_net_jitter 人设阶段应用的网络节流预设。 |
+| `networkPreset` | `select` | no | no | sea_4g_jitter | weak_net_jitter 人设阶段应用的网络节流预设（`direct` / `sea_4g_jitter` / `overseas_3g` / `emerging_2g` / `lossy_wifi`）。 |
 
 ## Invocation (AeroTest CLI & MCP)
 
@@ -103,18 +104,22 @@ MCP `tools/call` (`run_skill`):
 - 重点巡检业务路径：{{entryFlow}}
 - 弱网抖动网络预设：{{networkPreset}}
 
+前置环境核验与切换回退策略（兼容 `standard` 与 `full` MCP 权限档位）：
+- 巡检开始前先记录真机原始系统状态（外观模式、系统字体缩放倍率、语言 Locale 与网络状态），便于退出时完整还原。
+- 切换深色模式、大字号（1.3x）与多语种 Locale 时：优先通过应用内设置页或系统设置 UI 控件树完成切换并核验生效；若当前会话运行于 `full` MCP 档位，可使用 `run_device_shell` 辅助切换 Android 系统外观/字体缩放；若运行于 `standard` 档位（无 `run_device_shell` 权限）且受限于 iOS/HarmonyOS 系统级切换入口，必须先核验当前系统状态，未处于目标人设态时调用 `request_human_takeover` 请现场人员协助切换（若无法切换则将该人设标记为 `NOT_TESTED`，严禁未切换即误报 `PASSED`）。
+
 请严格坚持「真实控件树（#E1 / @e1 + snapshotId 防误触守卫）优先、视觉截图辅助」原则，依次围绕以下四大人设维度完成深度探索走查：
 1. [dark_mode] 深色模式视觉与对比度巡检：
-   - 检查页面背景、卡片容器、弹窗与底部导航栏是否存在未适配的刺眼漏白区域，核对深色背景下深色文字的低对比度不可读缺陷。
+   - 核验设备/应用已处于深色模式后，检查页面背景、卡片容器、弹窗与底部导航栏是否存在未适配的刺眼漏白区域，核对深色背景下深色文字的低对比度不可读缺陷。
 2. [large_font] 系统大字号（1.3x）排版弹性巡检：
-   - 检查固定高度按钮、顶部标题栏、多列宫格与价格标签是否存在文本截断、重叠遮挡或主操作按钮被挤出可视区无法点击（bounds 异常）。
+   - 核验系统字体缩放已切换至 1.3x 后，检查固定高度按钮、顶部标题栏、多列宫格与价格标签是否存在文本截断、重叠遮挡或主操作按钮被挤出可视区无法点击（bounds 异常）。
 3. [multi_lang_i18n] 多语种膨胀与本地化巡检：
-   - 检查界面是否存在未翻译的裸露 i18n Key（如 home.btn.submit_key）、混合语种残留，或长单词语种下的控件文本溢出边界。
+   - 核验目标非默认语言（如英文/德文等长文案语种）已生效后，检查界面是否存在未翻译的裸露 i18n Key（如 home.btn.submit_key）、混合语种残留，或长单词语种下的控件文本溢出边界。
 4. [weak_net_jitter] 弱网高抖动（{{networkPreset}}）交互韧性巡检：
-   - 联动网络节流模拟高延迟丢包，检查页面切换与提交按钮是否具备明确的骨架屏/Loading 反馈与防重复提交保护，严禁出现白屏卡死或 ANR/Crash。
+   - 联动 set_network_throttle(preset="{{networkPreset}}") 模拟高延迟丢包，检查页面切换与提交按钮是否具备明确的骨架屏/Loading 反馈与防重复提交保护，严禁出现白屏卡死或 ANR/Crash。
 
-安全护栏要求：
+安全护栏与强制环境复原要求（`restoreEnvOnExit: true`）：
 - 每次点击或输入必须携带最新控件树 snapshotId；若返回 409 SNAPSHOT_STALE，必须先读取最新控件树重新识别弹窗后再决策。
 - 遇到图形验证码、短信 OTP、人脸/指纹核验或真实资金支付确认页，必须立即调用 request_human_takeover 暂停并等待人工介入。
-- 巡检结束退出前必须将设备网络节流恢复为 direct，并汇总四大人设的通过项、缺陷证据（控件节点属性 + 最近异常日志/慢接口）与阻塞等级。
+- 巡检结束退出前（无论巡检通过、失败还是异常中止），必须完整复原**所有**在巡检期间修改过的真机环境配置：将网络节流恢复为 `set_network_throttle(preset="direct")`，并将深色模式、系统字体缩放倍率（恢复至初始 1.0x）以及系统/应用语言 Locale 全部恢复至初始基线状态（如无自动化恢复权限则通过 `request_human_takeover` 提示复原并写入报告），最后汇总四大人设的通过项、`NOT_TESTED` 项、缺陷证据（控件节点属性 + 最近异常日志/慢接口）与阻塞等级。
 ```

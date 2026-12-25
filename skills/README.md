@@ -20,7 +20,7 @@ Every Dual-Habitat `SKILL.md` in this directory can be:
 
 | Slug / 斜杠命令 | 名称 | 模式 | 适用平台 | 文件路径 | 核心解决的兼容与业务场景 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `rom-install-permission-compat`<br>`/rom-install-permission-compat` | 国产 ROM 安装二次确认与多层权限弹窗兼容处理 | `steps_yaml` + `ai_goal` | Android（HyperOS / MIUI / EMUI / MagicOS / ColorOS / OriginOS） | [`rom-install-permission-compat/SKILL.md`](./rom-install-permission-compat/SKILL.md) | 自动处理国产定制 ROM 的 APK 安装二次确认、USB 安全拦截、纯净模式风险提示与多层运行时权限弹窗，遇厂商账号密码验证自动触发人工接管。 |
+| `rom-install-permission-compat`<br>`/rom-install-permission-compat` | 国产 ROM 安装二次确认与多层权限弹窗兼容处理 | `steps_yaml` | Android（HyperOS / MIUI / EMUI / MagicOS / ColorOS / OriginOS） | [`rom-install-permission-compat/SKILL.md`](./rom-install-permission-compat/SKILL.md) | 自动处理国产定制 ROM 的 APK 安装二次确认、USB 安全拦截、纯净模式风险提示与多层运行时权限弹窗，遇厂商账号密码验证自动触发人工接管（内置配套 `ai_goal` 探索回退提示词）。 |
 | `harmonyos-next-compat-audit`<br>`/harmonyos-next-compat-audit` | HarmonyOS NEXT 纯血鸿蒙应用迁移兼容全链路验收 | `ai_goal` | HarmonyOS NEXT | [`harmonyos-next-compat-audit/SKILL.md`](./harmonyos-next-compat-audit/SKILL.md) | 覆盖纯血鸿蒙冷启首屏、系统权限授权、侧滑返回手势、深色模式切换、大字号与折叠/分屏基础验收，并联动 `hilog` 排查 ArkTS 异常。 |
 | `ios-17-26-compat-checklist`<br>`/ios-17-26-compat-checklist` | iOS 17–26 真机专项兼容走查清单 | `ai_goal` | iOS 17–26 | [`ios-17-26-compat-checklist/SKILL.md`](./ios-17-26-compat-checklist/SKILL.md) | 系统走查 iOS 系统权限与 ATT 追踪弹窗、顶部灵动岛/刘海安全区遮挡、底部 Home Indicator 避让、软键盘弹出遮挡输入框及前后台切换恢复。 |
 | `foldable-and-font-scale-compat`<br>`/foldable-and-font-scale-compat` | 折叠屏展开/折叠态与大字号无障碍缩放兼容巡检 | `ai_goal` | Android / iOS / HarmonyOS NEXT | [`foldable-and-font-scale-compat/SKILL.md`](./foldable-and-font-scale-compat/SKILL.md) | 基于控件树 `bounds` 几何分析与截图复核，检测折叠屏展开/折叠双形态及 `1.3x/1.5x/2.0x` 大字号无障碍缩放下的文本截断、重叠与可点击性退化。 |
@@ -32,10 +32,10 @@ Every Dual-Habitat `SKILL.md` in this directory can be:
 
 | Slug / 斜杠命令 | 名称 | 模式 | 适用平台 | 文件路径 | 核心解决的兼容与业务场景 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `pre-release-multi-persona-patrol`<br>`/pre-release-multi-persona-patrol` | 发版前多真机多人设探索巡检 | `ai_goal` | Android / iOS / HarmonyOS NEXT | [`pre-release-multi-persona-patrol/SKILL.md`](./pre-release-multi-persona-patrol/SKILL.md) | 在 1..N 台真机上并发覆盖 `dark_mode`（漏白/对比度）、`large_font`（1.3x 截断）、`multi_lang_i18n`（裸 Key/溢出）与 `weak_net_jitter` 四大人设发版前巡检。 |
-| `first-screen-popup-cleaner`<br>`/first-screen-popup-cleaner` | 首屏开屏广告与系统权限弹窗清理 | `steps_yaml` + `ai_goal` | Android / iOS / HarmonyOS NEXT | [`first-screen-popup-cleaner/SKILL.md`](./first-screen-popup-cleaner/SKILL.md) | 确定性 `ifExistsTap` 清理冷启动开屏倒计时广告、隐私协议同意框、新手引导与系统运行时权限弹窗。 |
+| `pre-release-multi-persona-patrol`<br>`/pre-release-multi-persona-patrol` | 发版前多真机多人设探索巡检 | `ai_goal` | Android / iOS / HarmonyOS NEXT | [`pre-release-multi-persona-patrol/SKILL.md`](./pre-release-multi-persona-patrol/SKILL.md) | 在 1..N 台真机上并发覆盖 `dark_mode`（漏白/对比度）、`large_font`（1.3x 截断）、`multi_lang_i18n`（裸 Key/溢出）与 `weak_net_jitter` 四大人设发版前巡检（配套声明式模板：[`patrol-templates/pre-release-multi-persona.yaml`](./patrol-templates/pre-release-multi-persona.yaml)）。 |
+| `first-screen-popup-cleaner`<br>`/first-screen-popup-cleaner` | 首屏开屏广告与系统权限弹窗清理 | `steps_yaml` | Android / iOS / HarmonyOS NEXT | [`first-screen-popup-cleaner/SKILL.md`](./first-screen-popup-cleaner/SKILL.md) | 确定性 `ifExistsTap` 清理冷启动开屏倒计时广告、隐私协议同意框、新手引导与系统运行时权限弹窗（内置配套 `ai_goal` 探索回退提示词）。 |
 | `weak-net-502-fault-walkthrough`<br>`/weak-net-502-fault-walkthrough` | 弱网与 502/超时容错体验走查 | `ai_goal` | Android / iOS / HarmonyOS NEXT | [`weak-net-502-fault-walkthrough/SKILL.md`](./weak-net-502-fault-walkthrough/SKILL.md) | 联动弱网节流与 HTTP `502/503/504` Mock 故障注入，验证加载反馈、零白屏闪退与原地重试恢复体验。 |
-| `universal-login-env-switch`<br>`/universal-login-env-switch` | 通用测试环境切换与账号登录模板 | `steps_yaml` + `ai_goal` | Android / iOS / HarmonyOS NEXT | [`universal-login-env-switch/SKILL.md`](./universal-login-env-switch/SKILL.md) | 参数化测试环境切换（`dev`/`sit`/`staging`/`uat`）与账号登录模板，内置 `secret: true` 密码自动脱敏（`***REDACTED***`），支持团队一键 `fork` 定制。 |
+| `universal-login-env-switch`<br>`/universal-login-env-switch` | 通用测试环境切换与账号登录模板 | `steps_yaml` | Android / iOS / HarmonyOS NEXT | [`universal-login-env-switch/SKILL.md`](./universal-login-env-switch/SKILL.md) | 参数化测试环境切换（`dev`/`sit`/`staging`/`uat`）与账号登录模板，内置 `secret: true` 密码自动脱敏（`***REDACTED***`），支持团队一键 `fork` 定制（内置配套 `ai_goal` 探索回退提示词）。 |
 
 ---
 
@@ -48,7 +48,17 @@ Every Dual-Habitat `SKILL.md` in this directory can be:
 
 ---
 
-## 5. Quick Installation & Team Customization
+## 5. Declarative Patrol Templates (`patrol-templates/`)
+
+除双栖 `SKILL.md` 外，仓库还提供面向 AeroTest Studio 内置定时巡检与 AI Workbench 的声明式多人设巡检模板：
+
+| 模板文件 | 对应技能 | 包含人设 | 用途说明 |
+| :--- | :--- | :--- | :--- |
+| [`patrol-templates/pre-release-multi-persona.yaml`](./patrol-templates/pre-release-multi-persona.yaml) | `pre-release-multi-persona-patrol` | `dark_mode`, `large_font`, `multi_lang_i18n`, `weak_net_jitter` | 可直接导入 AeroTest Studio 的发版前四大人设全维度巡检 YAML 模板，含统一 `guardrails`（`pauseOnHumanVerify`、`restoreEnvOnExit`）与 `verdictOracle` 配置。 |
+
+---
+
+## 6. Quick Installation & Team Customization
 
 ### Install into External Coding Agents
 

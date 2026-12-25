@@ -60,7 +60,7 @@ parameters:
 | Name | Type | Required | Secret | Default | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `bundleName` | `string` | yes | no | - | 目标 HarmonyOS NEXT 应用的 `bundleName`（如 `com.example.app`）。 |
-| `entryFlow` | `string` | no | no | 首页核心路径（冷启首屏、底部主导航、二级详情页与个人中心设置页） | 需要重点验证侧滑返回、深色模式与布局弹性的核心页面路径说明。 |
+| `entryFlow` | `string` | no | no | 冷启首屏、底部主导航、二级详情页与个人中心设置页 | 需要重点验证侧滑返回、深色模式与布局弹性的核心页面路径说明。 |
 | `verifyFoldOrSplit` | `select` | no | no | `auto` | 折叠/分屏基础验收策略（`auto` / `enabled` / `skip`）。 |
 
 ## Invocation (AeroTest CLI & MCP)

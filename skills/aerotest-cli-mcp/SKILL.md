@@ -1,6 +1,18 @@
 ---
 name: aerotest-cli-mcp
-description: Control Android, iOS (15-18+), and HarmonyOS NEXT physical devices, inspect live UI accessibility hierarchies with #E1/@e1 handles and snapshotId stale-page protection, install packages, capture MITM network traffic and crash logs, and execute Dual-Habitat QA skills via AeroTest CLI (--json) or MCP.
+title: AeroTest 真机 CLI/MCP 总控指南
+description: Control Android, iOS (15-26), and HarmonyOS NEXT physical devices, inspect live UI accessibility hierarchies with #E1/@e1 handles and snapshotId stale-page protection, install packages, capture MITM network traffic and crash logs, and execute Dual-Habitat QA skills via AeroTest CLI (--json) or MCP.
+category: master-guide
+habitat: dual
+executionMode: guide
+version: 1.0.0
+tags:
+  - cli
+  - mcp
+  - real-device
+  - ui-hierarchy
+  - dual-habitat
+  - master-guide
 ---
 
 # AeroTest Real-Device CLI, MCP & Dual-Habitat Skill Guide
@@ -31,7 +43,7 @@ Use this skill whenever the task involves **verifying mobile UI changes on a phy
 aerotest doctor --json
 
 # List online idle physical devices in the active workspace
-aerotest device list --state IDLE --json
+aerotest devices --state IDLE --json
 ```
 
 ### 2. Package Installation & Launch (`.apk` / `.ipa` / `.hap`)
@@ -79,13 +91,13 @@ aerotest skill run first-screen-popup-cleaner \
   --json
 
 # Install SKILL.md into Claude Code / Codex / Cursor / Trae / Antigravity
-aerotest skill install aerotest-cli-mcp --agent claude --json
+aerotest skill install aerotest-cli-mcp --target claude-code --json
 ```
 
 ### 5. Network Conditioning, Forensics & 3-State Suite Verdicts
 
 ```bash
-# Apply weak-network profile (direct | sea_4g_jitter | overseas_3g | lossy_wifi | offline)
+# Apply weak-network profile (direct | sea_4g_jitter | overseas_3g | emerging_2g | lossy_wifi | offline)
 aerotest diag throttle --serial <SERIAL> --preset sea_4g_jitter --json
 
 # Read recent error/crash device logs
@@ -98,14 +110,18 @@ aerotest diag throttle --serial <SERIAL> --preset direct --json
 aerotest suite run --suite-id <SUITE_ID> --serials <SERIAL_1>,<SERIAL_2> --wait --json
 ```
 
-## Standard MCP Tool Reference
+## Standard MCP Tool Reference (34 Core Tools + Skill Bridge)
 
-- **Perception & Read-Only Diagnostics (`readonly` profile compatible)**:
-  - `list_devices`, `dump_ui_hierarchy`, `capture_screenshot`, `read_device_logs`, `get_device_performance`, `list_network_requests`, `capture_bug_triage_pack`, `list_webviews`, `webview_get_dom`, `webview_inspect_storage`, `compare_visual_baseline`, `list_scheduled_patrols`, `list_skills`, `get_skill`
-- **Guarded Device Control & Skill Execution (`standard` / `full` profiles)**:
-  - `acquire_device_lease`, `release_device_lease`, `install_app`, `launch_app`, `tap`, `swipe`, `input_text`, `press_key`, `batch_actions`, `push_file`, `control_network_capture`, `set_network_throttle`, `upsert_network_mock`, `webview_click`, `webview_fill`, `webview_navigate`, `webview_eval`, `trigger_scheduled_patrol`, `run_skill`, `request_human_takeover`, `export_session_to_testcase`
-- **Privileged Diagnostics (`full` profile only)**:
+AeroTest's tiered Mobile MCP Server exposes **34 core device & WebView tools** across three permission profiles (`readonly`: 12, `standard`: 32, `full`: 34), plus an optional **Dual-Habitat Skill Bridge** for discovering and executing workspace `SKILL.md` workflows:
+
+- **Perception & Read-Only Diagnostics (`readonly` profile — 12 core tools)**:
+  - `list_devices`, `dump_ui_hierarchy`, `capture_screenshot`, `read_device_logs`, `get_device_performance`, `list_network_requests`, `capture_bug_triage_pack`, `list_webviews`, `webview_get_dom`, `webview_inspect_storage`, `compare_visual_baseline`, `list_scheduled_patrols`
+- **Guarded Device Control & Diagnostics (`standard` profile — +20 = 32 core tools)**:
+  - `acquire_device_lease`, `release_device_lease`, `install_app`, `launch_app`, `tap`, `swipe`, `input_text`, `press_key`, `batch_actions`, `push_file`, `control_network_capture`, `set_network_throttle`, `upsert_network_mock`, `webview_click`, `webview_fill`, `webview_navigate`, `webview_eval`, `trigger_scheduled_patrol`, `request_human_takeover`, `export_session_to_testcase`
+- **Privileged Diagnostics (`full` profile — +2 = 34 core tools)**:
   - `run_device_shell`, `webview_cdp_command`
+- **Dual-Habitat Skill Bridge (Workspace Skills Extension)**:
+  - `list_skills`, `get_skill` (read-only skill catalog inspection) and `run_skill` (skill execution under `standard`/`full` profiles); equivalently accessible via `aerotest skill list|run` CLI and `/api/v1/skills` REST endpoints.
 
 ## Interpreting 3-State Quality Verdicts
 

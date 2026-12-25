@@ -12,6 +12,13 @@ tags:
   - auth
   - secret-redaction
   - fork-template
+guardrails:
+  requireSnapshotIdGuard: true
+  maxSteps: 16
+  pauseOnHumanVerify:
+    - captcha
+    - sms_otp
+    - biometric
 parameters:
   - name: packageName
     label: 目标应用包名 / Bundle ID
@@ -64,12 +71,15 @@ parameters:
 
 ## Invocation (AeroTest CLI & MCP)
 
+> **安全提示**：切勿在交互式终端命令行中直接明文传入 `--param password="<RAW_PASSWORD>"`，否则明文口令会落盘进入 `~/.zsh_history` / `~/.bash_history` 与进程列表。推荐通过环境变量、CI Secret 管理器或 AeroTest Studio 密钥参数库注入（如先在 CI/受控环境注入 `AEROTEST_TEST_PASSWORD` 后引用 `"$AEROTEST_TEST_PASSWORD"`）。
+
 ```bash
+# 推荐：从环境变量 / Secret Store 读取密码，避免明文写入 shell history
 aerotest skill run universal-login-env-switch --serial <DEVICE_SERIAL> \
   --param packageName="com.example.app" \
   --param envName="staging" \
   --param username="<USERNAME>" \
-  --param password="<SECRET_PASSWORD>" \
+  --param password="$AEROTEST_TEST_PASSWORD" \
   --json
 ```
 
@@ -83,12 +93,14 @@ MCP `tools/call` (`run_skill`):
     "packageName": "com.example.app",
     "envName": "staging",
     "username": "<USERNAME>",
-    "password": "<SECRET_PASSWORD>"
+    "password": "<SECRET_PASSWORD_FROM_STORE>"
   }
 }
 ```
 
 ## Deterministic Steps Template (`steps_yaml`)
+
+> **登录按钮选择器提示**：许多登录页顶部导航栏标题同样包含文本 `"登录"`（但 `clickable=false`），若仅使用 `strategy: text` + `selector: 登录` 可能误点不可点击的标题栏。团队 Fork 本模板时，建议将 `tap_login_submit` 的选择器收紧为明确按钮文案（如 `立即登录`）、`resourceId`（如 `com.example.app:id/btn_login_submit`）或 `accessibilityId`。
 
 ```yaml aerotest-steps
 steps:
@@ -124,13 +136,15 @@ steps:
     type: inputText
     strategy: text
     selector: 请输入账号
+    clearFirst: true
     text: "{{username}}"
   - id: focus_and_input_password
     order: 6
-    name: 输入脱敏登录口令 {{password}}
+    name: 输入脱敏登录口令
     type: inputText
     strategy: text
     selector: 请输入密码
+    clearFirst: true
     text: "{{password}}"
   - id: agree_login_terms
     order: 7
@@ -142,10 +156,10 @@ steps:
     onError: continue
   - id: tap_login_submit
     order: 8
-    name: 点击登录提交按钮
+    name: 点击登录提交按钮（团队 Fork 后建议替换为 resourceId / accessibilityId 或明确按钮文案如「立即登录」，避免命中顶部不可点击标题「登录」）
     type: tap
     strategy: text
-    selector: 登录
+    selector: 立即登录
   - id: wait_login_complete
     order: 9
     name: 等待登录态跳转完成
@@ -156,5 +170,5 @@ steps:
 ## AI Harness Exploratory Goal (`ai_goal`)
 
 ```prompt aerotest-goal
-启动应用 {{packageName}}，若当前页面存在测试环境切换入口则先切换至 {{envName}} 环境；随后使用真实控件树（#E1 + expectedSnapshotId）在账号输入框填入 {{username}}，在密码输入框调用 input_text 填入登录口令 {{password}}（该参数受 secret:true 全链路脱敏保护，严禁在思考或总结文本中复述口令），勾选必要的用户协议后点击登录按钮；若触发图形验证码或短信二次校验，立即调用 request_human_takeover 请求人工协助完成验证。
+启动应用 {{packageName}}，若当前页面存在测试环境切换入口则先切换至 {{envName}} 环境；随后使用真实控件树（#E1 + expectedSnapshotId）清空并填入账号 {{username}}（clearFirst），在密码输入框调用 input_text（clearFirst）填入登录口令 {{password}}（该参数受 secret:true 全链路脱敏保护，严禁在步骤名称、思考过程或总结文本中复述明文口令），勾选必要的用户协议后，定位 `clickable=true` 且 `enabled=true` 的登录提交按钮（严禁误点顶部不可点击的导航栏标题「登录」）点击登录；若触发图形验证码、短信 OTP 或生物识别二次校验，立即调用 request_human_takeover 请求人工协助完成验证。
 ```

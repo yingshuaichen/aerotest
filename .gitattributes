@@ -1,8 +1,14 @@
+# Normalize line endings across platforms
+* text=auto
+*.sh text eol=lf
+*.ps1 text eol=crlf
+
 # Ensure TypeScript SDK is recognized as the primary language and exclude install scripts, static HTML demos, and docs from language stats
 *.html linguist-detectable=false
 *.sh linguist-detectable=false
 *.ps1 linguist-detectable=false
 scripts/** linguist-vendored
+device-quirks/** linguist-vendored=false
 sdk/*.ts linguist-detectable=true linguist-language=TypeScript
 sdk/*.d.ts linguist-detectable=true linguist-language=TypeScript
 docs-site/** linguist-documentation

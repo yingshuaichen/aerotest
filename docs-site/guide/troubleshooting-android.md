@@ -20,7 +20,7 @@ AeroTest includes **USB disconnect debounce** and **per-device phantom-online se
 
 ---
 
-## 2. OEM ROMs: Smooth Video Stream but Clicks / Swipes Do Nothing
+## 2. OEM ROMs: Smooth Video Stream but Clicks / Swipes Do Nothing {#oem-rom-permissions}
 
 If the 60fps video stream renders smoothly but mouse clicks or AI taps have no effect, the OEM ROM is blocking simulated touch/input injection. Enable the brand-specific toggles below:
 
@@ -50,7 +50,7 @@ Even if an OEM security toggle has not been enabled yet, AeroTest detects failed
 
 ---
 
-## 3. Preventing Background Freezing (Huawei / Honor / Transsion OEMs)
+## 3. Preventing Background Freezing (Huawei / Honor / Transsion OEMs) {#background-freezing}
 
 During long unattended test runs, aggressive OEM battery savers (Huawei, Honor, Transsion TECNO / Infinix / itel, etc.) may freeze background services after the screen dims or idles, causing:
 - Video and taps to keep working while UI hierarchy fetches time out;

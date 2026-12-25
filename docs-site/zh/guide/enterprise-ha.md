@@ -1,6 +1,6 @@
 # 版本体系与企业高可用
 
-AeroTest 采用清晰的 **Core-Closed, Ecosystem-Open（核心引擎闭源统一分发，外围生态 MIT 开源）** 架构：**同一个单文件二进制 `aerotest`** 内置全部四档版本能力（`Personal`、`Pro`、`Team`、`Enterprise`），通过双模式授权（默认纯离线 `AERO1` Ed25519 密钥或可选在线订阅码 `AERO-SUB-...`）原地升级解锁，无需重装或迁移数据。周边生态——**18 项官方开源市场扩展**（3 款 `ATDP v1` 设备驱动 + 5 份 `device-quirks` ROM 兼容规则包 + 10 款零构建沙箱面板）、**Go / Python / TypeScript 三语言驱动 SDK**、**TypeScript 面板插件 SDK**、**12 套双栖实战 `SKILL.md`** 与 CI/嵌入示例——全部在 [`yingshuaichen/aerotest`](https://github.com/yingshuaichen/aerotest) 以 MIT 协议开源。
+AeroTest 采用清晰的 **Core-Closed, Ecosystem-Open（核心引擎闭源统一分发，外围生态 MIT 开源）** 架构：**同一个单文件二进制 `aerotest`** 内置全部四档版本能力（`Personal`、`Pro`、`Team`、`Enterprise`），通过双模式授权（默认纯离线 `AERO1` Ed25519 密钥或可选在线订阅码 `AERO-SUB-...`）原地升级解锁，无需重装或迁移数据。周边生态——**21 项官方开源市场扩展**（3 款 `ATDP v1` 设备驱动 + 8 份 `device-quirks` ROM 兼容规则包 + 10 款零构建沙箱面板）、**Go / Python / TypeScript 三语言驱动 SDK**、**TypeScript 面板插件 SDK**、**12 套双栖实战 `SKILL.md`** 与 CI/嵌入示例——全部在 [`yingshuaichen/aerotest`](https://github.com/yingshuaichen/aerotest) 以 MIT 协议开源。
 
 ---
 
@@ -32,6 +32,11 @@ AeroTest 在授权设计上坚持**默认零外联、订阅显式授权、到期
   - 任意许可证或订阅到期后，系统先进入 **14 天宽限期**提醒续费；宽限期结束后平滑降级至 `Personal` 免费版。
   - 降级后，所有历史项目、测试用例、页面与元素库、历史运行记录、截图录屏媒体、定时巡检配置与告警配置均 **100% 保留只读查看、导出与删除权限**，绝不锁死或劫持任何资产。
 
+::: warning Docker 与 Kubernetes 环境的离线 `AERO1` 密钥持久化说明
+- **Docker / 单机容器部署**：务必为 `/data` 挂载持久化卷（例如 `-v aerotest-data:/data`），确保 SQLite 数据库、已导入的 `AERO1` 许可证与匿名实例指纹种子在容器重建或升级镜像后保持不变；若未挂载持久卷，重建无状态容器会生成新的 `fp_...` 实例指纹，导致绑定指纹的单机离线密钥失效。
+- **Kubernetes 高可用集群部署**：Enterprise 集群级 `AERO1` 许可证不绑定单机指纹，天然适配多副本弹性伸缩与无状态故障切换。建议通过 Kubernetes `Secret`（文件挂载或环境变量）注入离线密钥，并将集群共享元数据持久化至外部 **PostgreSQL + Redis**（测试媒体产物对接共享 PVC 或对象存储）。
+:::
+
 ---
 
 ## 3. 零配置本地存储与企业级高可用
@@ -41,6 +46,15 @@ AeroTest 在授权设计上坚持**默认零外联、订阅显式授权、到期
 - **全离线内网交付与权限治理**：100% 气隙内网无外联运行，采用离线签名 **Ed25519 `AERO1` 许可证**完成校验，无缝对接内网 `vLLM` / `Ollama` 私有大模型网关，并提供 **5 级 RBAC、OIDC/LDAP SSO、借机审批、动态盲水印、不可篡改审计日志**，以及**外部 MCP/CLI 治理总开关与角色权限封顶**和白标无痕嵌入（`hideBranding`）。
 - **存量 W3C WebDriver 脚本零重写过渡**：把现有 Python/Java/JS W3C WebDriver 脚本当中的 Hub 地址指向 `https://<aerotest-cluster>/wd/hub` 即可直接跑在 AeroTest 真机集群上，平滑过渡到 AI 总控台与四阶 YAML 门禁。
 - **7×24 硬件防鼓包护机**：`Team` 支持电池超温自动暂停巡检，`Enterprise` 进一步支持实时监测电池温升（`≥ 42°C`）并联动**智能 PDU 物理断电护机**自动切断端口供电降温，保护无人值守真机机柜。
+
+### W3C WebDriver（`/wd/hub`）协议兼容矩阵 *（Enterprise）*
+
+| 能力维度 | 支持状态 | 支持范围与迁移建议 |
+| :--- | :--- | :--- |
+| **W3C WebDriver 核心协议** | **原生支持** | 会话管理（`POST /session`、`DELETE /session/{id}`、`/status`、超时配置）、元素定位与源码（`id`、`accessibility id`、`xpath`、`class name`、`GET /source`）、点击/清空/输入、W3C Actions API 触控与滑动手势、截图、窗口/元素坐标与状态查询 |
+| **标准 `appium:` 能力与移动通用命令** | **原生支持** | 标准 W3C `appium:` 前缀能力（`platformName`、`appium:udid`、`appium:deviceName`、`appium:app`、`appium:appPackage`/`appActivity`、`appium:bundleId`、`appium:noReset`）、应用安装/启停、横竖屏、物理按键与剪贴板 |
+| **旧版 JWP 与废弃 `TouchAction`** | **不支持** | 已废弃的 Selenium 3 JSON Wire Protocol 接口及旧版 `TouchAction` / `MultiAction` 端点——请升级客户端为标准 W3C WebDriver Actions API |
+| **Appium 驱动私有厂商扩展** | **建议使用 AeroTest 原生 API** | 驱动专属 `mobile:*` 指令（如 `mobile: shell`、UiAutomator2/XCUITest/Espresso 私有 Hook）、Appium Server 插件以及厂商专属定位器（`-android uiautomator`、`-ios predicate string`、`-ios class chain`）——建议迁移至 AeroTest 原生 REST/CLI/YAML/MCP 接口或 `ATDP v1` 驱动 |
 
 ---
 

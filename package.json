@@ -1,0 +1,20 @@
+{
+  "name": "@aerotest/ecosystem",
+  "version": "1.5.1",
+  "private": true,
+  "type": "module",
+  "description": "AeroTest open ecosystem (MIT): TypeScript Plugin SDK, sandbox UI plugins, dual-habitat skills, device quirks, install scripts, examples, and docs.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:sdk": "node --test tests/sdk.test.mjs",
+    "test:quirks": "node --test tests/device-quirks.test.mjs",
+    "test:plugins": "node --test tests/plugins.test.mjs",
+    "test:skills": "node --test tests/skills.test.mjs",
+    "test:scripts": "node --test tests/scripts-examples.test.mjs",
+    "test:docs": "node --test tests/docs-consistency.test.mjs",
+    "docs:build": "pnpm --dir docs-site build"
+  }
+}

@@ -180,11 +180,11 @@ Hook 回调默认超时 **`10s`**，请求头自动携带 `X-AeroTest-Hook-Event
 本地热加载与命中验证：
 
 ```bash
-# 1. 热重载本地 ~/.aerotest/quirks/ 规则库（零重启）
-curl -s -X POST http://127.0.0.1:9527/api/v1/quirks/reload
+# 1. 热重载本地 <dataDir>/quirks/（默认 ~/.aerotest/data/quirks/）规则库（零重启）
+curl -s -X POST http://127.0.0.1:8080/api/v1/quirks/reload
 
 # 2. 验证指定品牌与型号是否精准命中规则
-curl -s "http://127.0.0.1:9527/api/v1/quirks/match?platform=android&brand=acme&model=ACM-2026&os=15"
+curl -s "http://127.0.0.1:8080/api/v1/quirks/match?platform=android&brand=acme&model=ACM-2026&os=15"
 ```
 
 ---

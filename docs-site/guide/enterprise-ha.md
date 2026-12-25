@@ -1,6 +1,6 @@
 # Editions & Enterprise HA
 
-AeroTest uses a transparent **Core-Closed, Ecosystem-Open** architecture: **one unified `aerotest` binary** ships all 4 tiers (`Personal`, `Pro`, `Team`, and `Enterprise`) and upgrades in place via dual-mode licensing (pure-offline Ed25519 `AERO1` keys or opt-in online subscription codes `AERO-SUB-...`) — no reinstallation or data migration required. All surrounding ecosystem packages — the **18-item official plugin marketplace** (3 `ATDP v1` device drivers + 5 `device-quirks` ROM rule packs + 10 zero-build sandbox panels), **Go / Python / TypeScript driver SDKs**, **TypeScript Panel Plugin SDK**, **12 Dual-Habitat `SKILL.md` workflows**, and CI/embed examples — are MIT open source at [`yingshuaichen/aerotest`](https://github.com/yingshuaichen/aerotest).
+AeroTest uses a transparent **Core-Closed, Ecosystem-Open** architecture: **one unified `aerotest` binary** ships all 4 tiers (`Personal`, `Pro`, `Team`, and `Enterprise`) and upgrades in place via dual-mode licensing (pure-offline Ed25519 `AERO1` keys or opt-in online subscription codes `AERO-SUB-...`) — no reinstallation or data migration required. All surrounding ecosystem packages — the **21-item official plugin marketplace** (3 `ATDP v1` device drivers + 8 `device-quirks` ROM rule packs + 10 zero-build sandbox panels), **Go / Python / TypeScript driver SDKs**, **TypeScript Panel Plugin SDK**, **12 Dual-Habitat `SKILL.md` workflows**, and CI/embed examples — are MIT open source at [`yingshuaichen/aerotest`](https://github.com/yingshuaichen/aerotest).
 
 ---
 
@@ -32,6 +32,11 @@ AeroTest's licensing architecture is built on three strict commitments — **off
   - When any paid license or subscription expires, AeroTest provides a **14-day grace period** and then smoothly downgrades to `Personal`.
   - All historical projects, test cases, pages & element libraries, run records, screenshots/recordings, scheduled patrol configs, and alert configs retain **100% read, export, and delete access** forever.
 
+::: warning Offline `AERO1` License Persistence in Docker & Kubernetes
+- **Docker / Single-Host Deployments**: Always mount a persistent volume at `/data` (e.g., `-v aerotest-data:/data`) so the SQLite database, applied `AERO1` license file, and anonymous instance fingerprint seed survive container restarts and image upgrades. Recreating an ephemeral container without a persistent `/data` volume generates a new `fp_...` fingerprint, which invalidates fingerprint-bound single-host keys.
+- **Kubernetes HA Clusters**: Enterprise HA cluster `AERO1` licenses leave the instance fingerprint unbound for multi-replica scaling and stateless failover. Inject the offline license via a Kubernetes `Secret` (mounted file or environment variable) and back shared cluster state with external **PostgreSQL + Redis** (plus shared PVC/object storage for artifacts).
+:::
+
 ---
 
 ## 3. Zero-Config Local Storage & Enterprise HA
@@ -41,6 +46,15 @@ AeroTest's licensing architecture is built on three strict commitments — **off
 - **100% Air-Gapped Delivery & Enterprise Governance**: Zero external phone-home dependencies; validated via signed **Ed25519 offline `AERO1` licenses**, compatible with intranet `vLLM` / `Ollama` LLM gateways, and equipped with **5-tier RBAC, OIDC & LDAP SSO, device borrow approvals, dynamic blind watermarks, immutable audit logs**, an **external MCP/CLI governance master switch & role ceilings**, and white-label frameless embed (`hideBranding`).
 - **Zero-Disruption W3C WebDriver Transition**: Point existing Python/Java/JS W3C WebDriver test suites at `https://<aerotest-cluster>/wd/hub` while gradually adopting AeroTest's AI Omni-Workbench and 4-stage YAML CI gates.
 - **7×24 Hardware Protection**: `Team` automatically pauses patrols on battery over-temperature, and `Enterprise` combines real-time battery thermal telemetry (`≥ 42°C`) with automated **smart PDU physical power cutoff guard** webhooks to prevent battery swelling in unattended labs.
+
+### W3C WebDriver (`/wd/hub`) Compatibility Matrix *(Enterprise)*
+
+| Capability Area | Support Status | Scope & Migration Notes |
+| :--- | :--- | :--- |
+| **W3C WebDriver Core** | **Supported** | Session lifecycle (`POST /session`, `DELETE /session/{id}`, `/status`, timeouts), element queries (`id`, `accessibility id`, `xpath`, `class name`, `GET /source`), click/clear/sendKeys, W3C Actions API touch/swipe gestures, screenshots, window/element rect & state inspection |
+| **Standard `appium:` Capabilities & Mobile Helpers** | **Supported** | W3C-prefixed capabilities (`platformName`, `appium:udid`, `appium:deviceName`, `appium:app`, `appium:appPackage`/`appActivity`, `appium:bundleId`, `appium:noReset`), app install/launch/terminate, orientation, keycodes & clipboard |
+| **Legacy JWP & Deprecated `TouchAction`** | **Not Supported** | Legacy Selenium 3 JSON Wire Protocol endpoints and deprecated `TouchAction` / `MultiAction` endpoints — upgrade clients to standard W3C WebDriver Actions API |
+| **Appium Driver-Internal Vendor Extensions** | **Use Native AeroTest APIs** | Driver-specific `mobile:*` commands (`mobile: shell`, custom UiAutomator2/XCUITest/Espresso hooks), Appium Server plugins, and vendor-only locators (`-android uiautomator`, `-ios predicate string`, `-ios class chain`) — migrate to AeroTest REST/CLI/YAML/MCP APIs or `ATDP v1` drivers |
 
 ---
 

@@ -78,9 +78,9 @@ Whenever a device hits a known hardware, ROM, or engine anomaly, AeroTest connec
 
 ---
 
-## 3. TypeScript Panel SDK & 18-Item Open Marketplace Index
+## 3. TypeScript Panel SDK & 21-Item Open Marketplace Index
 
-The root [`registry.json`](https://github.com/yingshuaichen/aerotest/blob/main/registry.json) indexes all **18 official MIT-open projects** (**3 `device-driver`** + **5 `rom-quirks`** + **10 `studio-panel`**) with verified SHA-256 digests and diagnostic metadata.
+The root [`registry.json`](https://github.com/yingshuaichen/aerotest/blob/main/registry.json) indexes all **21 official MIT-open projects** (**3 `device-driver`** + **8 `rom-quirks`** + **10 `studio-panel`**) with verified SHA-256 digests and diagnostic metadata.
 
 ### TypeScript Panel Plugin SDK (`plugin-runtime.d.ts` & `plugin-client.ts`)
 
@@ -91,27 +91,31 @@ Build a sandboxed 3rd-pane `iframe` companion panel in 10 minutes with zero runt
 
 ```ts
 import { createAeroTestPluginClient } from "./sdk/plugin-client";
+import type { AeroTestUINode } from "./sdk/plugin-runtime";
 
 const client = createAeroTestPluginClient("i18n-inspector");
 
 // 1. Handshake with the AeroTest Studio host
 const init = await client.ready();
-console.log("Connected device:", init.device?.serial, "theme:", init.theme);
+console.log("Connected device:", init.activeDevice?.serial, "theme:", init.theme);
 
 // 2. React to live UI node selection or device switches
-client.onDeviceChange((device) => {
+client.onDeviceChanged((device) => {
   console.log("Active device changed:", device?.serial);
 });
 
-client.onNodeSelect(({ snapshotId, node }) => {
+client.onNodeSelected(({ snapshotId, node }) => {
   if (node) {
-    console.log("Inspecting node:", node.handle, node.text, "snap:", snapshotId);
+    console.log("Inspecting node:", node.refId, node.text, "snap:", snapshotId);
   }
 });
 
-// 3. Query the live UI snapshot or request safe actions through host RPC
-const snapshot = await client.getUISnapshot();
-console.log("Captured nodes:", snapshot.nodes.length);
+// 3. Query the live UI snapshot and traverse the node tree
+const countNodes = (node: AeroTestUINode): number =>
+  1 + (node.children?.reduce((sum, child) => sum + countNodes(child), 0) ?? 0);
+
+const snapshot = await client.captureUITree();
+console.log("Captured nodes:", countNodes(snapshot.root));
 ```
 
 ### Official Open-Source Studio Panels (10 `studio-panel` · Tier B `sandbox` · MIT)
@@ -148,7 +152,7 @@ The public [`plugins/`](https://github.com/yingshuaichen/aerotest/tree/main/plug
 
 ---
 
-## 4. 12 Official Dual-Habitat `SKILL.md` Workflows & 5 `rom-quirks` Rule Packs
+## 4. 12 Official Dual-Habitat `SKILL.md` Workflows & 8 `rom-quirks` Rule Packs
 
 ### 12 Official Dual-Habitat `SKILL.md` Workflows ([`skills/`](https://github.com/yingshuaichen/aerotest/tree/main/skills))
 
@@ -161,9 +165,9 @@ The public [`skills/`](https://github.com/yingshuaichen/aerotest/tree/main/skill
 | **Release Patrol, Fault Tolerance & Flows (4)** | `pre-release-multi-persona-patrol`, `first-screen-popup-cleaner`, `weak-net-502-fault-walkthrough`, `universal-login-env-switch` | Covers multi-device multi-persona pre-release patrols, first-screen ad & permission popup cleanup, weak-network & 502/timeout fault walkthroughs, and parameterized env-switching & `secret: true` redacted login templates |
 | **Crash Forensics & 1-to-N Regression Triage (2)** | `crash-network-root-cause-triage`, `ci-smoke-regression-triage` | Covers millisecond-aligned crash stack & failed API root-cause attribution, and 3-in-1 automated triage for 1-to-N CI regression failures (separating App bugs, backend failures, and ROM quirks) |
 
-### 5 Open Device Compatibility Rule Packs ([`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) · Tier A `declarative`)
+### 8 Open Device Compatibility Rule Packs ([`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) · Tier A `declarative`)
 
-Mobile hardware fragmentation is driven by OEM ROM customizations — permission prompts, install confirmation dialogs, display cutouts, and OS quirks. The MIT-open [`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) repository ships **5** declarative compatibility rule packs (indexed in `registry.json` as `quirks-xiaomi-hyperos`, `quirks-huawei-honor`, `quirks-oppo-vivo`, `quirks-harmonyos-next`, and `quirks-ios-17-26`):
+Mobile hardware fragmentation is driven by OEM ROM customizations — permission prompts, install confirmation dialogs, display cutouts, and OS quirks. The MIT-open [`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) repository ships **8** declarative compatibility rule packs (indexed in `registry.json` as `quirks-xiaomi-hyperos`, `quirks-huawei-honor`, `quirks-oppo-vivo`, `quirks-samsung-oneui`, `quirks-google-pixel-aosp`, `quirks-transsion-hios`, `quirks-harmonyos-next`, and `quirks-ios-17-26`):
 
 - **Local Hot-Reload (`<dataDir>/quirks/`)**: Drop custom or updated quirk rules into `<dataDir>/quirks/` (default `~/.aerotest/data/quirks/`) on your machine and AeroTest hot-reloads them immediately — no binary rebuild or release cycle required, immediately powering automated playback popup auto-dismissal retries and the install-time popup guard.
 - **Collect → Verify → PR Community Loop**: When encountering a new handset or OEM dialog, open **`device-quirk-collector`** in the 3rd pane to generate a redacted rule draft, verify it locally via `POST /api/v1/quirks/reload`, and submit a Pull Request to `yingshuaichen/aerotest` so the entire community benefits. See the [Plugin & Driver Authoring Guide](/guide/plugin-authoring) for full authoring instructions.
@@ -198,7 +202,8 @@ Embed AeroTest cleanly into your internal R&D portal, CI dashboard, or Jira/Feis
 <iframe
   src="https://aerotest.internal/?embed=1&layout=chromeless&scope=device&targetId=R5CT123456&readonly=1&embedToken=at_emb_xxx"
   title="AeroTest Live Device"
-  allow="clipboard-read; clipboard-write"
+  allow="clipboard-write"
+  referrerpolicy="no-referrer"
   loading="lazy"
   style="width: 100%; height: 680px; border: 0;"
 ></iframe>

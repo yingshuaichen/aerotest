@@ -27,6 +27,12 @@
 - **HTTPS 解密与智能透传**：安装 AeroTest 根证书（Android/鸿蒙 `.pem`，iOS `.mobileconfig`）即可查看 HTTPS 明文；遇到开启证书锁定（SSL Pinning）的域名自动透传放行，不破坏业务正常访问。
 - **HAR 导出**：支持导出标准 **HAR 1.2** 文件，直接交给研发或导入 Chrome DevTools。
 
+::: warning 非 Root 环境 HTTPS 解密与代理捕获工程边界说明
+- **Android 7+（`targetSdkVersion >= 24`）Release 正式包**：非 Root 设备默认不信任用户区安装的 CA 根证书。如需免 Root 解密 HTTPS 明文并启用 Mock，需在测试/预发包的 `res/xml/network_security_config.xml` 中配置 `<certificates src="user"/>`（或通过 `<debug-overrides>` 放行）。
+- **SSL Pinning 自动透传边界**：检测到证书锁定（SSL Pinning）域名时，AeroTest 会自动降级为原始 TLS 隧道透传以保障 App 正常可用，但受限于 TLS 机制，透传域名无法解密明文正文，也无法触发接口 Mock（需使用关闭 Pinning 的测试包）。
+- **Flutter、QUIC（HTTP/3）与 gRPC 代理绕过**：Dart/Flutter 默认 `HttpClient` 会忽略系统 HTTP 代理（需显式配置 `findProxy`）；基于 UDP 的 QUIC/HTTP/3 或直连 Socket 的 gRPC 流量也可能绕过系统 HTTP 代理，排查此类请求建议在测试包中关闭 HTTP/3 或显式指定代理。
+:::
+
 ---
 
 ## 3. 自然语言一句话改 Mock 与出海弱网

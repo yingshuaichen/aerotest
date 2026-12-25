@@ -78,9 +78,9 @@ AeroTest 遵循 **Core-Closed, Ecosystem-Open（核心引擎闭源统一交付�
 
 ---
 
-## 3. TypeScript 插件 SDK 与 18 项官方开源总索引
+## 3. TypeScript 插件 SDK 与 21 项官方开源总索引
 
-开源市场总索引 [`registry.json`](https://github.com/yingshuaichen/aerotest/blob/main/registry.json) 收录全部 **18 个官方开源项目**（**3 款 `device-driver`** + **5 份 `rom-quirks`** + **10 款 `studio-panel`**），均附带真实 `SHA-256` 校验值与元数据。
+开源市场总索引 [`registry.json`](https://github.com/yingshuaichen/aerotest/blob/main/registry.json) 收录全部 **21 个官方开源项目**（**3 款 `device-driver`** + **8 份 `rom-quirks`** + **10 款 `studio-panel`**），均附带真实 `SHA-256` 校验值与元数据。
 
 ### TypeScript 面板插件 SDK（`plugin-runtime.d.ts` 与 `plugin-client.ts`）
 
@@ -91,27 +91,31 @@ AeroTest 遵循 **Core-Closed, Ecosystem-Open（核心引擎闭源统一交付�
 
 ```ts
 import { createAeroTestPluginClient } from "./sdk/plugin-client";
+import type { AeroTestUINode } from "./sdk/plugin-runtime";
 
 const client = createAeroTestPluginClient("i18n-inspector");
 
 // 1. 与 AeroTest 宿主完成握手并获取初始化上下文
 const init = await client.ready();
-console.log("当前设备:", init.device?.serial, "主题模式:", init.theme);
+console.log("当前设备:", init.activeDevice?.serial, "主题模式:", init.theme);
 
 // 2. 订阅真机切换与控件拾取事件
-client.onDeviceChange((device) => {
+client.onDeviceChanged((device) => {
   console.log("活跃设备切换:", device?.serial);
 });
 
-client.onNodeSelect(({ snapshotId, node }) => {
+client.onNodeSelected(({ snapshotId, node }) => {
   if (node) {
-    console.log("选中控件:", node.handle, node.text, "快照:", snapshotId);
+    console.log("选中控件:", node.refId, node.text, "快照:", snapshotId);
   }
 });
 
-// 3. 通过宿主 RPC 获取实时控件快照
-const snapshot = await client.getUISnapshot();
-console.log("当前控件总数:", snapshot.nodes.length);
+// 3. 通过宿主 RPC 获取实时控件快照并递归统计节点数
+const countNodes = (node: AeroTestUINode): number =>
+  1 + (node.children?.reduce((sum, child) => sum + countNodes(child), 0) ?? 0);
+
+const snapshot = await client.captureUITree();
+console.log("当前控件总数:", countNodes(snapshot.root));
 ```
 
 ### 官方开源工作台面板矩阵（10 款 `studio-panel` · Tier B `sandbox` · MIT）
@@ -148,7 +152,7 @@ console.log("当前控件总数:", snapshot.nodes.length);
 
 ---
 
-## 4. 12 套官方双栖实战 `SKILL.md` 与 5 份 `rom-quirks` 规则包
+## 4. 12 套官方双栖实战 `SKILL.md` 与 8 份 `rom-quirks` 规则包
 
 ### 12 套官方双栖实战 `SKILL.md`（[`skills/`](https://github.com/yingshuaichen/aerotest/tree/main/skills)）
 
@@ -161,9 +165,9 @@ console.log("当前控件总数:", snapshot.nodes.length);
 | **发版巡检、容错与通用流程（4 套）** | `pre-release-multi-persona-patrol`、`first-screen-popup-cleaner`、`weak-net-502-fault-walkthrough`、`universal-login-env-switch` | 覆盖多真机多人设发版巡检、首屏广告与权限弹窗清理、弱网与 502/超时容错体验走查、参数化测试环境切换与 `secret: true` 脱敏登录模板 |
 | **崩溃取证与 1 控 N 回归定界（2 套）** | `crash-network-root-cause-triage`、`ci-smoke-regression-triage` | 覆盖崩溃堆栈与异常网络报文毫秒级联合定责、1 控 N CI 回归失败三合一自动定界（区分 App 缺陷 / 后端异常 / ROM 兼容） |
 
-### 5 份开源机型兼容规则包（[`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) · Tier A `declarative`）
+### 8 份开源机型兼容规则包（[`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) · Tier A `declarative`）
 
-移动端碎片化的核心痛点在于各厂商定制 ROM（系统权限弹窗、安装确认框、特殊分辨率与系统行为差异）。公开仓 [`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) 提供 **5 份**主流平台与品牌声明式兼容规则包（对应 `registry.json` 中的 `quirks-xiaomi-hyperos`、`quirks-huawei-honor`、`quirks-oppo-vivo`、`quirks-harmonyos-next`、`quirks-ios-17-26`），全面 MIT 开源：
+移动端碎片化的核心痛点在于各厂商定制 ROM（系统权限弹窗、安装确认框、特殊分辨率与系统行为差异）。公开仓 [`device-quirks/`](https://github.com/yingshuaichen/aerotest/tree/main/device-quirks) 提供 **8 份**主流平台与品牌声明式兼容规则包（对应 `registry.json` 中的 `quirks-xiaomi-hyperos`、`quirks-huawei-honor`、`quirks-oppo-vivo`、`quirks-samsung-oneui`、`quirks-google-pixel-aosp`、`quirks-transsion-hios`、`quirks-harmonyos-next`、`quirks-ios-17-26`），全面 MIT 开源：
 
 - **本地热加载（`<dataDir>/quirks/`）**：将自定义或社区最新规则放入本机 `<dataDir>/quirks/`（默认 `~/.aerotest/data/quirks/`）目录即可**热加载生效**，无需重新编译主程序或等待发版，并立即赋能自动化回放失败前自动消弹窗重试与装包期弹窗守卫。
 - **采集 → 验证 → PR 共建闭环**：遇到新机型或新系统弹窗时，可在工作台第 3 栏启用 **`device-quirk-collector`** 插件一键导出脱敏规则草稿，本地调用 `POST /api/v1/quirks/reload` 验证通过后，直接向 `yingshuaichen/aerotest` 提交 Pull Request 与社区共享。完整开发与投稿步骤见 [《插件与驱动开发实战指南》](/zh/guide/plugin-authoring)。
@@ -198,7 +202,8 @@ console.log("当前控件总数:", snapshot.nodes.length);
 <iframe
   src="https://aerotest.internal/?embed=1&layout=chromeless&scope=device&targetId=R5CT123456&readonly=1&embedToken=at_emb_xxx"
   title="AeroTest 嵌入式真机视图"
-  allow="clipboard-read; clipboard-write"
+  allow="clipboard-write"
+  referrerpolicy="no-referrer"
   loading="lazy"
   style="width: 100%; height: 680px; border: 0;"
 ></iframe>

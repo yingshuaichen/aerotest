@@ -59,6 +59,23 @@ AeroTest 原生发现 USB 连接的 iPhone / iPad 真机，全面支持主流老
 
 ---
 
+## 三端技术能力与前置依赖矩阵
+
+| 对比维度 | Android（`4.4 ~ 15+`） | iOS（`15 ~ 26` 与模拟器） | 纯血鸿蒙 HarmonyOS NEXT（`5.x+`） |
+| :--- | :--- | :--- | :--- |
+| **视频流与典型帧率** | 硬件 **H.264 最高 60fps**（亚 40ms 延迟；老旧/受限 ROM 自动降级 JPEG 或启用 `driver-android-mjpeg-fallback`） | **WDA MJPEG 约 20–30fps**（经 USB `usbmuxd` / iOS 17–26 RSD 隧道传输；macOS 上 Xcode 模拟器原生直出） | **H.264 约 30fps**（通过 `hdc` 对接鸿蒙原生录屏通道） |
+| **外部系统工具前置依赖** | macOS/Linux 零配置（内置 ADB 协议 / `adb`）；Windows 需安装厂商或 Google USB 驱动 | macOS + Xcode 用于一键构建签名并托管启动 WDA；iOS 17–26 支持 `xcrun devicectl` 免开 Xcode 原生会话（Linux/Windows 节点可对接远端 Mac WDA 副节点） | 宿主机 `PATH` 中需具备华为 Command Line Tools / DevEco Studio 提供的 **`hdc`** |
+| **控件树与 WebView CDP** | 无障碍 / UIAutomator2 + Chrome WebView CDP | WDA XCTest 控件树 + Safari / WKWebView 检视 | `uitest` 控件树 + ArkWeb WebView CDP |
+| **Flutter / Unity / 自绘引擎兜底** | Flutter 开启 `Semantics` 后可直接进入原生控件树；Unity / 游戏等不透明 `SurfaceView` 画布支持按槽接入 **`driver-unity-poco`**（`ATDP v1` 接管 `ui-tree`，TCP `5001` 端口），或结合纯 Go **元素快照图像匹配**（`locator_first` / `image_only`）与 **`assertVisual`** | 同样支持上述多模态兜底链（`Semantics` → `driver-unity-poco` / `locator_first` / `image_only` / `assertVisual`） | 同样支持上述多模态兜底链（`Semantics` → `driver-unity-poco` / `locator_first` / `image_only` / `assertVisual`） |
+| **装包与抓包能力** | `.apk`（含装包期 `device-quirks` 弹窗守卫）· USB 零配反向代理 | `.ipa` / `.app`（真机需合法签名）· 局域网 Wi-Fi 代理 | `.hap` / `.hsp` · 局域网 Wi-Fi 代理 |
+
+::: tip 多机实时墙：硬件解码预算与带供电 USB Hub 建议
+- **浏览器硬件解码上限**：2/3/4 列多机实时墙依赖客户端浏览器 WebCodecs / GPU 硬件解码通道。常规办公主机 GPU 单窗口可流畅承载 **8–16 路高码率 60fps H.264 并发流**；监控更多设备时建议调低实时墙分辨率/帧率档位并善用多标签无感流池。
+- **独立供电工业级 USB 3.0 Hub**：无外接供电的普通分线器极易因供电不足导致设备频繁 `offline` 闪断。多机实验室请选用带独立电源的工业级 USB 3.0 Hub（建议单口 ≥ 2.4A），单台宿主机 xHCI USB 控制器超过约 10–15 台手机时建议按多节点水平扩展（详见 [真机机柜 BOM 指南](/zh/guide/hardware-lab-bom)）。
+:::
+
+---
+
 ## 常见问题速查
 
 | 现象 | 排查方式 |

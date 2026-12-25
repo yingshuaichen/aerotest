@@ -1,7 +1,14 @@
 .DS_Store
 node_modules/
 dist/
+bin/
 *.log
+.env
+.env.*
+coverage/
+test-results/
+*.tsbuildinfo
 docs-site/node_modules/
 docs-site/.vitepress/dist/
 docs-site/.vitepress/cache/
+docs-site/.vitepress/temp/

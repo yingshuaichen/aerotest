@@ -32,7 +32,7 @@
 - **瓶颈在真机执行层，而非脚本生成** —— 大模型几秒就能写完移动端代码，真正的缺口是让 AI 与工程师安全、稳定、可审计地操控 Android、iOS 与 HarmonyOS NEXT 真实手机，并在登录/验证码断点间通过 4 态互斥锁完成 60fps 人工接管。
 - **真实控件树优先，拒绝盲目截图烧 Token** —— **自动为屏幕上的每个按钮编上极简数字编号（如 `#E1`、`#E2`）**，AI 报编号即可精准点击；操作前自动核对画面是否发生变化，弹窗突然跳出时立刻拦截误点；密码与支付黑屏保护页自动生成 1:1 可交互模拟盖板，实现安全模拟点击。
 - **一次探索，沉淀为确定性工程资产** —— AI 探索跑通或真机自然录制一次后，即可固化为声明式 YAML 用例与多机套件，纳入四阶测试工程中心与严格三态发版门禁（`通过 / 失败 / 未测`）。
-- **极致轻量单二进制 × 生态开放共建** —— 零外部运行环境与数据库依赖，单文件 30 秒即起；核心引擎稳定演进，外围 **5 大插件场景分类**、`ATDP v1` 开源设备驱动与三语言 SDK、10 款官方沙箱面板、12 套双栖 `SKILL.md`、5 份机型兼容规则包与 18 项市场总索引（`registry.json`）全面 MIT 开源。
+- **极致轻量单二进制 × 生态开放共建** —— 零外部运行环境与数据库依赖，单文件 30 秒即起；核心引擎稳定演进，外围 **5 大插件场景分类**、`ATDP v1` 开源设备驱动与三语言 SDK、10 款官方沙箱面板、12 套双栖 `SKILL.md`、8 份机型兼容规则包与 21 项市场总索引（`registry.json`）全面 MIT 开源。
 
 > 深入阅读完整架构思考：[《什么是 AeroTest》](https://yingshuaichen.github.io/aerotest/zh/guide/why-aerotest)。
 
@@ -247,7 +247,7 @@ docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingsh
 
 ### 插件、驱动、双栖 Skill 与机型规则生态
 
-本公开仓（`yingshuaichen/aerotest`）托管 AeroTest 周边全部 MIT 开源生态资源，统一通过根索引 **[`registry.json`](./registry.json)** 收录 **18 项官方开源扩展**（3 款 `ATDP v1` 开源设备驱动 + 5 份 `device-quirks` ROM 兼容规则包 + 10 款零构建沙箱面板），覆盖 **5 大插件场景分类**（`device-driver` / `rom-quirks` / `studio-panel` / `automation-step` / `integration`）与 **三层安全信任链**（`declarative` / `sandbox` / `native-process`），并配套 **12 套双栖实战 `SKILL.md`** 与 **Go / Python / TypeScript 三语言驱动 SDK**：
+本公开仓（`yingshuaichen/aerotest`）托管 AeroTest 周边全部 MIT 开源生态资源，统一通过根索引 **[`registry.json`](./registry.json)** 收录 **21 项官方开源扩展**（3 款 `ATDP v1` 开源设备驱动 + 8 份 `device-quirks` ROM 兼容规则包 + 10 款零构建沙箱面板），覆盖 **5 大插件场景分类**（`device-driver` / `rom-quirks` / `studio-panel` / `automation-step` / `integration`）与 **三层安全信任链**（`declarative` / `sandbox` / `native-process`），并配套 **12 套双栖实战 `SKILL.md`** 与 **Go / Python / TypeScript 三语言驱动 SDK**：
 
 > **想快速定制专属沙箱面板、机型规则包或 `ATDP v1` 设备驱动？** 请阅读 **[《插件与驱动开发实战指南》](https://yingshuaichen.github.io/aerotest/zh/guide/plugin-authoring)**（当故障诊断卡暂未匹配现成插件时，还可一键复制 AI 写插件提示词或预填草稿直接创建）。
 
@@ -280,7 +280,7 @@ docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingsh
   - **真机兼容性与系统适配（5 套）**：`rom-install-permission-compat`、`harmonyos-next-compat-audit`、`ios-17-26-compat-checklist`、`foldable-and-font-scale-compat`、`secure-screen-payment-fallback`
   - **发版巡检、容错与通用流程（4 套）**：`pre-release-multi-persona-patrol`、`first-screen-popup-cleaner`、`weak-net-502-fault-walkthrough`、`universal-login-env-switch`
   - **崩溃取证与 1 控 N 回归定界（2 套）**：`crash-network-root-cause-triage`、`ci-smoke-regression-triage`
-- **5 份开源机型兼容规则包（[`device-quirks/`](./device-quirks/)）**：声明式覆盖小米 HyperOS/MIUI、华为 EMUI/荣耀 MagicOS、OPPO ColorOS/vivo OriginOS、HarmonyOS NEXT 与 iOS 17–26 的系统权限弹窗与机型适配规则；支持本机 **`<dataDir>/quirks/`（默认 `~/.aerotest/data/quirks/`）热加载**（免重启即时生效），并自动联动回放消弹窗重试与装包期弹窗守卫，欢迎社区提交 PR 共建机型覆盖。
+- **8 份开源机型兼容规则包（[`device-quirks/`](./device-quirks/)）**：声明式覆盖小米 HyperOS/MIUI、华为 EMUI/荣耀 MagicOS、OPPO ColorOS/vivo OriginOS、三星 One UI、Google Pixel / Stock AOSP 模拟器、传音 HiOS/XOS、HarmonyOS NEXT 与 iOS 17–26 的系统权限弹窗与机型适配规则；支持本机 **`<dataDir>/quirks/`（默认 `~/.aerotest/data/quirks/`）热加载**（免重启即时生效），并自动联动回放消弹窗重试与装包期弹窗守卫，欢迎社区提交 PR 共建机型覆盖。
 - **CI 与系统无缝嵌入示例**（[`examples/`](./examples/)）：GitHub Actions 真机回归流水线、整站与单页无框嵌入对比演示页及声明式 YAML 用例模板。
 
 ---

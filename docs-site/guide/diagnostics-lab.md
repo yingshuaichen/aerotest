@@ -28,6 +28,12 @@ Monitor real-time hardware and app metrics across Android, iOS, and HarmonyOS NE
 - **HTTPS MITM & Auto-Passthrough**: Install AeroTest's Root CA (`.pem` / `.mobileconfig`) to inspect HTTPS bodies; hosts enforcing strict **SSL Pinning** automatically fall back to passthrough tunneling so apps keep working cleanly.
 - **W3C HAR 1.2 Export**: Export captured sessions as `.har` files compatible with Chrome DevTools and standard HAR viewers.
 
+::: warning HTTPS Decryption & Proxy Engineering Caveats (Non-Root)
+- **Android 7+ (`targetSdkVersion >= 24`) Release APKs**: Non-rooted Android 7+ devices do not trust user-installed Root CAs by default on release builds. To decrypt HTTPS traffic without root, declare `<certificates src="user"/>` inside `res/xml/network_security_config.xml` (or under `<debug-overrides>` in test/staging APKs).
+- **SSL Pinning Auto-Passthrough**: Hosts enforcing certificate pinning automatically fall back to raw TLS passthrough so the app stays functional, but encrypted payloads cannot be decrypted or intercepted by API Mock rules unless pinning is disabled in a test build.
+- **Flutter, QUIC (HTTP/3) & gRPC Proxy Bypass**: Dart/Flutter's default `HttpClient` ignores OS system HTTP proxy settings unless configured explicitly (`findProxy`), and UDP-based QUIC/HTTP/3 or direct-socket gRPC traffic may bypass HTTP proxies; disable HTTP/3 or configure an explicit proxy in test builds when inspecting those flows.
+:::
+
 ---
 
 ## 3. Natural-Language API Mock & Overseas Weak Networks

@@ -4,12 +4,13 @@ Copyright (c) 2026 AeroTest Authors & Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files in this public ecosystem
-repository (including `sdk/`, `plugins/`, `skills/`, `examples/`, `scripts/`,
-and documentation) (the "Ecosystem Software"), to deal in the Ecosystem
-Software without restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Ecosystem Software, and to permit persons to whom the Ecosystem Software
-is furnished to do so, subject to the following conditions:
+repository (including `sdk/`, `plugins/`, `skills/`, `device-quirks/`,
+`drivers/`, `hardware/`, `examples/`, `scripts/`, and documentation) (the
+"Ecosystem Software"), to deal in the Ecosystem Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Ecosystem Software, and to
+permit persons to whom the Ecosystem Software is furnished to do so, subject to
+the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Ecosystem Software.
@@ -30,8 +31,9 @@ AeroTest adopts a "Core-Closed, Ecosystem-Open" model:
 
 1. Ecosystem Repository (MIT):
    All files hosted in this public repository (`sdk/`, `plugins/`, `skills/`,
-   `examples/`, `scripts/`, and documentation) are open-source under the MIT
-   License above. Community contributions via Pull Requests are welcome.
+   `device-quirks/`, `drivers/`, `hardware/`, `examples/`, `scripts/`, and
+   documentation) are open-source under the MIT License above. Community
+   contributions via Pull Requests are welcome.
 
 2. Pre-built AeroTest Core Binaries, Desktop Apps & Container Images:
    Official AeroTest runtime binaries (`aerotest`, `aerotest-server`,

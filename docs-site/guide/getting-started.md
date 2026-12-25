@@ -85,11 +85,15 @@ scoop install aerotest/aerotest && aerotest up
 ```bash
 docker run -d \
   --name aerotest \
+  --privileged \
   -p 8080:8080 \
+  -v /dev/bus/usb:/dev/bus/usb \
   -v aerotest-data:/data \
   ghcr.io/yingshuaichen/aerotest:v1.5.1
 ```
 
+> **USB Passthrough Note**: `--privileged` and `-v /dev/bus/usb:/dev/bus/usb` enable direct USB device discovery on Linux hosts; Docker Desktop on macOS/Windows does not pass host USB devices directly into Linux containers, so use the native Desktop App or standalone binary (`aerotest up`) there.
+>
 > All release installers, binaries, and `SHA256SUMS.txt` are published on [GitHub Releases](https://github.com/yingshuaichen/aerotest/releases).
 
 ---

@@ -86,11 +86,15 @@ scoop install aerotest/aerotest && aerotest up
 ```bash
 docker run -d \
   --name aerotest \
+  --privileged \
   -p 8080:8080 \
+  -v /dev/bus/usb:/dev/bus/usb \
   -v aerotest-data:/data \
   ghcr.io/yingshuaichen/aerotest:v1.5.1
 ```
 
+> **USB 透传说明**：`--privileged` 与 `-v /dev/bus/usb:/dev/bus/usb` 用于在 Linux 宿主机上直接发现 USB 真机；macOS 与 Windows 的 Docker Desktop 无法直接将宿主机 USB 设备透传进容器，在这两个平台推荐直接使用原生桌面客户端或单文件二进制（`aerotest up`）。
+>
 > 全部正式版安装包、二进制归档与 `SHA256SUMS.txt` 均发布于 [GitHub Releases](https://github.com/yingshuaichen/aerotest/releases)。
 
 ---

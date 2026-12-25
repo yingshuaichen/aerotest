@@ -180,11 +180,11 @@ Save as `~/.aerotest/quirks/android-acme-os.json`:
 Hot-reload and test locally:
 
 ```bash
-# 1. Hot-reload local ~/.aerotest/quirks/ without restarting the server
-curl -s -X POST http://127.0.0.1:9527/api/v1/quirks/reload
+# 1. Hot-reload local <dataDir>/quirks/ (default ~/.aerotest/data/quirks/) without restarting the server
+curl -s -X POST http://127.0.0.1:8080/api/v1/quirks/reload
 
 # 2. Verify rule matching against a target device profile
-curl -s "http://127.0.0.1:9527/api/v1/quirks/match?platform=android&brand=acme&model=ACM-2026&os=15"
+curl -s "http://127.0.0.1:8080/api/v1/quirks/match?platform=android&brand=acme&model=ACM-2026&os=15"
 ```
 
 ---

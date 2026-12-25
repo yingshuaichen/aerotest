@@ -59,6 +59,23 @@ Only physically USB-attached iOS devices are listed by default so nearby macOS C
 
 ---
 
+## Tri-Platform Technical Capability & Prerequisites Matrix
+
+| Dimension | Android (`4.4 – 15+`) | iOS (`15 – 26` & Simulators) | HarmonyOS NEXT (`5.x+`) |
+| :--- | :--- | :--- | :--- |
+| **Video Stream & Target FPS** | Hardware **H.264 up to 60fps** (sub-40ms; automatic JPEG fallback or `driver-android-mjpeg-fallback` for restricted ROMs) | **WDA MJPEG ~20–30fps** over USB `usbmuxd` / iOS 17–26 RSD tunnel (Xcode Simulators stream natively on macOS) | **H.264 ~30fps** via native Harmony screen service over `hdc` |
+| **External OS Tooling Prerequisites** | Zero-config on macOS/Linux (native ADB protocol / `adb`); Windows requires OEM or Google USB driver | macOS + Xcode required for 1-click WDA signing & launch; iOS 17–26 supports `xcrun devicectl` Xcode-free sessions (Linux/Windows hosts connect to a macOS WDA worker) | Huawei Command Line Tools / DevEco Studio **`hdc`** available in host `PATH` |
+| **UI Tree & WebView CDP** | Accessibility / UIAutomator2 + Chrome WebView CDP | WDA XCTest hierarchy + Safari / WKWebView Inspector | `uitest` hierarchy + ArkWeb WebView CDP |
+| **Flutter / Unity / Canvas Fallback** | Flutter `Semantics` widgets appear in native UI trees when enabled; opaque `SurfaceView` / Unity / game canvases fall back to **`driver-unity-poco`** (`ATDP v1` `ui-tree` over TCP `5001`), Pure-Go **Element Snapshot Image Matching** (`locator_first` / `image_only`), or **`assertVisual`** | Same fallback chain (`Semantics` → `driver-unity-poco` / `locator_first` / `image_only` / `assertVisual`) | Same fallback chain (`Semantics` → `driver-unity-poco` / `locator_first` / `image_only` / `assertVisual`) |
+| **Package Install & Traffic Capture** | `.apk` (with install-time `device-quirks` popup guard) · USB zero-config reverse proxy | `.ipa` / `.app` (signed for physical devices) · LAN Wi-Fi proxy | `.hap` / `.hsp` · LAN Wi-Fi proxy |
+
+::: tip Multi-Device Live Wall: Hardware Decoder & Powered USB Hub Guidance
+- **Browser Hardware Decoder Budget**: The 2/3/4-column Live Wall decodes concurrent H.264 streams via browser WebCodecs/GPU hardware slots. Most desktop GPUs smoothly sustain **8–16 simultaneous high-bitrate 60fps H.264 feeds** per browser window; when monitoring larger walls, lower tile bitrate/FPS or rely on multi-tab stream pooling.
+- **Powered Industrial USB 3.0 Hubs**: Unpowered USB hubs cause voltage drops and periodic `offline` flaps. Use externally powered industrial USB 3.0 hubs (≥ 2.4A/port) and scale across distributed worker nodes when exceeding ~10–15 handsets per host xHCI USB controller (see [Device Lab Hardware BOM](/guide/hardware-lab-bom)).
+:::
+
+---
+
 ## Quick Troubleshooting
 
 | Symptom | Quick Fix |

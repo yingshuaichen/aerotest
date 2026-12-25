@@ -13,12 +13,12 @@
       --border-strong: #D4D4D8;
       --text-primary: #18181B;
       --text-secondary: #52525B;
-      --text-muted: #71717A;
+      --text-muted: #52525B;
       --action-ink: #18181B;
       --action-ink-text: #FFFFFF;
       --brand-primary: #2563EB;
-      --status-ok: #16A34A;
-      --status-warn: #D97706;
+      --status-ok: #15803D;
+      --status-warn: #B45309;
       --status-danger: #DC2626;
       color-scheme: light;
     }
@@ -57,6 +57,15 @@
       padding: 12px;
     }
 
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 1px;
+    }
+
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
@@ -76,6 +85,12 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .title-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .icon-box {
@@ -102,10 +117,10 @@
     .subtitle {
       font-size: 11px;
       color: var(--text-muted);
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 240px;
     }
 
     button, input, select {
@@ -119,6 +134,8 @@
     }
 
     button {
+      white-space: nowrap;
+      flex-shrink: 0;
       font-weight: 500;
       color: var(--text-secondary);
       display: inline-flex;
@@ -133,6 +150,11 @@
       color: var(--text-primary);
     }
 
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     button.primary {
       background: var(--action-ink);
       color: var(--action-ink-text);
@@ -140,7 +162,13 @@
     }
 
     button.primary:hover:not(:disabled) {
+      color: var(--action-ink-text);
       opacity: 0.9;
+    }
+
+    button.danger {
+      color: var(--status-danger);
+      border-color: color-mix(in srgb, var(--status-danger) 45%, transparent);
     }
 
     button.sm {
@@ -182,6 +210,11 @@
       gap: 6px;
     }
 
+    .form-row input {
+      min-width: 0;
+      width: 100%;
+    }
+
     .form-row-bottom {
       display: flex;
       gap: 6px;
@@ -191,6 +224,22 @@
     .form-row-bottom input {
       flex: 1;
       min-width: 0;
+    }
+
+    @media (max-width: 340px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .form-row-bottom {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .form-row-bottom button {
+        justify-content: center;
+      }
+      .diff-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .status-bar {
@@ -205,6 +254,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .status-left span {
+      word-break: break-word;
+    }
+
+    .status-error {
+      color: var(--status-danger);
     }
 
     .list {
@@ -236,6 +302,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      min-width: 0;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -347,9 +415,9 @@
           <line x1="10" y1="14" x2="21" y2="3" />
         </svg>
       </span>
-      <div style="min-width: 0;">
+      <div class="title-text">
         <h1>三端 DeepLink / 路由兼容验证器</h1>
-        <div id="deviceLabel" class="subtitle mono">等待宿主连接 · 内置离线演示</div>
+        <div id="deviceLabel" class="subtitle mono">正在连接宿主...</div>
       </div>
     </div>
     <button type="button" id="themeBtn" title="切换明暗主题预览">
@@ -395,17 +463,20 @@
 
   <section class="form-box" aria-label="新增路由用例">
     <div class="form-row">
-      <input type="text" id="routeNameInput" placeholder="场景名（如：商品详情页）" />
-      <input type="text" id="routeUriInput" class="mono" placeholder="myapp://product/detail?id=10086" />
+      <input type="text" id="routeNameInput" aria-label="场景名称" placeholder="场景名（如：商品详情页）" />
+      <input type="text" id="routeUriInput" class="mono" aria-label="DeepLink 或 Universal Link URI" placeholder="myapp://product/detail?id=10086" />
     </div>
     <div class="form-row-bottom">
-      <input type="text" id="expectedPkgInput" class="mono" placeholder="预期落地面包名（可选，如 com.example.shop）" />
+      <input type="text" id="expectedPkgInput" class="mono" aria-label="预期落地面包名（可选）" placeholder="预期落地面包名（可选，如 com.example.shop）" />
       <button type="button" class="primary" id="addRouteBtn">添加路由</button>
     </div>
   </section>
 
-  <div class="status-bar">
-    <span id="statusText">路由列表自动通过 storage:plugin 持久化保存</span>
+  <div class="status-bar" role="status" aria-live="polite">
+    <div class="status-left">
+      <span id="statusText">路由列表自动通过 storage:plugin 持久化保存</span>
+      <button type="button" id="undoDeleteBtn" class="sm" style="display: none;">撤销删除</button>
+    </div>
     <span id="storageStat" class="mono" style="color: var(--text-muted)">0 条路由</span>
   </div>
 
@@ -415,12 +486,50 @@
     (function () {
       const CHANNEL = "aerotest-plugin-v1";
       const STORAGE_KEY = "aerotest_deeplink_routes_v1";
+      const RPC_TIMEOUT_MS = 10000;
+      const ALLOWED_STATUSES = { pass: true, fail: true, pending: true };
+      const isHosted = window.parent !== window;
+
+      const themeBtnEl = document.getElementById("themeBtn");
+      if (isHosted && themeBtnEl) {
+        themeBtnEl.style.display = "none";
+        themeBtnEl.setAttribute("aria-hidden", "true");
+      }
+
+      const SESSION_NONCE = (function () {
+        try {
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            const buf = new Uint32Array(2);
+            window.crypto.getRandomValues(buf);
+            return buf[0].toString(36) + buf[1].toString(36);
+          }
+        } catch (_e) {}
+        return Math.random().toString(36).slice(2) + Date.now().toString(36);
+      })();
+
       let reqSeq = 0;
       const pending = new Map();
       let hostOrigin = null;
+      let initReceived = false;
       let isConnected = false;
       let activeDevice = null;
       let currentPlatform = "android";
+      let demoTimer = null;
+      let pendingDeleteId = null;
+      let pendingDeleteTimer = null;
+      let lastDeletedRoute = null;
+      let lastDeletedIndex = -1;
+
+      function cancelDemoFallback() {
+        if (demoTimer !== null) {
+          clearTimeout(demoTimer);
+          demoTimer = null;
+        }
+      }
+
+      function generateRouteId() {
+        return "rt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      }
 
       function postToHost(payload) {
         if (window.parent === window) return;
@@ -434,11 +543,11 @@
             reject(new Error("standalone-preview"));
             return;
           }
-          const requestId = "req_" + (++reqSeq);
+          const requestId = "req_" + SESSION_NONCE + "_" + (++reqSeq);
           const timer = setTimeout(function () {
             pending.delete(requestId);
             reject(new Error("rpc-timeout"));
-          }, 3000);
+          }, RPC_TIMEOUT_MS);
           pending.set(requestId, { resolve: resolve, reject: reject, timer: timer });
           postToHost({
             channel: CHANNEL,
@@ -471,59 +580,181 @@
         }
       ];
 
-      let routes = DEFAULT_ROUTES.slice();
+      let routes = [];
 
-      function setStatus(text) {
-        document.getElementById("statusText").textContent = text;
+      function setStatus(text, isError) {
+        const el = document.getElementById("statusText");
+        el.textContent = text;
+        el.classList.toggle("status-error", Boolean(isError));
+      }
+
+      function updateUndoUi() {
+        const undoBtn = document.getElementById("undoDeleteBtn");
+        undoBtn.style.display = lastDeletedRoute ? "inline-flex" : "none";
+      }
+
+      function escapeMdCell(val) {
+        return String(val == null ? "" : val)
+          .replace(/\r?\n/g, " ")
+          .replace(/\|/g, "\\|")
+          .replace(/`/g, "'");
+      }
+
+      function validateRouteUri(rawUri) {
+        const str = String(rawUri == null ? "" : rawUri);
+        if (/[\r\n\0]/.test(str)) {
+          return { ok: false, error: "URI 不可包含换行符或空字符" };
+        }
+        const trimmed = str.trim();
+        if (!trimmed) {
+          return { ok: false, error: "请先输入有效的 DeepLink / Universal Link URI" };
+        }
+        if (trimmed.length > 2048) {
+          return { ok: false, error: "URI 长度超出上限（最大 2048 字符）" };
+        }
+        if (!/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+          return { ok: false, error: "URI 必须包含合法 Scheme（例如 myapp:// 或 https://）" };
+        }
+        return { ok: true, uri: trimmed };
+      }
+
+      function sanitizeSnap(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        return {
+          pkg: String(raw.pkg || "unknown").replace(/[\r\n\0]/g, "").trim().slice(0, 200) || "unknown",
+          activity: String(raw.activity || "-").replace(/[\r\n\0]/g, "").trim().slice(0, 200) || "-",
+          preview: String(raw.preview || "-").replace(/[\r\n\0]/g, "").trim().slice(0, 240) || "-"
+        };
+      }
+
+      function sanitizeRoute(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const cleanUri = String(raw.uri || "").replace(/[\r\n\0]/g, "").trim().slice(0, 2048);
+        if (!cleanUri || !/^[a-z][a-z0-9+.-]*:/i.test(cleanUri)) return null;
+        const rawStatus = typeof raw.status === "string" ? raw.status : "pending";
+        const status = ALLOWED_STATUSES[rawStatus] ? rawStatus : "pending";
+        const rawId = typeof raw.id === "string" ? raw.id.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64) : "";
+        return {
+          id: rawId || generateRouteId(),
+          name: String(raw.name || "未命名路由").replace(/[\r\n\0]/g, "").trim().slice(0, 120) || "未命名路由",
+          uri: cleanUri,
+          expectedPkg: String(raw.expectedPkg || "").replace(/[\r\n\0]/g, "").trim().slice(0, 200),
+          status: status,
+          beforeSnap: sanitizeSnap(raw.beforeSnap),
+          afterSnap: sanitizeSnap(raw.afterSnap)
+        };
+      }
+
+      function sanitizeRouteList(list) {
+        if (!Array.isArray(list)) return [];
+        const out = [];
+        const seenIds = new Set();
+        for (let i = 0; i < list.length && out.length < 200; i++) {
+          const item = sanitizeRoute(list[i]);
+          if (!item) continue;
+          if (seenIds.has(item.id)) {
+            item.id = generateRouteId();
+          }
+          seenIds.add(item.id);
+          out.push(item);
+        }
+        return out;
+      }
+
+      function cloneDefaultRoutes() {
+        return DEFAULT_ROUTES.map(function (r) {
+          return {
+            id: r.id,
+            name: r.name,
+            uri: r.uri,
+            expectedPkg: r.expectedPkg,
+            status: r.status,
+            beforeSnap: r.beforeSnap ? Object.assign({}, r.beforeSnap) : null,
+            afterSnap: r.afterSnap ? Object.assign({}, r.afterSnap) : null
+          };
+        });
       }
 
       async function loadRoutes() {
-        try {
-          const saved = await callHostRpc("storage.get", { key: STORAGE_KEY });
-          if (Array.isArray(saved) && saved.length > 0) {
-            routes = saved;
+        if (isConnected) {
+          try {
+            const saved = await callHostRpc("storage.get", { key: STORAGE_KEY });
+            if (Array.isArray(saved)) {
+              routes = sanitizeRouteList(saved);
+              render();
+              return;
+            }
+            if (saved === null || saved === undefined) {
+              routes = cloneDefaultRoutes();
+              render();
+              return;
+            }
+          } catch (err) {
+            setStatus("读取持久化路由失败：" + ((err && err.message) || "未知错误"), true);
+            routes = [];
             render();
             return;
           }
-        } catch (_err) {
-          try {
-            const raw = window.localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              if (Array.isArray(parsed) && parsed.length > 0) {
-                routes = parsed;
-              }
-            }
-          } catch (_e2) {}
         }
+
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              routes = sanitizeRouteList(parsed);
+              render();
+              return;
+            }
+          }
+        } catch (_e2) {}
+
+        routes = cloneDefaultRoutes();
         render();
       }
 
       async function saveRoutes() {
-        try {
-          await callHostRpc("storage.set", { key: STORAGE_KEY, value: routes });
-        } catch (_err) {
+        if (isConnected) {
           try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(routes));
-          } catch (_e2) {}
+            await callHostRpc("storage.set", { key: STORAGE_KEY, value: routes });
+            return true;
+          } catch (err) {
+            setStatus("持久化保存失败：" + ((err && err.message) || "未知错误"), true);
+            return false;
+          }
+        }
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(routes));
+          return true;
+        } catch (_e2) {
+          return false;
         }
       }
 
-      function buildLaunchCommand(uri, platform) {
-        const safeUri = String(uri || "").replace(/'/g, "'\\''");
+      function posixSingleQuote(str) {
+        return "'" + String(str).replace(/'/g, "'\\''") + "'";
+      }
+
+      function buildCliCommand(uri, platform) {
+        const check = validateRouteUri(uri);
+        if (!check.ok) return null;
+        const cleanUri = check.uri;
         if (platform === "ios") {
-          return "xcrun devicectl device process launch --device <UDID> --payload-url '" + safeUri + "' <bundle-id>";
+          return "xcrun devicectl device process launch --device <UDID> --payload-url " + posixSingleQuote(cleanUri) + " <bundle-id>";
         }
         if (platform === "harmonyos") {
-          return "hdc shell aa start -A ohos.want.action.viewData -U '" + safeUri + "'";
+          const deviceCmd = "aa start -A ohos.want.action.viewData -U " + posixSingleQuote(cleanUri);
+          return "hdc shell " + posixSingleQuote(deviceCmd);
         }
-        return "adb shell am start -W -a android.intent.action.VIEW -d '" + safeUri + "'";
+        const deviceCmd = "am start -W -a android.intent.action.VIEW -d " + posixSingleQuote(cleanUri);
+        return "adb shell " + posixSingleQuote(deviceCmd);
       }
 
       function extractPreviewTexts(root) {
         const texts = [];
         function walk(node) {
           if (!node || texts.length >= 4) return;
+          if (node.visible === false) return;
           const t = String(node.text || node.contentDesc || "").trim();
           if (t && t.length <= 24 && texts.indexOf(t) === -1) {
             texts.push(t);
@@ -536,25 +767,36 @@
         return texts.join(" · ") || "-";
       }
 
-      async function captureSnap(route, slot) {
-        setStatus("正在抓取「" + route.name + "」" + (slot === "beforeSnap" ? "跳转前" : "跳转后") + "页面快照...");
-        try {
-          const snap = await callHostRpc("uiTree.capture", { includeInvisible: false });
-          if (snap && snap.root) {
+      async function captureSnap(route, slot, triggerBtn) {
+        const label = slot === "beforeSnap" ? "跳转前" : "跳转后";
+        if (triggerBtn) triggerBtn.disabled = true;
+        setStatus("正在抓取「" + route.name + "」" + label + "页面快照...", false);
+
+        if (isConnected) {
+          try {
+            const snap = await callHostRpc("uiTree.capture", { includeInvisible: false });
+            if (!snap || !snap.root) {
+              setStatus("抓拍失败：宿主未返回有效 UI 树快照", true);
+              return;
+            }
             route[slot] = {
-              pkg: snap.activePackage || "unknown",
-              activity: snap.activeActivity || "-",
-              preview: extractPreviewTexts(snap.root)
+              pkg: String(snap.activePackage || "unknown").slice(0, 200),
+              activity: String(snap.activeActivity || "-").slice(0, 200),
+              preview: extractPreviewTexts(snap.root).slice(0, 240)
             };
             if (slot === "afterSnap" && route.expectedPkg) {
               route.status = route[slot].pkg === route.expectedPkg ? "pass" : "fail";
             }
             await saveRoutes();
-            setStatus("已记录" + (slot === "beforeSnap" ? "跳转前" : "跳转后") + "快照：" + route[slot].pkg);
+            setStatus("已记录" + label + "快照：" + route[slot].pkg, false);
             render();
-            return;
+          } catch (err) {
+            setStatus("抓拍失败：" + ((err && err.message) || "RPC 请求异常"), true);
+          } finally {
+            if (triggerBtn && triggerBtn.isConnected) triggerBtn.disabled = false;
           }
-        } catch (_err) {}
+          return;
+        }
 
         route[slot] = slot === "beforeSnap"
           ? { pkg: "com.system.launcher", activity: ".Home", preview: "离线演示：桌面入口" }
@@ -567,45 +809,43 @@
           route.status = !route.expectedPkg || route[slot].pkg === route.expectedPkg ? "pass" : "fail";
         }
         await saveRoutes();
-        setStatus("离线预览模式：已模拟记录" + (slot === "beforeSnap" ? "跳转前" : "跳转后") + "快照");
+        setStatus("离线预览模式：已模拟记录" + label + "快照", false);
         render();
       }
 
       async function sendNavKey(key) {
         if (!isConnected) {
-          setStatus("离线预览模式：已模拟发送系统按键 " + key);
+          setStatus("离线预览模式：已模拟发送系统按键 " + key, false);
           return;
         }
         try {
           const res = await callHostRpc("device.act", { type: "keyEvent", key: key });
-          setStatus(res && res.ok ? "已发送按键：" + key : "按键发送失败：" + ((res && res.message) || "宿主拒绝"));
+          if (res && res.ok) {
+            setStatus("已发送按键：" + key, false);
+          } else {
+            setStatus("按键发送失败：" + ((res && res.message) || "宿主拒绝"), true);
+          }
         } catch (err) {
-          setStatus("按键异常：" + ((err && err.message) || "未知错误"));
+          setStatus("按键异常：" + ((err && err.message) || "未知错误"), true);
         }
-      }
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
       }
 
       const CHECK_SVG = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
       const COPY_SVG = '<svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 
       async function copyTextSafe(text) {
+        if (isConnected) {
+          try {
+            const res = await callHostRpc("clipboard.writeText", { text: text });
+            if (res && res.copied === true) return true;
+          } catch (_err) {}
+        }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           try {
             await navigator.clipboard.writeText(text);
             return true;
           } catch (_err) {}
         }
-        try {
-          const res = await callHostRpc("clipboard.writeText", { text: text });
-          if (res && res.copied === true) return true;
-        } catch (_err) {}
         if (typeof document.execCommand === "function" && document.body) {
           let ta = null;
           try {
@@ -633,21 +873,37 @@
         return "待验证";
       }
 
+      function buildSnapBox(heading, text) {
+        const box = document.createElement("div");
+        box.className = "snap-box mono";
+        const strong = document.createElement("strong");
+        strong.textContent = heading;
+        box.appendChild(strong);
+        box.appendChild(document.createTextNode(text));
+        return box;
+      }
+
       function render() {
         document.getElementById("platformSelect").value = currentPlatform;
         document.getElementById("storageStat").textContent = routes.length + " 条路由";
 
         const listEl = document.getElementById("routeList");
+        listEl.textContent = "";
+
         if (routes.length === 0) {
-          listEl.innerHTML = '<div class="empty-state">尚未添加路由，请在上方输入场景名与 DeepLink URI。</div>';
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "尚未添加路由，请在上方输入场景名与 DeepLink URI。";
+          listEl.appendChild(empty);
           return;
         }
 
-        listEl.innerHTML = "";
-        routes.forEach(function (route) {
+        routes.forEach(function (route, index) {
           const card = document.createElement("article");
           card.className = "route-card";
-          const cmd = buildLaunchCommand(route.uri, currentPlatform);
+
+          const safeStatus = ALLOWED_STATUSES[route.status] ? route.status : "pending";
+          const cmd = buildCliCommand(route.uri, currentPlatform);
           const beforeText = route.beforeSnap
             ? route.beforeSnap.pkg + " (" + route.beforeSnap.preview + ")"
             : "未抓取";
@@ -655,79 +911,161 @@
             ? route.afterSnap.pkg + " (" + route.afterSnap.preview + ")"
             : "未抓取";
 
-          card.innerHTML =
-            '<div class="route-head">' +
-              '<div class="route-title">' +
-                '<span>' + escapeHtml(route.name) + '</span>' +
-                '<span class="badge ' + route.status + '">' + statusBadgeLabel(route.status) + '</span>' +
-              '</div>' +
-              '<button type="button" class="sm" data-act="delete">移除</button>' +
-            '</div>' +
-            '<div class="uri-box mono">' + escapeHtml(route.uri) + '</div>' +
-            '<div class="cmd-preview mono">唤起命令：' + escapeHtml(cmd) + '</div>' +
-            '<div class="diff-grid">' +
-              '<div class="snap-box mono"><strong>跳转前包名 / 摘要</strong>' + escapeHtml(beforeText) + '</div>' +
-              '<div class="snap-box mono"><strong>跳转后包名 / 摘要</strong>' + escapeHtml(afterText) + '</div>' +
-            '</div>' +
-            '<div class="actions-row">' +
-              '<button type="button" class="sm" data-act="copy-cmd">复制唤起命令</button>' +
-              '<button type="button" class="sm" data-act="snap-before">抓跳转前</button>' +
-              '<button type="button" class="sm" data-act="snap-after">抓跳转后</button>' +
-              '<button type="button" class="sm" data-act="mark-pass">标为通过</button>' +
-              '<button type="button" class="sm" data-act="mark-fail">标为失败</button>' +
-            '</div>';
+          const head = document.createElement("div");
+          head.className = "route-head";
 
-          card.querySelector('[data-act="copy-cmd"]').addEventListener("click", function (e) {
-            const btn = e.currentTarget;
+          const titleWrap = document.createElement("div");
+          titleWrap.className = "route-title";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = route.name;
+
+          const badge = document.createElement("span");
+          badge.className = "badge " + safeStatus;
+          badge.textContent = statusBadgeLabel(safeStatus);
+
+          titleWrap.appendChild(nameSpan);
+          titleWrap.appendChild(badge);
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          const isConfirming = pendingDeleteId === route.id;
+          deleteBtn.className = isConfirming ? "sm danger" : "sm";
+          deleteBtn.textContent = isConfirming ? "确认移除" : "移除";
+          deleteBtn.addEventListener("click", function () {
+            if (pendingDeleteId !== route.id) {
+              pendingDeleteId = route.id;
+              if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+              pendingDeleteTimer = setTimeout(function () {
+                pendingDeleteId = null;
+                render();
+              }, 3500);
+              render();
+              return;
+            }
+            if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+            pendingDeleteId = null;
+            lastDeletedRoute = route;
+            lastDeletedIndex = index;
+            routes = routes.filter(function (r) { return r.id !== route.id; });
+            saveRoutes();
+            setStatus("已移除路由「" + route.name + "」", false);
+            updateUndoUi();
+            render();
+          });
+
+          head.appendChild(titleWrap);
+          head.appendChild(deleteBtn);
+
+          const uriBox = document.createElement("div");
+          uriBox.className = "uri-box mono";
+          uriBox.textContent = route.uri;
+
+          const cmdPreview = document.createElement("div");
+          cmdPreview.className = "cmd-preview mono";
+          cmdPreview.textContent = cmd ? ("唤起命令：" + cmd) : "唤起命令：无效 URI，已阻止生成命令";
+
+          const diffGrid = document.createElement("div");
+          diffGrid.className = "diff-grid";
+          diffGrid.appendChild(buildSnapBox("跳转前包名 / 摘要", beforeText));
+          diffGrid.appendChild(buildSnapBox("跳转后包名 / 摘要", afterText));
+
+          const actionsRow = document.createElement("div");
+          actionsRow.className = "actions-row";
+
+          const copyCmdBtn = document.createElement("button");
+          copyCmdBtn.type = "button";
+          copyCmdBtn.className = "sm";
+          copyCmdBtn.textContent = "复制唤起命令";
+          copyCmdBtn.disabled = !cmd;
+          copyCmdBtn.addEventListener("click", function () {
+            if (!cmd) return;
             copyTextSafe(cmd).then(function (ok) {
-              if (!ok) return;
-              btn.textContent = "已复制命令";
-              setTimeout(function () { btn.textContent = "复制唤起命令"; }, 1800);
+              if (!ok) {
+                copyCmdBtn.textContent = "复制失败";
+                setStatus("复制失败：无法写入剪贴板", true);
+                setTimeout(function () { copyCmdBtn.textContent = "复制唤起命令"; }, 1800);
+                return;
+              }
+              copyCmdBtn.textContent = "已复制命令";
+              setTimeout(function () { copyCmdBtn.textContent = "复制唤起命令"; }, 1800);
             });
           });
-          card.querySelector('[data-act="snap-before"]').addEventListener("click", function () {
-            captureSnap(route, "beforeSnap");
+
+          const snapBeforeBtn = document.createElement("button");
+          snapBeforeBtn.type = "button";
+          snapBeforeBtn.className = "sm";
+          snapBeforeBtn.textContent = "抓跳转前";
+          snapBeforeBtn.addEventListener("click", function () {
+            captureSnap(route, "beforeSnap", snapBeforeBtn);
           });
-          card.querySelector('[data-act="snap-after"]').addEventListener("click", function () {
-            captureSnap(route, "afterSnap");
+
+          const snapAfterBtn = document.createElement("button");
+          snapAfterBtn.type = "button";
+          snapAfterBtn.className = "sm";
+          snapAfterBtn.textContent = "抓跳转后";
+          snapAfterBtn.addEventListener("click", function () {
+            captureSnap(route, "afterSnap", snapAfterBtn);
           });
-          card.querySelector('[data-act="mark-pass"]').addEventListener("click", function () {
+
+          const markPassBtn = document.createElement("button");
+          markPassBtn.type = "button";
+          markPassBtn.className = "sm";
+          markPassBtn.textContent = "标为通过";
+          markPassBtn.addEventListener("click", function () {
             route.status = "pass";
             saveRoutes();
             render();
           });
-          card.querySelector('[data-act="mark-fail"]').addEventListener("click", function () {
+
+          const markFailBtn = document.createElement("button");
+          markFailBtn.type = "button";
+          markFailBtn.className = "sm";
+          markFailBtn.textContent = "标为失败";
+          markFailBtn.addEventListener("click", function () {
             route.status = "fail";
             saveRoutes();
             render();
           });
-          card.querySelector('[data-act="delete"]').addEventListener("click", function () {
-            routes = routes.filter(function (r) { return r.id !== route.id; });
-            saveRoutes();
-            render();
-          });
 
+          actionsRow.appendChild(copyCmdBtn);
+          actionsRow.appendChild(snapBeforeBtn);
+          actionsRow.appendChild(snapAfterBtn);
+          actionsRow.appendChild(markPassBtn);
+          actionsRow.appendChild(markFailBtn);
+
+          card.appendChild(head);
+          card.appendChild(uriBox);
+          card.appendChild(cmdPreview);
+          card.appendChild(diffGrid);
+          card.appendChild(actionsRow);
           listEl.appendChild(card);
         });
+      }
+
+      function formatDeviceDesc(dev) {
+        if (!dev) return isConnected ? "未选中在线真机" : "离线演示设备";
+        const name = [dev.brand, dev.model].filter(Boolean).join(" ") || dev.alias || dev.serial || "Unknown";
+        return name + (dev.osVersion ? " (" + dev.osVersion + ")" : "");
       }
 
       function buildMarkdownTable() {
         const lines = [
           "## AeroTest 三端 DeepLink / 路由兼容验证表",
           "",
-          "- **目标平台**：`" + currentPlatform + "`",
-          "- **测试设备**：" + (activeDevice ? activeDevice.brand + " " + activeDevice.model + " (" + activeDevice.osVersion + ")" : "离线演示设备"),
+          "- **目标平台**：`" + escapeMdCell(currentPlatform) + "`",
+          "- **测试设备**：" + escapeMdCell(formatDeviceDesc(activeDevice)),
           "",
           "| 场景 | 路由 URI | 跳转前包名 | 跳转后包名 | 验证结果 |",
           "| :--- | :--- | :--- | :--- | :--- |"
         ];
         routes.forEach(function (r) {
           lines.push(
-            "| " + String(r.name).replace(/\|/g, "\\|") +
-            " | `" + String(r.uri).replace(/\|/g, "\\|") + "`" +
-            " | `" + (r.beforeSnap ? r.beforeSnap.pkg : "-") + "`" +
-            " | `" + (r.afterSnap ? r.afterSnap.pkg : "-") + "`" +
-            " | " + statusBadgeLabel(r.status) + " |"
+            "| " + escapeMdCell(r.name) +
+            " | `" + escapeMdCell(r.uri) + "`" +
+            " | `" + escapeMdCell(r.beforeSnap ? r.beforeSnap.pkg : "-") + "`" +
+            " | `" + escapeMdCell(r.afterSnap ? r.afterSnap.pkg : "-") + "`" +
+            " | " + escapeMdCell(statusBadgeLabel(r.status)) + " |"
           );
         });
         return lines.join("\n");
@@ -737,34 +1075,44 @@
 
       window.addEventListener("message", function (event) {
         if (event.source !== window.parent) return;
-        if (hostOrigin && event.origin !== hostOrigin) return;
         const msg = event.data;
         if (!msg || msg.channel !== CHANNEL) return;
 
         if (msg.type === "aerotest:plugin:init") {
-          isConnected = true;
-          if (!hostOrigin && typeof event.origin === "string" && event.origin && event.origin !== "null") {
-            hostOrigin = event.origin;
+          if (hostOrigin && event.origin !== hostOrigin) return;
+          if (!hostOrigin) {
+            hostOrigin = typeof event.origin === "string" && event.origin ? event.origin : "null";
           }
-          document.documentElement.classList.toggle("dark", msg.payload && msg.payload.theme === "dark");
+          initReceived = true;
+          isConnected = true;
+          cancelDemoFallback();
+
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
           activeDevice = (msg.payload && msg.payload.activeDevice) || null;
           if (activeDevice) {
             currentPlatform = activeDevice.platform || "android";
             document.getElementById("deviceLabel").textContent =
-              (activeDevice.alias || activeDevice.model || activeDevice.serial) +
+              (activeDevice.alias || [activeDevice.brand, activeDevice.model].filter(Boolean).join(" ") || activeDevice.serial) +
               " (" + activeDevice.platform + ")";
           } else {
             document.getElementById("deviceLabel").textContent = "已连接宿主 · 等待选中在线真机";
           }
           loadRoutes();
-        } else if (msg.type === "aerotest:plugin:theme-changed") {
-          document.documentElement.classList.toggle("dark", msg.payload && msg.payload.theme === "dark");
+          return;
+        }
+
+        if (!initReceived || !hostOrigin) return;
+        if (hostOrigin !== "null" && event.origin !== hostOrigin) return;
+        if (hostOrigin === "null" && event.origin !== "null") return;
+
+        if (msg.type === "aerotest:plugin:theme-changed") {
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
         } else if (msg.type === "aerotest:plugin:device-changed") {
           activeDevice = (msg.payload && msg.payload.device) || null;
           if (activeDevice) {
             currentPlatform = activeDevice.platform || "android";
             document.getElementById("deviceLabel").textContent =
-              (activeDevice.alias || activeDevice.model || activeDevice.serial) +
+              (activeDevice.alias || [activeDevice.brand, activeDevice.model].filter(Boolean).join(" ") || activeDevice.serial) +
               " (" + activeDevice.platform + ")";
           } else {
             document.getElementById("deviceLabel").textContent = "当前未选中在线真机";
@@ -780,30 +1128,48 @@
         }
       });
 
+      document.getElementById("undoDeleteBtn").addEventListener("click", function () {
+        if (!lastDeletedRoute) return;
+        const idx = Math.max(0, Math.min(lastDeletedIndex, routes.length));
+        routes.splice(idx, 0, lastDeletedRoute);
+        const restoredName = lastDeletedRoute.name;
+        lastDeletedRoute = null;
+        lastDeletedIndex = -1;
+        updateUndoUi();
+        saveRoutes();
+        setStatus("已恢复路由「" + restoredName + "」", false);
+        render();
+      });
+
       document.getElementById("addRouteBtn").addEventListener("click", function () {
         const nameEl = document.getElementById("routeNameInput");
         const uriEl = document.getElementById("routeUriInput");
         const pkgEl = document.getElementById("expectedPkgInput");
-        const uri = uriEl.value.trim();
-        if (!uri) {
-          setStatus("请先输入有效的 DeepLink / Universal Link URI");
+        const check = validateRouteUri(uriEl.value);
+        if (!check.ok) {
+          setStatus(check.error, true);
+          uriEl.focus();
           return;
         }
-        const name = nameEl.value.trim() || "未命名路由";
+        const name = nameEl.value.replace(/[\r\n\0]/g, "").trim().slice(0, 120) || "未命名路由";
+        const expectedPkg = pkgEl.value.replace(/[\r\n\0]/g, "").trim().slice(0, 200);
         routes.unshift({
-          id: "rt_" + Date.now(),
+          id: generateRouteId(),
           name: name,
-          uri: uri,
-          expectedPkg: pkgEl.value.trim(),
+          uri: check.uri,
+          expectedPkg: expectedPkg,
           status: "pending",
           beforeSnap: null,
           afterSnap: null
         });
+        lastDeletedRoute = null;
+        lastDeletedIndex = -1;
+        updateUndoUi();
         nameEl.value = "";
         uriEl.value = "";
         pkgEl.value = "";
         saveRoutes();
-        setStatus("已添加并持久化保存路由：「" + name + "」");
+        setStatus("已添加并持久化保存路由：「" + name + "」", false);
         render();
       });
 
@@ -818,10 +1184,17 @@
       });
       document.getElementById("exportBtn").addEventListener("click", function () {
         copyTextSafe(buildMarkdownTable()).then(function (ok) {
-          if (!ok) return;
+          if (copyTimer) clearTimeout(copyTimer);
+          if (!ok) {
+            document.getElementById("copyBtnText").textContent = "复制失败";
+            setStatus("复制失败：无法写入剪贴板", true);
+            copyTimer = setTimeout(function () {
+              document.getElementById("copyBtnText").textContent = "导出验证表";
+            }, 2000);
+            return;
+          }
           document.getElementById("copyIconWrap").innerHTML = CHECK_SVG;
           document.getElementById("copyBtnText").textContent = "已复制";
-          if (copyTimer) clearTimeout(copyTimer);
           copyTimer = setTimeout(function () {
             document.getElementById("copyIconWrap").innerHTML = COPY_SVG;
             document.getElementById("copyBtnText").textContent = "导出验证表";
@@ -835,7 +1208,19 @@
         payload: { pluginId: "deeplink-scheme-runner", sdkVersion: "1.0" }
       });
 
-      loadRoutes();
+      function initStandaloneDemo() {
+        document.getElementById("deviceLabel").textContent = "等待宿主连接 · 内置离线演示";
+        loadRoutes();
+      }
+
+      if (isHosted) {
+        demoTimer = setTimeout(function () {
+          demoTimer = null;
+          if (!initReceived) initStandaloneDemo();
+        }, 150);
+      } else {
+        initStandaloneDemo();
+      }
     })();
   </script>
 </body>

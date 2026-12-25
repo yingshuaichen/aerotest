@@ -13,25 +13,27 @@ import type {
   AeroTestDeviceContext,
   AeroTestHostInitPayload,
   AeroTestHostToPluginMessage,
+  AeroTestLocaleChangedPayload,
+  AeroTestNetworkListParams,
+  AeroTestNetworkRecordSummary,
+  AeroTestPluginClientOptions,
   AeroTestPluginRPCMethod,
   AeroTestPluginRPCMethodMap,
   AeroTestPluginSDK,
   AeroTestPluginToHostMessage,
+  AeroTestScreenshotParams,
+  AeroTestScreenshotResult,
   AeroTestThemeMode,
   AeroTestUINode,
   AeroTestUISnapshot,
 } from "./plugin-runtime";
 
-const CHANNEL = "aerotest-plugin-v1" as const;
+export const AEROTEST_PLUGIN_CHANNEL = "aerotest-plugin-v1" as const;
 
-export interface CreatePluginClientOptions {
-  /** Target parent origin for `postMessage`. Defaults to `"*"` for sandboxed `srcDoc` iframes. */
-  readonly targetOrigin?: string;
-  /** Default RPC timeout in milliseconds. Defaults to `15000`. */
-  readonly rpcTimeoutMs?: number;
-  /** Optional custom window reference (useful in unit tests). */
-  readonly windowRef?: Window;
-}
+export type { AeroTestPluginClientOptions };
+
+/** Backward-compatible alias for `AeroTestPluginClientOptions`. */
+export type CreatePluginClientOptions = AeroTestPluginClientOptions;
 
 interface PendingRPC {
   readonly resolve: (value: unknown) => void;
@@ -39,27 +41,56 @@ interface PendingRPC {
   readonly timer: ReturnType<typeof setTimeout>;
 }
 
+function createSessionNonce(): string {
+  const globalCrypto = typeof globalThis !== "undefined" ? globalThis.crypto : undefined;
+  if (globalCrypto && typeof globalCrypto.randomUUID === "function") {
+    return globalCrypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function safeNotify<T>(listeners: ReadonlySet<(value: T) => void>, value: T): void {
+  for (const listener of Array.from(listeners)) {
+    try {
+      listener(value);
+    } catch {
+      // Isolate throwing subscriber callbacks so remaining listeners still run
+    }
+  }
+}
+
 /**
  * Creates a type-safe AeroTest 3rd-pane plugin SDK client.
  */
 export function createAeroTestPluginClient(
   pluginId: string,
-  options: CreatePluginClientOptions = {}
+  options: AeroTestPluginClientOptions = {}
 ): AeroTestPluginSDK & { dispose(): void } {
-  const targetOrigin = options.targetOrigin ?? "*";
+  const configuredTargetOrigin = options.targetOrigin ?? "*";
+  const isWildcardOrigin = configuredTargetOrigin === "*";
   const rpcTimeoutMs = options.rpcTimeoutMs ?? 15_000;
+  const readyTimeoutMs = options.readyTimeoutMs ?? 0;
   const win = options.windowRef ?? window;
 
+  const sessionNonce = createSessionNonce();
   let seq = 0;
   let disposed = false;
+  let lockedOrigin: string | null = isWildcardOrigin ? null : configuredTargetOrigin;
   let initPayload: AeroTestHostInitPayload | null = null;
   let initResolve: ((payload: AeroTestHostInitPayload) => void) | null = null;
+  let initReject: ((reason: Error) => void) | null = null;
+  let initTimer: ReturnType<typeof setTimeout> | null = null;
   let initPromise: Promise<AeroTestHostInitPayload> | null = null;
 
   const pending = new Map<string, PendingRPC>();
-  const themeHandlers = new Set<(theme: AeroTestThemeMode) => void>();
-  const deviceHandlers = new Set<(device: AeroTestDeviceContext | null) => void>();
-  const nodeHandlers = new Set<
+  const themeListeners = new Set<(theme: AeroTestThemeMode) => void>();
+  const localeListeners = new Set<(payload: AeroTestLocaleChangedPayload) => void>();
+  const deviceListeners = new Set<(device: AeroTestDeviceContext | null) => void>();
+  const nodeListeners = new Set<
     (payload: { snapshotId: string; node: AeroTestUINode | null }) => void
   >();
 
@@ -67,57 +98,112 @@ export function createAeroTestPluginClient(
     if (disposed) {
       return;
     }
-    win.parent?.postMessage(message, targetOrigin);
+    if (!win.parent || win.parent === win) {
+      return;
+    }
+    const postOrigin =
+      lockedOrigin && lockedOrigin !== "null" ? lockedOrigin : configuredTargetOrigin;
+    win.parent.postMessage(message, postOrigin);
   }
 
   function handleMessage(event: MessageEvent<unknown>): void {
     if (disposed) {
       return;
     }
-    const data = event.data as Partial<AeroTestHostToPluginMessage> | null;
-    if (!data || data.channel !== CHANNEL || typeof data.type !== "string") {
+    if (!win.parent || win.parent === win || event.source !== win.parent) {
+      return;
+    }
+
+    if (!isWildcardOrigin) {
+      if (event.origin !== configuredTargetOrigin) {
+        return;
+      }
+    } else if (lockedOrigin !== null) {
+      if (event.origin !== lockedOrigin) {
+        return;
+      }
+    }
+
+    const rawData = event.data;
+    if (!isPlainRecord(rawData)) {
+      return;
+    }
+    const data = rawData as Partial<AeroTestHostToPluginMessage>;
+    if (data.channel !== AEROTEST_PLUGIN_CHANNEL || typeof data.type !== "string") {
+      return;
+    }
+
+    if (data.type !== "aerotest:plugin:init" && !initPayload && lockedOrigin === null) {
       return;
     }
 
     switch (data.type) {
       case "aerotest:plugin:init": {
-        if (data.payload) {
-          initPayload = data.payload;
-          if (initResolve) {
-            const resolve = initResolve;
-            initResolve = null;
-            resolve(data.payload);
+        if (!isPlainRecord(data.payload)) {
+          return;
+        }
+        if (isWildcardOrigin && lockedOrigin === null) {
+          if (typeof event.origin !== "string" || event.origin.length === 0) {
+            return;
           }
+          lockedOrigin = event.origin;
+        }
+        const payload = data.payload as AeroTestHostInitPayload;
+        initPayload = payload;
+        if (initTimer !== null) {
+          clearTimeout(initTimer);
+          initTimer = null;
+        }
+        if (initResolve) {
+          const resolve = initResolve;
+          initResolve = null;
+          initReject = null;
+          resolve(payload);
         }
         break;
       }
       case "aerotest:plugin:theme-changed": {
-        if (data.payload) {
-          for (const handler of themeHandlers) {
-            handler(data.payload.theme);
-          }
+        if (
+          isPlainRecord(data.payload) &&
+          (data.payload.theme === "light" || data.payload.theme === "dark")
+        ) {
+          safeNotify(themeListeners, data.payload.theme);
+        }
+        break;
+      }
+      case "aerotest:plugin:locale-changed": {
+        if (
+          isPlainRecord(data.payload) &&
+          (data.payload.locale === "zh-CN" || data.payload.locale === "en-US")
+        ) {
+          safeNotify(localeListeners, data.payload as AeroTestLocaleChangedPayload);
         }
         break;
       }
       case "aerotest:plugin:device-changed": {
-        if (data.payload) {
-          for (const handler of deviceHandlers) {
-            handler(data.payload.device);
-          }
+        if (isPlainRecord(data.payload) && "device" in data.payload) {
+          safeNotify(
+            deviceListeners,
+            (data.payload.device ?? null) as AeroTestDeviceContext | null
+          );
         }
         break;
       }
       case "aerotest:plugin:ui-node-selected": {
-        if (data.payload) {
-          for (const handler of nodeHandlers) {
-            handler(data.payload);
-          }
+        if (
+          isPlainRecord(data.payload) &&
+          typeof data.payload.snapshotId === "string"
+        ) {
+          safeNotify(nodeListeners, {
+            snapshotId: data.payload.snapshotId,
+            node: (data.payload.node ?? null) as AeroTestUINode | null,
+          });
         }
         break;
       }
       case "aerotest:plugin:rpc-response": {
         const requestId = data.requestId;
-        if (!requestId) {
+        if (typeof requestId !== "string" || !requestId) {
           return;
         }
         const entry = pending.get(requestId);
@@ -129,8 +215,14 @@ export function createAeroTestPluginClient(
         if (data.ok) {
           entry.resolve(data.result);
         } else {
-          const code = data.error?.code ?? "RPC_ERROR";
-          const msg = data.error?.message ?? "AeroTest host rejected RPC call";
+          const code =
+            isPlainRecord(data.error) && typeof data.error.code === "string"
+              ? data.error.code
+              : "RPC_ERROR";
+          const msg =
+            isPlainRecord(data.error) && typeof data.error.message === "string"
+              ? data.error.message
+              : "AeroTest host rejected RPC call";
           entry.reject(new Error(`[${code}] ${msg}`));
         }
         break;
@@ -141,15 +233,31 @@ export function createAeroTestPluginClient(
   win.addEventListener("message", handleMessage);
 
   function ready(): Promise<AeroTestHostInitPayload> {
+    if (disposed) {
+      return Promise.reject(new Error("AeroTest plugin client has been disposed"));
+    }
     if (initPayload) {
       return Promise.resolve(initPayload);
     }
     if (!initPromise) {
-      initPromise = new Promise<AeroTestHostInitPayload>((resolve) => {
+      initPromise = new Promise<AeroTestHostInitPayload>((resolve, reject) => {
         initResolve = resolve;
+        initReject = reject;
+        if (readyTimeoutMs > 0) {
+          initTimer = setTimeout(() => {
+            initTimer = null;
+            const rejectPending = initReject;
+            initResolve = null;
+            initReject = null;
+            initPromise = null;
+            rejectPending?.(
+              new Error(`AeroTest plugin ready handshake timed out after ${readyTimeoutMs}ms`)
+            );
+          }, readyTimeoutMs);
+        }
       });
       postToHost({
-        channel: CHANNEL,
+        channel: AEROTEST_PLUGIN_CHANNEL,
         type: "aerotest:plugin:ready",
         payload: { pluginId, sdkVersion: "1.0" },
       });
@@ -164,7 +272,7 @@ export function createAeroTestPluginClient(
     if (disposed) {
       return Promise.reject(new Error("AeroTest plugin client has been disposed"));
     }
-    const requestId = `${pluginId}:${Date.now()}:${++seq}`;
+    const requestId = `${pluginId}:${sessionNonce}:${++seq}`;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         pending.delete(requestId);
@@ -178,7 +286,7 @@ export function createAeroTestPluginClient(
       });
 
       postToHost({
-        channel: CHANNEL,
+        channel: AEROTEST_PLUGIN_CHANNEL,
         type: "aerotest:plugin:rpc-request",
         requestId,
         method,
@@ -197,15 +305,31 @@ export function createAeroTestPluginClient(
     return call("uiTree.capture", optionsArg ?? {});
   }
 
+  function captureScreenshot(
+    deviceSerial?: string | AeroTestScreenshotParams
+  ): Promise<AeroTestScreenshotResult> {
+    const params: AeroTestScreenshotParams =
+      typeof deviceSerial === "string"
+        ? { deviceSerial }
+        : (deviceSerial ?? {});
+    return call("screenshot.capture", params);
+  }
+
   function performAction(
     action: AeroTestDeviceActionRequest
   ): Promise<AeroTestDeviceActionResult> {
     return call("device.act", action);
   }
 
+  function listRecentNetwork(
+    params?: AeroTestNetworkListParams
+  ): Promise<readonly AeroTestNetworkRecordSummary[]> {
+    return call("network.listRecent", params ?? {});
+  }
+
   function highlightBounds(bounds: AeroTestBoundsRect | null): void {
     postToHost({
-      channel: CHANNEL,
+      channel: AEROTEST_PLUGIN_CHANNEL,
       type: "aerotest:plugin:highlight-bounds",
       payload: { bounds },
     });
@@ -226,22 +350,37 @@ export function createAeroTestPluginClient(
   }
 
   function onThemeChanged(handler: (theme: AeroTestThemeMode) => void): () => void {
-    themeHandlers.add(handler);
-    return () => themeHandlers.delete(handler);
+    themeListeners.add(handler);
+    return () => {
+      themeListeners.delete(handler);
+    };
+  }
+
+  function onLocaleChanged(
+    listener: (payload: AeroTestLocaleChangedPayload) => void
+  ): () => void {
+    localeListeners.add(listener);
+    return () => {
+      localeListeners.delete(listener);
+    };
   }
 
   function onDeviceChanged(
     handler: (device: AeroTestDeviceContext | null) => void
   ): () => void {
-    deviceHandlers.add(handler);
-    return () => deviceHandlers.delete(handler);
+    deviceListeners.add(handler);
+    return () => {
+      deviceListeners.delete(handler);
+    };
   }
 
   function onNodeSelected(
     handler: (payload: { snapshotId: string; node: AeroTestUINode | null }) => void
   ): () => void {
-    nodeHandlers.add(handler);
-    return () => nodeHandlers.delete(handler);
+    nodeListeners.add(handler);
+    return () => {
+      nodeListeners.delete(handler);
+    };
   }
 
   function dispose(): void {
@@ -250,14 +389,26 @@ export function createAeroTestPluginClient(
     }
     disposed = true;
     win.removeEventListener("message", handleMessage);
+    if (initTimer !== null) {
+      clearTimeout(initTimer);
+      initTimer = null;
+    }
+    if (initReject) {
+      const rejectPendingInit = initReject;
+      initResolve = null;
+      initReject = null;
+      initPromise = null;
+      rejectPendingInit(new Error("AeroTest plugin client disposed"));
+    }
     for (const [, entry] of pending) {
       clearTimeout(entry.timer);
       entry.reject(new Error("AeroTest plugin client disposed"));
     }
     pending.clear();
-    themeHandlers.clear();
-    deviceHandlers.clear();
-    nodeHandlers.clear();
+    themeListeners.clear();
+    localeListeners.clear();
+    deviceListeners.clear();
+    nodeListeners.clear();
   }
 
   return {
@@ -265,12 +416,15 @@ export function createAeroTestPluginClient(
     call,
     getActiveDevice,
     captureUITree,
+    captureScreenshot,
     performAction,
+    listRecentNetwork,
     highlightBounds,
     copyText,
     getStorage,
     setStorage,
     onThemeChanged,
+    onLocaleChanged,
     onDeviceChanged,
     onNodeSelected,
     dispose,

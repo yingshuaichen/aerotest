@@ -13,12 +13,12 @@
       --border-strong: #D4D4D8;
       --text-primary: #18181B;
       --text-secondary: #52525B;
-      --text-muted: #71717A;
+      --text-muted: #52525B;
       --action-ink: #18181B;
       --action-ink-text: #FFFFFF;
       --brand-primary: #2563EB;
-      --status-ok: #16A34A;
-      --status-warn: #D97706;
+      --status-ok: #15803D;
+      --status-warn: #B45309;
       --status-danger: #DC2626;
       color-scheme: light;
     }
@@ -57,6 +57,15 @@
       padding: 12px;
     }
 
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 1px;
+    }
+
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
@@ -76,6 +85,12 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .title-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .icon-box {
@@ -102,6 +117,10 @@
     .subtitle {
       font-size: 11px;
       color: var(--text-muted);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toolbar {
@@ -132,10 +151,11 @@
       background: var(--bg-surface);
       color: var(--text-primary);
       padding: 0 8px;
-      outline: none;
     }
 
     button {
+      white-space: nowrap;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -147,9 +167,14 @@
       transition: border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       border-color: var(--border-strong);
       color: var(--text-primary);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     button.primary {
@@ -158,7 +183,8 @@
       border-color: transparent;
     }
 
-    button.primary:hover {
+    button.primary:hover:not(:disabled) {
+      color: var(--action-ink-text);
       opacity: 0.9;
     }
 
@@ -174,6 +200,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 8px 10px;
+      min-width: 0;
     }
 
     .metric-label {
@@ -185,6 +212,21 @@
       margin-top: 2px;
       font-size: 15px;
       font-weight: 600;
+    }
+
+    .status-bar {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .status-bar.error {
+      color: var(--status-danger);
+      border-color: color-mix(in srgb, var(--status-danger) 35%, transparent);
     }
 
     .list {
@@ -205,6 +247,10 @@
 
     .node-card:hover {
       border-color: var(--border-strong);
+    }
+
+    .node-card.pinned {
+      border-color: var(--brand-primary);
     }
 
     .node-top {
@@ -294,9 +340,9 @@
           <path d="M18 12h3" />
         </svg>
       </span>
-      <div>
+      <div class="title-text">
         <h1>无障碍与触控热区走查</h1>
-        <div id="deviceLabel" class="subtitle mono">等待宿主连接 · 内置离线快照预览</div>
+        <div id="deviceLabel" class="subtitle mono">正在连接宿主...</div>
       </div>
     </div>
     <button type="button" id="themeBtn" title="切换明暗主题预览">
@@ -327,7 +373,7 @@
           <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
           <path d="M16 16h5v5" />
         </svg>
-        <span>开始走查</span>
+        <span id="scanBtnText">开始走查</span>
       </button>
     </div>
 
@@ -363,14 +409,62 @@
     </div>
   </section>
 
+  <div id="statusBar" class="status-bar" role="status" aria-live="polite">悬停、聚焦或点击任意问题卡片可在真机画布高亮定位</div>
+
   <main id="issueList" class="list" aria-label="无障碍与触控走查结果列表"></main>
 
   <script>
     (function () {
       const CHANNEL = "aerotest-plugin-v1";
+      const RPC_TIMEOUT_MS = 10000;
+      const MAX_OVERLAP_NODES = 200;
+      const MAX_OVERLAP_ISSUES = 30;
+      const isHosted = window.parent !== window;
+
+      const themeBtnEl = document.getElementById("themeBtn");
+      if (isHosted && themeBtnEl) {
+        themeBtnEl.style.display = "none";
+        themeBtnEl.setAttribute("aria-hidden", "true");
+      }
+
+      const SESSION_NONCE = (function () {
+        try {
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            const buf = new Uint32Array(2);
+            window.crypto.getRandomValues(buf);
+            return buf[0].toString(36) + buf[1].toString(36);
+          }
+        } catch (_e) {}
+        return Math.random().toString(36).slice(2) + Date.now().toString(36);
+      })();
+
       let reqSeq = 0;
       const pending = new Map();
       let hostOrigin = null;
+      let initReceived = false;
+      let isConnected = false;
+      let demoTimer = null;
+      let isScanning = false;
+
+      function cancelDemoFallback() {
+        if (demoTimer !== null) {
+          clearTimeout(demoTimer);
+          demoTimer = null;
+        }
+      }
+
+      function setStatus(text, isError) {
+        const el = document.getElementById("statusBar");
+        el.textContent = text;
+        el.classList.toggle("error", Boolean(isError));
+      }
+
+      function escapeMdCell(val) {
+        return String(val == null ? "" : val)
+          .replace(/\r?\n/g, " ")
+          .replace(/\|/g, "\\|")
+          .replace(/`/g, "'");
+      }
 
       function postToHost(payload) {
         if (window.parent === window) return;
@@ -384,11 +478,11 @@
             reject(new Error("standalone-preview"));
             return;
           }
-          const requestId = "req_" + (++reqSeq);
+          const requestId = "req_" + SESSION_NONCE + "_" + (++reqSeq);
           const timer = setTimeout(function () {
             pending.delete(requestId);
             reject(new Error("rpc-timeout"));
-          }, 2500);
+          }, RPC_TIMEOUT_MS);
 
           pending.set(requestId, { resolve: resolve, reject: reject, timer: timer });
           postToHost({
@@ -462,14 +556,26 @@
         }
       };
 
-      let currentSnapshot = DEMO_SNAPSHOT;
+      let currentSnapshot = null;
       let latestIssues = [];
       let latestInteractiveCount = 0;
+
+      function normalizeBounds(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const x = Number(raw.x);
+        const y = Number(raw.y);
+        const w = Number(raw.width);
+        const h = Number(raw.height);
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(w) || !Number.isFinite(h)) {
+          return null;
+        }
+        return { x: Math.round(x), y: Math.round(y), width: Math.round(w), height: Math.round(h) };
+      }
 
       function resolveScale(snapshot) {
         const mode = document.getElementById("densitySelect").value;
         if (mode !== "auto") return parseFloat(mode) || 3;
-        const w = Number(snapshot?.screenWidth || 1080);
+        const w = Number((snapshot && snapshot.screenWidth) || 1080);
         if (w >= 1000) return 3;
         if (w >= 640) return 2;
         return 1;
@@ -482,8 +588,8 @@
         const aid = String(node.accessibilityId || "").trim();
         if (t || cd || aid) return true;
         if (Array.isArray(node.children)) {
-          for (const child of node.children) {
-            if (hasReadableTextInSubtree(child)) return true;
+          for (let i = 0; i < node.children.length; i++) {
+            if (hasReadableTextInSubtree(node.children[i])) return true;
           }
         }
         return false;
@@ -493,10 +599,10 @@
         if (!node || typeof node !== "object") return acc;
         const id = node.refId || ("#D" + depth + "_" + acc.length);
         const path = parentPath.concat([id]);
-        acc.push({ node: node, depth: depth, pathSet: new Set(path), id: id });
+        acc.push({ node: node, depth: depth, pathSet: new Set(path), id: id, bounds: normalizeBounds(node.bounds) });
         if (Array.isArray(node.children)) {
-          for (const child of node.children) {
-            collectNodes(child, depth + 1, path, acc);
+          for (let i = 0; i < node.children.length; i++) {
+            collectNodes(node.children[i], depth + 1, path, acc);
           }
         }
         return acc;
@@ -513,19 +619,23 @@
       }
 
       function auditSnapshot(snapshot) {
+        if (!snapshot || !snapshot.root) {
+          return { interactiveCount: 0, issues: [] };
+        }
         const scale = resolveScale(snapshot);
-        const all = collectNodes(snapshot?.root, 1, [], []);
+        const all = collectNodes(snapshot.root, 1, [], []);
         const interactive = all.filter(function (entry) {
           const n = entry.node;
-          return n.clickable && n.visible !== false && n.enabled !== false && n.bounds && n.bounds.width > 0 && n.bounds.height > 0;
+          return n.clickable && n.visible !== false && n.enabled !== false && entry.bounds && entry.bounds.width > 0 && entry.bounds.height > 0;
         });
 
         const issues = [];
 
         interactive.forEach(function (entry) {
           const n = entry.node;
-          const logicalW = Math.round(n.bounds.width / scale);
-          const logicalH = Math.round(n.bounds.height / scale);
+          const b = entry.bounds;
+          const logicalW = Math.round(b.width / scale);
+          const logicalH = Math.round(b.height / scale);
           const minDim = Math.min(logicalW, logicalH);
 
           if (minDim < 44) {
@@ -537,7 +647,7 @@
               resourceId: n.resourceId || n.accessibilityId || n.className || "node",
               label: String(n.text || n.contentDesc || "(无文本)").trim(),
               detail: "逻辑尺寸 " + logicalW + "x" + logicalH + "px（建议 >= 44x44px，当前按 " + scale + "x 换算）",
-              bounds: n.bounds,
+              bounds: b,
               depth: entry.depth
             });
           }
@@ -551,20 +661,23 @@
               resourceId: n.resourceId || n.className || "node",
               label: "(空文本图标)",
               detail: "可点击控件缺少 text、contentDesc 与 accessibilityId，读屏软件无法播报",
-              bounds: n.bounds,
+              bounds: b,
               depth: entry.depth
             });
           }
         });
 
-        // Check clickable sibling/non-ancestor overlaps
-        for (let i = 0; i < interactive.length; i++) {
-          for (let j = i + 1; j < interactive.length; j++) {
+        // Bounded O(N^2) overlap check to avoid UI freeze on dense trees
+        const overlapNodeLimit = Math.min(interactive.length, MAX_OVERLAP_NODES);
+        let overlapFound = 0;
+        for (let i = 0; i < overlapNodeLimit && overlapFound < MAX_OVERLAP_ISSUES; i++) {
+          for (let j = i + 1; j < overlapNodeLimit && overlapFound < MAX_OVERLAP_ISSUES; j++) {
             const a = interactive[i];
             const b = interactive[j];
             if (a.pathSet.has(b.id) || b.pathSet.has(a.id)) continue;
-            const ratio = computeOverlapRatio(a.node.bounds, b.node.bounds);
+            const ratio = computeOverlapRatio(a.bounds, b.bounds);
             if (ratio >= 0.25) {
+              overlapFound += 1;
               issues.push({
                 severity: "warn",
                 rule: "bounds-overlap",
@@ -573,7 +686,7 @@
                 resourceId: (a.node.resourceId || a.node.className || "node"),
                 label: String(a.node.text || a.node.contentDesc || a.id) + " 与 " + String(b.node.text || b.node.contentDesc || b.id),
                 detail: "两个独立可点击控件存在 " + Math.round(ratio * 100) + "% 区域重叠，易引发误触",
-                bounds: a.node.bounds,
+                bounds: a.bounds,
                 depth: Math.max(a.depth, b.depth)
               });
             }
@@ -582,7 +695,8 @@
 
         // Check excessive hierarchy depth
         let deepest = null;
-        for (const entry of all) {
+        for (let i = 0; i < all.length; i++) {
+          const entry = all[i];
           if (!deepest || entry.depth > deepest.depth) deepest = entry;
         }
         if (deepest && deepest.depth >= 16) {
@@ -594,7 +708,7 @@
             resourceId: deepest.node.resourceId || deepest.node.className || "node",
             label: String(deepest.node.text || deepest.node.contentDesc || "(深层容器)"),
             detail: "视图树最大嵌套深度达 " + deepest.depth + " 层（建议控制在 15 层以内以降低渲染与遍历开销）",
-            bounds: deepest.node.bounds || { x: 0, y: 0, width: 0, height: 0 },
+            bounds: deepest.bounds || { x: 0, y: 0, width: 0, height: 0 },
             depth: deepest.depth
           });
         }
@@ -611,7 +725,7 @@
         if (format === "json") {
           return JSON.stringify(
             {
-              activePackage: currentSnapshot?.activePackage || "",
+              activePackage: (currentSnapshot && currentSnapshot.activePackage) || "",
               interactiveCount: latestInteractiveCount,
               issueCount: latestIssues.length,
               issues: latestIssues
@@ -624,7 +738,7 @@
         const lines = [
           "# 无障碍与触控热区走查报告",
           "",
-          "- 前台包名: `" + (currentSnapshot?.activePackage || "-") + "`",
+          "- 前台包名: `" + escapeMdCell((currentSnapshot && currentSnapshot.activePackage) || "-") + "`",
           "- 可交互节点数: `" + latestInteractiveCount + "`",
           "- 检出问题数: `" + latestIssues.length + "`",
           "",
@@ -634,8 +748,11 @@
         latestIssues.forEach(function (item) {
           const sev = item.severity === "danger" ? "严重" : "警告";
           lines.push(
-            "| " + sev + " | " + item.ruleLabel + " | `" + item.refId + "` | `" +
-            item.resourceId + "` | " + item.detail + " |"
+            "| " + sev +
+            " | " + escapeMdCell(item.ruleLabel) +
+            " | `" + escapeMdCell(item.refId) +
+            "` | `" + escapeMdCell(item.resourceId) +
+            "` | " + escapeMdCell(item.detail) + " |"
           );
         });
         return lines.join("\n");
@@ -659,12 +776,14 @@
         document.getElementById("warnCount").textContent = String(warnCnt);
 
         const listEl = document.getElementById("issueList");
-        listEl.innerHTML = "";
+        listEl.textContent = "";
 
         if (visible.length === 0) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
-          empty.textContent = "当前筛选条件下未发现无障碍或触控热区风险。";
+          empty.textContent = currentSnapshot
+            ? "当前筛选条件下未发现无障碍或触控热区风险。"
+            : "尚未获取实时 UI 树快照，请点击「开始走查」。";
           listEl.appendChild(empty);
           return;
         }
@@ -672,21 +791,50 @@
         visible.forEach(function (item) {
           const card = document.createElement("div");
           card.className = "node-card";
-          card.addEventListener("mouseenter", function () {
-            if (item.bounds && item.bounds.width > 0) {
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", item.ruleLabel + " " + item.refId + " " + item.label);
+
+          const highlight = function () {
+            if (item.bounds && item.bounds.width > 0 && item.bounds.height > 0) {
               postToHost({
                 channel: CHANNEL,
                 type: "aerotest:plugin:highlight-bounds",
                 payload: { bounds: item.bounds }
               });
             }
-          });
-          card.addEventListener("mouseleave", function () {
+          };
+          const clearHighlight = function () {
             postToHost({
               channel: CHANNEL,
               type: "aerotest:plugin:highlight-bounds",
               payload: { bounds: null }
             });
+          };
+          const confirmHighlight = function () {
+            highlight();
+            listEl.querySelectorAll(".node-card.pinned").forEach(function (c) {
+              c.classList.remove("pinned");
+            });
+            card.classList.add("pinned");
+            if (item.bounds && item.bounds.width > 0) {
+              setStatus(
+                "已在真机画布定位 " + item.refId + " (" + item.bounds.x + "," + item.bounds.y + " " + item.bounds.width + "x" + item.bounds.height + ")",
+                false
+              );
+            }
+          };
+
+          card.addEventListener("mouseenter", highlight);
+          card.addEventListener("mouseleave", clearHighlight);
+          card.addEventListener("focus", highlight);
+          card.addEventListener("blur", clearHighlight);
+          card.addEventListener("click", confirmHighlight);
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              confirmHighlight();
+            }
           });
 
           const top = document.createElement("div");
@@ -698,7 +846,7 @@
           refSpan.textContent = item.refId + " · " + item.label;
 
           const badge = document.createElement("span");
-          badge.className = "badge " + item.severity;
+          badge.className = "badge " + (item.severity === "danger" ? "danger" : "warn");
           badge.textContent = item.ruleLabel;
 
           top.appendChild(refSpan);
@@ -721,44 +869,98 @@
         });
       }
 
-      function scanScreen() {
-        callHostRpc("uiTree.capture", { includeInvisible: false })
-          .then(function (snapshot) {
-            if (snapshot && snapshot.root) {
-              currentSnapshot = snapshot;
-            }
+      function setScanLoading(loading) {
+        isScanning = loading;
+        document.getElementById("scanBtn").disabled = loading;
+        document.getElementById("scanBtnText").textContent = loading ? "走查中..." : "开始走查";
+      }
+
+      async function scanScreen() {
+        if (isScanning) return;
+        if (!isConnected) {
+          currentSnapshot = DEMO_SNAPSHOT;
+          render();
+          setStatus("离线预览模式：已加载演示快照（检出 " + latestIssues.length + " 项问题）", false);
+          return;
+        }
+
+        setScanLoading(true);
+        setStatus("正在抓取当前真机 UI 树进行无障碍与热区走查...", false);
+        try {
+          const snapshot = await callHostRpc("uiTree.capture", { includeInvisible: false });
+          if (snapshot && snapshot.root) {
+            currentSnapshot = snapshot;
             render();
-          })
-          .catch(function () {
+            setStatus(
+              "走查完成：共检测 " + latestInteractiveCount + " 个可交互控件，发现 " + latestIssues.length + " 项风险",
+              false
+            );
+          } else {
+            currentSnapshot = null;
             render();
-          });
+            setStatus("走查失败：宿主未返回有效 UI 树快照", true);
+          }
+        } catch (err) {
+          currentSnapshot = null;
+          render();
+          setStatus("走查失败：" + ((err && err.message) || "RPC 请求异常"), true);
+        } finally {
+          setScanLoading(false);
+        }
+      }
+
+      function formatDeviceLabel(dev) {
+        return (dev.alias || [dev.brand, dev.model].filter(Boolean).join(" ") || dev.serial) +
+          " (" + dev.platform + ")";
       }
 
       window.addEventListener("message", function (event) {
         if (event.source !== window.parent) return;
-        if (hostOrigin && event.origin !== hostOrigin) return;
-
         const msg = event.data;
         if (!msg || msg.channel !== CHANNEL) return;
 
         if (msg.type === "aerotest:plugin:init") {
-          if (!hostOrigin && typeof event.origin === "string" && event.origin && event.origin !== "null") {
-            hostOrigin = event.origin;
+          if (hostOrigin && event.origin !== hostOrigin) return;
+          if (!hostOrigin) {
+            hostOrigin = typeof event.origin === "string" && event.origin ? event.origin : "null";
           }
-          document.documentElement.classList.toggle("dark", msg.payload?.theme === "dark");
-          const dev = msg.payload?.activeDevice;
+          initReceived = true;
+          isConnected = true;
+          cancelDemoFallback();
+
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
+          const dev = (msg.payload && msg.payload.activeDevice) || null;
+          currentSnapshot = null;
           if (dev) {
-            document.getElementById("deviceLabel").textContent =
-              (dev.alias || dev.model || dev.serial) + " (" + dev.platform + ")";
+            document.getElementById("deviceLabel").textContent = formatDeviceLabel(dev);
+            render();
             scanScreen();
+          } else {
+            document.getElementById("deviceLabel").textContent = "已连接宿主 · 等待选中在线真机";
+            setStatus("请先在宿主中选择一台在线真机", false);
+            render();
           }
-        } else if (msg.type === "aerotest:plugin:theme-changed") {
-          document.documentElement.classList.toggle("dark", msg.payload?.theme === "dark");
+          return;
+        }
+
+        if (!initReceived || !hostOrigin) return;
+        if (hostOrigin !== "null" && event.origin !== hostOrigin) return;
+        if (hostOrigin === "null" && event.origin !== "null") return;
+
+        if (msg.type === "aerotest:plugin:theme-changed") {
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
         } else if (msg.type === "aerotest:plugin:device-changed") {
-          const dev = msg.payload?.device;
-          document.getElementById("deviceLabel").textContent = dev
-            ? (dev.alias || dev.model || dev.serial) + " (" + dev.platform + ")"
-            : "当前未选中在线真机";
+          const dev = (msg.payload && msg.payload.device) || null;
+          currentSnapshot = null;
+          if (dev) {
+            document.getElementById("deviceLabel").textContent = formatDeviceLabel(dev);
+            render();
+            scanScreen();
+          } else {
+            document.getElementById("deviceLabel").textContent = "当前未选中在线真机";
+            setStatus("当前未选中在线真机", false);
+            render();
+          }
         } else if (msg.type === "aerotest:plugin:rpc-response") {
           const entry = pending.get(msg.requestId);
           if (!entry) return;
@@ -767,7 +969,7 @@
           if (msg.ok) {
             entry.resolve(msg.result);
           } else {
-            entry.reject(new Error(msg.error?.message || "rpc-failed"));
+            entry.reject(new Error((msg.error && msg.error.message) || "rpc-failed"));
           }
         }
       });
@@ -779,16 +981,18 @@
         '<svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 
       async function copyTextSafe(text) {
+        if (isConnected) {
+          try {
+            const res = await callHostRpc("clipboard.writeText", { text: text });
+            if (res && res.copied === true) return true;
+          } catch (_err) {}
+        }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           try {
             await navigator.clipboard.writeText(text);
             return true;
           } catch (_err) {}
         }
-        try {
-          const res = await callHostRpc("clipboard.writeText", { text: text });
-          if (res && res.copied === true) return true;
-        } catch (_err) {}
         if (typeof document.execCommand === "function" && document.body) {
           let ta = null;
           try {
@@ -820,10 +1024,17 @@
       document.getElementById("copyReportBtn").addEventListener("click", function () {
         const fmt = document.getElementById("exportFormat").value;
         copyTextSafe(buildExportText(fmt)).then(function (copied) {
-          if (!copied) return;
+          if (copyTimer) clearTimeout(copyTimer);
+          if (!copied) {
+            document.getElementById("copyBtnText").textContent = "复制失败";
+            setStatus("复制失败：无法写入剪贴板", true);
+            copyTimer = setTimeout(function () {
+              document.getElementById("copyBtnText").textContent = "复制报告";
+            }, 2000);
+            return;
+          }
           document.getElementById("copyIconWrap").innerHTML = CHECK_SVG;
           document.getElementById("copyBtnText").textContent = "已复制";
-          if (copyTimer) clearTimeout(copyTimer);
           copyTimer = setTimeout(function () {
             document.getElementById("copyIconWrap").innerHTML = COPY_SVG;
             document.getElementById("copyBtnText").textContent = "复制报告";
@@ -837,7 +1048,20 @@
         payload: { pluginId: "a11y-touch-auditor", sdkVersion: "1.0" }
       });
 
-      render();
+      function initStandaloneDemo() {
+        document.getElementById("deviceLabel").textContent = "等待宿主连接 · 内置离线快照预览";
+        currentSnapshot = DEMO_SNAPSHOT;
+        render();
+      }
+
+      if (isHosted) {
+        demoTimer = setTimeout(function () {
+          demoTimer = null;
+          if (!initReceived) initStandaloneDemo();
+        }, 150);
+      } else {
+        initStandaloneDemo();
+      }
     })();
   </script>
 </body>

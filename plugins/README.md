@@ -53,4 +53,4 @@ plugins/<your-plugin-id>/
 2. Open AeroTest Studio -> **扩展 / Extensions (`Cmd+6`)** -> click **重新加载本地插件 / Reload Local Plugins** (or run `aerotest plugin reload`).
 3. Toggle the plugin in the 3rd-pane tab switcher during live device debugging (hovering a UI card highlights its live bounds on the device canvas).
 
-> Looking to build your own studio panel, ROM rule pack, or `ATDP v1` device driver? Read the **[Plugin & Driver Authoring Guide](https://yingshuaichen.github.io/aerotest/guide/plugin-authoring)** ([简体中文](https://yingshuaichen.github.io/aerotest/zh/guide/plugin-authoring)).
+> Looking to build your own studio panel, ROM rule pack, or `ATDP v1` device driver? Read the **[Plugin & Driver Authoring Guide](https://yingshuaichen.github.io/aerotest/guide/plugin-authoring)** ([简体中文](https://yingshuaichen.github.io/aerotest/zh/guide/plugin-authoring)), reuse the canonical WCAG 2.1 AA theme stylesheet [`../sdk/plugin-base.css`](../sdk/plugin-base.css) + [`../sdk/tsconfig.json`](../sdk/tsconfig.json), review [`../SECURITY.md`](../SECURITY.md) & [`../CONTRIBUTING.md`](../CONTRIBUTING.md), and validate locally with `npm run test:plugins` / `npm test`.

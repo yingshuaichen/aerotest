@@ -6,7 +6,11 @@
  * to build type-safe 3rd-pane companion panels for AeroTest Studio in under 10 minutes.
  */
 
+export type AeroTestPluginChannel = "aerotest-plugin-v1";
+
 export type AeroTestThemeMode = "light" | "dark";
+
+export type AeroTestLocale = "zh-CN" | "en-US";
 
 export type AeroTestDevicePlatform = "android" | "ios" | "harmonyos";
 
@@ -112,8 +116,15 @@ export interface AeroTestHostInitPayload {
   readonly pluginId: string;
   readonly workspaceId: string;
   readonly theme: AeroTestThemeMode;
+  readonly locale?: AeroTestLocale;
+  readonly fontScale?: number;
   readonly grantedPermissions: readonly AeroTestPluginPermission[];
   readonly activeDevice: AeroTestDeviceContext | null;
+}
+
+export interface AeroTestLocaleChangedPayload {
+  readonly locale: AeroTestLocale;
+  readonly fontScale?: number;
 }
 
 export type AeroTestDeviceActionRequest =
@@ -153,6 +164,24 @@ export interface AeroTestNetworkRecordSummary {
   readonly timestamp: number;
 }
 
+export interface AeroTestScreenshotParams {
+  readonly deviceSerial?: string;
+  readonly format?: "png" | "jpeg";
+  readonly maxWidth?: number;
+}
+
+export interface AeroTestScreenshotResult {
+  readonly dataUrl: string;
+  readonly width: number;
+  readonly height: number;
+  readonly capturedAt: number;
+}
+
+export interface AeroTestNetworkListParams {
+  readonly limit?: number;
+  readonly deviceSerial?: string;
+}
+
 export type AeroTestPluginRPCMethodMap = {
   "device.getActive": {
     params: Record<string, never>;
@@ -163,15 +192,15 @@ export type AeroTestPluginRPCMethodMap = {
     result: AeroTestUISnapshot;
   };
   "screenshot.capture": {
-    params: { format?: "png" | "jpeg"; maxWidth?: number };
-    result: { dataUrl: string; width: number; height: number; capturedAt: number };
+    params: AeroTestScreenshotParams;
+    result: AeroTestScreenshotResult;
   };
   "device.act": {
     params: AeroTestDeviceActionRequest;
     result: AeroTestDeviceActionResult;
   };
   "network.listRecent": {
-    params: { limit?: number };
+    params: AeroTestNetworkListParams;
     result: readonly AeroTestNetworkRecordSummary[];
   };
   "clipboard.writeText": {
@@ -190,6 +219,12 @@ export type AeroTestPluginRPCMethodMap = {
 
 export type AeroTestPluginRPCMethod = keyof AeroTestPluginRPCMethodMap;
 
+export interface AeroTestLocaleChangedMessage {
+  readonly channel: "aerotest-plugin-v1";
+  readonly type: "aerotest:plugin:locale-changed";
+  readonly payload: AeroTestLocaleChangedPayload;
+}
+
 /** Messages dispatched from AeroTest Studio Host -> Sandboxed Plugin `iframe`. */
 export type AeroTestHostToPluginMessage =
   | {
@@ -202,6 +237,7 @@ export type AeroTestHostToPluginMessage =
       readonly type: "aerotest:plugin:theme-changed";
       readonly payload: { readonly theme: AeroTestThemeMode };
     }
+  | AeroTestLocaleChangedMessage
   | {
       readonly channel: "aerotest-plugin-v1";
       readonly type: "aerotest:plugin:device-changed";
@@ -244,6 +280,18 @@ export type AeroTestPluginToHostMessage =
       readonly payload: { readonly bounds: AeroTestBoundsRect | null };
     };
 
+/** Options passed to `createAeroTestPluginClient`. */
+export interface AeroTestPluginClientOptions {
+  /** Target parent origin for `postMessage`. Defaults to `"*"` for sandboxed `srcDoc` iframes. */
+  readonly targetOrigin?: string;
+  /** Default RPC timeout in milliseconds. Defaults to `15000`. */
+  readonly rpcTimeoutMs?: number;
+  /** Optional timeout in milliseconds for `ready()` handshake. `0` or omitted disables timeout. */
+  readonly readyTimeoutMs?: number;
+  /** Optional custom window reference (useful in unit tests). */
+  readonly windowRef?: Window;
+}
+
 /**
  * Convenience client SDK interface injected or instantiated inside 3rd-pane plugins.
  */
@@ -255,12 +303,21 @@ export interface AeroTestPluginSDK {
   ): Promise<AeroTestPluginRPCMethodMap[M]["result"]>;
   getActiveDevice(): Promise<AeroTestDeviceContext | null>;
   captureUITree(options?: { includeInvisible?: boolean }): Promise<AeroTestUISnapshot>;
+  captureScreenshot(
+    deviceSerial?: string | AeroTestScreenshotParams
+  ): Promise<AeroTestScreenshotResult>;
   performAction(action: AeroTestDeviceActionRequest): Promise<AeroTestDeviceActionResult>;
+  listRecentNetwork(
+    params?: AeroTestNetworkListParams
+  ): Promise<readonly AeroTestNetworkRecordSummary[]>;
   highlightBounds(bounds: AeroTestBoundsRect | null): void;
   copyText(text: string): Promise<boolean>;
   getStorage<T = unknown>(key: string): Promise<T | null>;
   setStorage(key: string, value: unknown): Promise<void>;
   onThemeChanged(handler: (theme: AeroTestThemeMode) => void): () => void;
+  onLocaleChanged(
+    listener: (payload: AeroTestLocaleChangedPayload) => void
+  ): () => void;
   onDeviceChanged(
     handler: (device: AeroTestDeviceContext | null) => void
   ): () => void;

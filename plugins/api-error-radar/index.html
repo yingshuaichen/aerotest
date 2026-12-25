@@ -13,12 +13,12 @@
       --border-strong: #D4D4D8;
       --text-primary: #18181B;
       --text-secondary: #52525B;
-      --text-muted: #71717A;
+      --text-muted: #52525B;
       --action-ink: #18181B;
       --action-ink-text: #FFFFFF;
       --brand-primary: #2563EB;
-      --status-ok: #16A34A;
-      --status-warn: #D97706;
+      --status-ok: #15803D;
+      --status-warn: #B45309;
       --status-danger: #DC2626;
       color-scheme: light;
     }
@@ -57,6 +57,15 @@
       padding: 12px;
     }
 
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 1px;
+    }
+
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
@@ -76,6 +85,12 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .title-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .icon-box {
@@ -102,6 +117,10 @@
     .subtitle {
       font-size: 11px;
       color: var(--text-muted);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toolbar {
@@ -133,6 +152,10 @@
       font-size: 11px;
     }
 
+    .threshold-box:focus-within {
+      border-color: var(--brand-primary);
+    }
+
     .threshold-box input {
       width: 54px;
       border: none;
@@ -140,7 +163,6 @@
       color: var(--text-primary);
       font-size: 11px;
       font-weight: 600;
-      outline: none;
       text-align: right;
     }
 
@@ -156,10 +178,11 @@
       background: var(--bg-surface);
       color: var(--text-primary);
       padding: 0 8px;
-      outline: none;
     }
 
     button {
+      white-space: nowrap;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -171,9 +194,14 @@
       transition: border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       border-color: var(--border-strong);
       color: var(--text-primary);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     button.primary {
@@ -182,7 +210,8 @@
       border-color: transparent;
     }
 
-    button.primary:hover {
+    button.primary:hover:not(:disabled) {
+      color: var(--action-ink-text);
       opacity: 0.9;
     }
 
@@ -204,6 +233,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 8px 10px;
+      min-width: 0;
     }
 
     .metric-label {
@@ -215,6 +245,21 @@
       margin-top: 2px;
       font-size: 15px;
       font-weight: 600;
+    }
+
+    .status-bar {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .status-bar.error {
+      color: var(--status-danger);
+      border-color: color-mix(in srgb, var(--status-danger) 35%, transparent);
     }
 
     .list {
@@ -241,6 +286,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .req-left {
@@ -264,7 +310,8 @@
       color: var(--text-secondary);
     }
 
-    .badge.danger {
+    .badge.danger,
+    .badge.err {
       color: var(--status-danger);
       border-color: color-mix(in srgb, var(--status-danger) 35%, transparent);
     }
@@ -333,9 +380,9 @@
           <path d="m13.41 10.59 5.66-5.66" />
         </svg>
       </span>
-      <div>
+      <div class="title-text">
         <h1>接口异常与慢请求雷达</h1>
-        <div id="deviceLabel" class="subtitle mono">等待宿主连接 · 内置离线抓包预览</div>
+        <div id="deviceLabel" class="subtitle mono">正在连接宿主...</div>
       </div>
     </div>
     <button type="button" id="themeBtn" title="切换明暗主题预览">
@@ -350,12 +397,12 @@
     <div class="controls">
       <label class="threshold-box" title="超过该毫秒数的请求将标记为慢请求">
         <span>慢阈值</span>
-        <input id="slowThreshold" class="mono" type="number" min="100" step="100" value="1500" />
+        <input id="slowThreshold" class="mono" type="number" min="100" step="100" value="1500" aria-label="慢请求阈值（毫秒）" />
         <span class="mono">ms</span>
       </label>
       <select id="filterMode" aria-label="接口筛选模式">
         <option value="alerts">异常 + 慢请求</option>
-        <option value="errors">仅 4xx/5xx 异常</option>
+        <option value="errors">仅异常 (ERR/4xx/5xx)</option>
         <option value="slow">仅慢请求</option>
         <option value="all">全部抓包</option>
       </select>
@@ -366,7 +413,7 @@
           <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
           <path d="M16 16h5v5" />
         </svg>
-        <span>刷新抓包</span>
+        <span id="refreshBtnText">刷新抓包</span>
       </button>
     </div>
 
@@ -387,7 +434,7 @@
       <div id="totalCount" class="metric-val mono">0</div>
     </div>
     <div class="metric-card">
-      <div class="metric-label">4xx / 5xx 异常</div>
+      <div class="metric-label">错误 / 4xx / 5xx</div>
       <div id="errorCount" class="metric-val mono" style="color: var(--status-danger)">0</div>
     </div>
     <div class="metric-card">
@@ -396,15 +443,54 @@
     </div>
   </section>
 
+  <div id="statusBar" class="status-bar" role="status" aria-live="polite">等待加载抓包数据...</div>
+
   <main id="requestList" class="list" aria-label="接口请求监控列表"></main>
 
   <script>
     (function () {
       const CHANNEL = "aerotest-plugin-v1";
+      const RPC_TIMEOUT_MS = 10000;
+      const isHosted = window.parent !== window;
+
+      const themeBtnEl = document.getElementById("themeBtn");
+      if (isHosted && themeBtnEl) {
+        themeBtnEl.style.display = "none";
+        themeBtnEl.setAttribute("aria-hidden", "true");
+      }
+
+      const SESSION_NONCE = (function () {
+        try {
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            const buf = new Uint32Array(2);
+            window.crypto.getRandomValues(buf);
+            return buf[0].toString(36) + buf[1].toString(36);
+          }
+        } catch (_e) {}
+        return Math.random().toString(36).slice(2) + Date.now().toString(36);
+      })();
+
       let reqSeq = 0;
       const pending = new Map();
       let hostOrigin = null;
+      let initReceived = false;
+      let isConnected = false;
       let activeDevice = null;
+      let demoTimer = null;
+      let isRefreshing = false;
+
+      function cancelDemoFallback() {
+        if (demoTimer !== null) {
+          clearTimeout(demoTimer);
+          demoTimer = null;
+        }
+      }
+
+      function setStatus(text, isError) {
+        const el = document.getElementById("statusBar");
+        el.textContent = text;
+        el.classList.toggle("error", Boolean(isError));
+      }
 
       function postToHost(payload) {
         if (window.parent === window) return;
@@ -418,11 +504,11 @@
             reject(new Error("standalone-preview"));
             return;
           }
-          const requestId = "req_" + (++reqSeq);
+          const requestId = "req_" + SESSION_NONCE + "_" + (++reqSeq);
           const timer = setTimeout(function () {
             pending.delete(requestId);
             reject(new Error("rpc-timeout"));
-          }, 2500);
+          }, RPC_TIMEOUT_MS);
 
           pending.set(requestId, { resolve: resolve, reject: reject, timer: timer });
           postToHost({
@@ -479,11 +565,34 @@
         }
       ];
 
-      let records = DEMO_REQUESTS.slice();
+      let records = [];
+
+      function escapeMdCell(val) {
+        return String(val == null ? "" : val)
+          .replace(/\r?\n/g, " ")
+          .replace(/\|/g, "\\|")
+          .replace(/`/g, "'");
+      }
 
       function getThresholdMs() {
         const val = parseInt(document.getElementById("slowThreshold").value, 10);
         return Number.isFinite(val) && val > 0 ? val : 1500;
+      }
+
+      function getStatusNum(rec) {
+        if (!rec || rec.status === null || rec.status === undefined || rec.status === "") return 0;
+        const n = Number(rec.status);
+        return Number.isFinite(n) && n >= 0 ? Math.round(n) : 0;
+      }
+
+      function isErrorStatus(statusNum) {
+        return statusNum === 0 || statusNum >= 400;
+      }
+
+      function getDurationMs(rec) {
+        if (!rec || rec.durationMs === null || rec.durationMs === undefined || rec.durationMs === "") return null;
+        const n = Number(rec.durationMs);
+        return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
       }
 
       function parseUrlParts(rawUrl) {
@@ -498,27 +607,39 @@
       function formatClock(ts) {
         if (!ts) return "--:--:--";
         const d = new Date(ts);
+        if (Number.isNaN(d.getTime())) return "--:--:--";
         const pad = function (n) { return String(n).padStart(2, "0"); };
         return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
       }
 
-      function buildCurl(rec) {
-        const escapedUrl = String(rec.url || "").replace(/'/g, "'\\''");
-        return "curl -i -X " + String(rec.method || "GET").toUpperCase() + " '" + escapedUrl + "'";
+      function buildCurlCommand(rec) {
+        const rawMethod = String((rec && rec.method) || "GET").toUpperCase().trim();
+        const safeMethod = /^[A-Z]{2,16}$/.test(rawMethod) ? rawMethod : "GET";
+        const cleanUrl = String((rec && rec.url) || "").replace(/[\r\n\0]/g, "").trim();
+        if (!/^https?:\/\//i.test(cleanUrl)) return null;
+        const escapedUrl = cleanUrl.replace(/'/g, "'\\''");
+        return "curl -g -i -X " + safeMethod + " '" + escapedUrl + "'";
+      }
+
+      function formatDeviceInfo(dev) {
+        if (!dev) return isConnected ? "未选中在线真机" : "Offline Preview";
+        const name = [dev.brand, dev.model].filter(Boolean).join(" ") || dev.alias || dev.serial || "Unknown";
+        const osPart = [dev.platform, dev.osVersion].filter(Boolean).join(" ");
+        return osPart ? name + " (" + osPart + ")" : name;
       }
 
       function buildMarkdownSummary(threshold) {
         const flagged = records.filter(function (r) {
-          return r.status >= 400 || r.durationMs >= threshold;
+          const st = getStatusNum(r);
+          const dur = getDurationMs(r);
+          return isErrorStatus(st) || (dur !== null && dur >= threshold);
         });
-        const deviceInfo = activeDevice
-          ? (activeDevice.brand + " " + activeDevice.model + " (" + activeDevice.platform + " " + activeDevice.osVersion + ")")
-          : "Offline Preview";
+        const deviceInfo = formatDeviceInfo(activeDevice);
 
         const lines = [
           "# 接口异常与慢请求汇总报告",
           "",
-          "- 设备信息: `" + deviceInfo + "`",
+          "- 设备信息: `" + escapeMdCell(deviceInfo) + "`",
           "- 慢请求阈值: `" + threshold + "ms`",
           "- 异常/慢请求数: `" + flagged.length + " / " + records.length + "`",
           "",
@@ -527,9 +648,16 @@
         ];
         flagged.forEach(function (r) {
           const parts = parseUrlParts(r.url);
+          const st = getStatusNum(r);
+          const dur = getDurationMs(r);
+          const stLabel = st === 0 ? "ERR" : String(st);
+          const durLabel = dur === null ? "--" : (dur + "ms");
           lines.push(
-            "| `" + r.method + "` | `" + r.status + "` | `" + r.durationMs + "ms` | `" +
-            parts.path + "` | " + formatClock(r.timestamp) + " |"
+            "| `" + escapeMdCell(String(r.method || "GET").toUpperCase()) +
+            "` | `" + escapeMdCell(stLabel) +
+            "` | `" + escapeMdCell(durLabel) +
+            "` | `" + escapeMdCell(parts.path) +
+            "` | " + escapeMdCell(formatClock(r.timestamp)) + " |"
           );
         });
         return lines.join("\n");
@@ -539,16 +667,20 @@
         const threshold = getThresholdMs();
         const mode = document.getElementById("filterMode").value;
 
-        const errRecords = records.filter(function (r) { return r.status >= 400; });
-        const slowRecords = records.filter(function (r) { return r.durationMs >= threshold; });
+        const errRecords = records.filter(function (r) { return isErrorStatus(getStatusNum(r)); });
+        const slowRecords = records.filter(function (r) {
+          const dur = getDurationMs(r);
+          return dur !== null && dur >= threshold;
+        });
 
         document.getElementById("totalCount").textContent = String(records.length);
         document.getElementById("errorCount").textContent = String(errRecords.length);
         document.getElementById("slowCount").textContent = String(slowRecords.length);
 
         const filtered = records.filter(function (r) {
-          const isErr = r.status >= 400;
-          const isSlow = r.durationMs >= threshold;
+          const isErr = isErrorStatus(getStatusNum(r));
+          const dur = getDurationMs(r);
+          const isSlow = dur !== null && dur >= threshold;
           if (mode === "errors") return isErr;
           if (mode === "slow") return isSlow;
           if (mode === "alerts") return isErr || isSlow;
@@ -556,20 +688,25 @@
         });
 
         const listEl = document.getElementById("requestList");
-        listEl.innerHTML = "";
+        listEl.textContent = "";
 
         if (filtered.length === 0) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
-          empty.textContent = "当前筛选条件下未命中异常或慢请求。";
+          empty.textContent = records.length === 0
+            ? "当前尚未捕获到接口抓包记录。"
+            : "当前筛选条件下未命中异常或慢请求。";
           listEl.appendChild(empty);
           return;
         }
 
         filtered.forEach(function (rec) {
-          const isErr = rec.status >= 400;
-          const isSlow = rec.durationMs >= threshold;
+          const statusNum = getStatusNum(rec);
+          const isErr = isErrorStatus(statusNum);
+          const dur = getDurationMs(rec);
+          const isSlow = dur !== null && dur >= threshold;
           const parts = parseUrlParts(rec.url);
+          const curlCmd = buildCurlCommand(rec);
 
           const card = document.createElement("div");
           card.className = "req-card";
@@ -585,12 +722,18 @@
           methodBadge.textContent = String(rec.method || "GET").toUpperCase();
 
           const statusBadge = document.createElement("span");
-          statusBadge.className = "badge mono " + (isErr ? "danger" : "ok");
-          statusBadge.textContent = String(rec.status || 0);
+          if (statusNum === 0) {
+            statusBadge.className = "badge mono err";
+            statusBadge.textContent = "ERR";
+            statusBadge.title = "网络连接失败 / 超时 / TLS 异常 (status=0)";
+          } else {
+            statusBadge.className = "badge mono " + (isErr ? "danger" : "ok");
+            statusBadge.textContent = String(statusNum);
+          }
 
           const durBadge = document.createElement("span");
-          durBadge.className = "badge mono " + (isSlow ? "warn" : "");
-          durBadge.textContent = rec.durationMs + "ms" + (isSlow ? " · 慢" : "");
+          durBadge.className = "badge mono" + (isSlow ? " warn" : "");
+          durBadge.textContent = dur === null ? "--" : (dur + "ms" + (isSlow ? " · 慢" : ""));
 
           left.appendChild(methodBadge);
           left.appendChild(statusBadge);
@@ -600,9 +743,22 @@
           curlBtn.type = "button";
           curlBtn.className = "sm";
           curlBtn.textContent = "复制 cURL";
+          if (!curlCmd) {
+            curlBtn.disabled = true;
+            curlBtn.title = "仅支持复制合法的 http(s):// 请求";
+          }
           curlBtn.addEventListener("click", function () {
-            copyTextSafe(buildCurl(rec)).then(function (ok) {
-              if (!ok) return;
+            if (!curlCmd) {
+              setStatus("无效 HTTP(S) URL，已阻止生成 cURL", true);
+              return;
+            }
+            copyTextSafe(curlCmd).then(function (ok) {
+              if (!ok) {
+                curlBtn.textContent = "复制失败";
+                setStatus("复制失败：无法写入剪贴板", true);
+                setTimeout(function () { curlBtn.textContent = "复制 cURL"; }, 1600);
+                return;
+              }
               curlBtn.textContent = "已复制";
               setTimeout(function () {
                 curlBtn.textContent = "复制 cURL";
@@ -628,48 +784,95 @@
         });
       }
 
-      function refreshTraffic() {
-        callHostRpc("network.listRecent", { limit: 100 })
-          .then(function (list) {
-            if (Array.isArray(list)) {
-              records = list.slice().sort(function (a, b) {
-                return (b.timestamp || 0) - (a.timestamp || 0);
-              });
-            }
-            render();
-          })
-          .catch(function () {
-            render();
-          });
+      function setRefreshLoading(loading) {
+        isRefreshing = loading;
+        const btn = document.getElementById("refreshBtn");
+        const txt = document.getElementById("refreshBtnText");
+        btn.disabled = loading;
+        txt.textContent = loading ? "刷新中..." : "刷新抓包";
+      }
+
+      async function refreshTraffic() {
+        if (isRefreshing) return;
+        if (!isConnected) {
+          records = DEMO_REQUESTS.slice();
+          setStatus("离线预览模式：显示内置演示抓包（" + records.length + " 条）", false);
+          render();
+          return;
+        }
+
+        setRefreshLoading(true);
+        setStatus("正在拉取当前真机最近接口抓包...", false);
+        try {
+          const list = await callHostRpc("network.listRecent", { limit: 100 });
+          if (Array.isArray(list)) {
+            records = list.slice().sort(function (a, b) {
+              return (Number(b && b.timestamp) || 0) - (Number(a && a.timestamp) || 0);
+            });
+            setStatus("抓包已刷新：共 " + records.length + " 条记录", false);
+          } else {
+            records = [];
+            setStatus("宿主未返回有效抓包列表", true);
+          }
+        } catch (err) {
+          setStatus("刷新抓包失败：" + ((err && err.message) || "RPC 请求异常"), true);
+        } finally {
+          setRefreshLoading(false);
+          render();
+        }
+      }
+
+      function formatDeviceLabel(dev) {
+        return (dev.alias || [dev.brand, dev.model].filter(Boolean).join(" ") || dev.serial) +
+          " (" + dev.platform + ")";
       }
 
       window.addEventListener("message", function (event) {
         if (event.source !== window.parent) return;
-        if (hostOrigin && event.origin !== hostOrigin) return;
-
         const msg = event.data;
         if (!msg || msg.channel !== CHANNEL) return;
 
         if (msg.type === "aerotest:plugin:init") {
-          if (!hostOrigin && typeof event.origin === "string" && event.origin && event.origin !== "null") {
-            hostOrigin = event.origin;
+          if (hostOrigin && event.origin !== hostOrigin) return;
+          if (!hostOrigin) {
+            hostOrigin = typeof event.origin === "string" && event.origin ? event.origin : "null";
           }
-          document.documentElement.classList.toggle("dark", msg.payload?.theme === "dark");
-          activeDevice = msg.payload?.activeDevice || null;
+          initReceived = true;
+          isConnected = true;
+          cancelDemoFallback();
+
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
+          activeDevice = (msg.payload && msg.payload.activeDevice) || null;
           if (activeDevice) {
-            document.getElementById("deviceLabel").textContent =
-              (activeDevice.alias || activeDevice.model || activeDevice.serial) +
-              " (" + activeDevice.platform + ")";
+            document.getElementById("deviceLabel").textContent = formatDeviceLabel(activeDevice);
             refreshTraffic();
+          } else {
+            records = [];
+            document.getElementById("deviceLabel").textContent = "已连接宿主 · 等待选中在线真机";
+            setStatus("请先在宿主中选择一台在线真机", false);
+            render();
           }
-        } else if (msg.type === "aerotest:plugin:theme-changed") {
-          document.documentElement.classList.toggle("dark", msg.payload?.theme === "dark");
+          return;
+        }
+
+        if (!initReceived || !hostOrigin) return;
+        if (hostOrigin !== "null" && event.origin !== hostOrigin) return;
+        if (hostOrigin === "null" && event.origin !== "null") return;
+
+        if (msg.type === "aerotest:plugin:theme-changed") {
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
         } else if (msg.type === "aerotest:plugin:device-changed") {
-          activeDevice = msg.payload?.device || null;
-          document.getElementById("deviceLabel").textContent = activeDevice
-            ? (activeDevice.alias || activeDevice.model || activeDevice.serial) +
-              " (" + activeDevice.platform + ")"
-            : "当前未选中在线真机";
+          activeDevice = (msg.payload && msg.payload.device) || null;
+          records = [];
+          if (activeDevice) {
+            document.getElementById("deviceLabel").textContent = formatDeviceLabel(activeDevice);
+            render();
+            refreshTraffic();
+          } else {
+            document.getElementById("deviceLabel").textContent = "当前未选中在线真机";
+            setStatus("当前未选中在线真机", false);
+            render();
+          }
         } else if (msg.type === "aerotest:plugin:rpc-response") {
           const entry = pending.get(msg.requestId);
           if (!entry) return;
@@ -678,7 +881,7 @@
           if (msg.ok) {
             entry.resolve(msg.result);
           } else {
-            entry.reject(new Error(msg.error?.message || "rpc-failed"));
+            entry.reject(new Error((msg.error && msg.error.message) || "rpc-failed"));
           }
         }
       });
@@ -690,16 +893,18 @@
         '<svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 
       async function copyTextSafe(text) {
+        if (isConnected) {
+          try {
+            const res = await callHostRpc("clipboard.writeText", { text: text });
+            if (res && res.copied === true) return true;
+          } catch (_err) {}
+        }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           try {
             await navigator.clipboard.writeText(text);
             return true;
           } catch (_err) {}
         }
-        try {
-          const res = await callHostRpc("clipboard.writeText", { text: text });
-          if (res && res.copied === true) return true;
-        } catch (_err) {}
         if (typeof document.execCommand === "function" && document.body) {
           let ta = null;
           try {
@@ -730,10 +935,17 @@
 
       document.getElementById("copySummaryBtn").addEventListener("click", function () {
         copyTextSafe(buildMarkdownSummary(getThresholdMs())).then(function (copied) {
-          if (!copied) return;
+          if (copyTimer) clearTimeout(copyTimer);
+          if (!copied) {
+            document.getElementById("copyBtnText").textContent = "复制失败";
+            setStatus("复制失败：无法写入剪贴板", true);
+            copyTimer = setTimeout(function () {
+              document.getElementById("copyBtnText").textContent = "复制异常汇总";
+            }, 2000);
+            return;
+          }
           document.getElementById("copyIconWrap").innerHTML = CHECK_SVG;
           document.getElementById("copyBtnText").textContent = "已复制";
-          if (copyTimer) clearTimeout(copyTimer);
           copyTimer = setTimeout(function () {
             document.getElementById("copyIconWrap").innerHTML = COPY_SVG;
             document.getElementById("copyBtnText").textContent = "复制异常汇总";
@@ -747,7 +959,21 @@
         payload: { pluginId: "api-error-radar", sdkVersion: "1.0" }
       });
 
-      render();
+      function initStandaloneDemo() {
+        document.getElementById("deviceLabel").textContent = "等待宿主连接 · 内置离线抓包预览";
+        records = DEMO_REQUESTS.slice();
+        setStatus("离线预览模式：显示内置演示抓包（" + records.length + " 条）", false);
+        render();
+      }
+
+      if (isHosted) {
+        demoTimer = setTimeout(function () {
+          demoTimer = null;
+          if (!initReceived) initStandaloneDemo();
+        }, 150);
+      } else {
+        initStandaloneDemo();
+      }
     })();
   </script>
 </body>

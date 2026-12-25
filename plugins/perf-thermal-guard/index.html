@@ -13,12 +13,12 @@
       --border-strong: #D4D4D8;
       --text-primary: #18181B;
       --text-secondary: #52525B;
-      --text-muted: #71717A;
+      --text-muted: #52525B;
       --action-ink: #18181B;
       --action-ink-text: #FFFFFF;
       --brand-primary: #2563EB;
-      --status-ok: #16A34A;
-      --status-warn: #D97706;
+      --status-ok: #15803D;
+      --status-warn: #B45309;
       --status-danger: #DC2626;
       color-scheme: light;
     }
@@ -57,6 +57,15 @@
       padding: 12px;
     }
 
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 1px;
+    }
+
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
@@ -76,6 +85,12 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .title-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .icon-box {
@@ -102,10 +117,10 @@
     .subtitle {
       font-size: 11px;
       color: var(--text-muted);
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 240px;
     }
 
     .toolbar {
@@ -135,6 +150,8 @@
     }
 
     button {
+      white-space: nowrap;
+      flex-shrink: 0;
       font-weight: 500;
       color: var(--text-secondary);
       display: inline-flex;
@@ -149,6 +166,11 @@
       color: var(--text-primary);
     }
 
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     button.primary {
       background: var(--action-ink);
       color: var(--action-ink-text);
@@ -156,7 +178,23 @@
     }
 
     button.primary:hover:not(:disabled) {
+      color: var(--action-ink-text);
       opacity: 0.9;
+    }
+
+    .status-bar {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .status-bar.error {
+      color: var(--status-danger);
+      border-color: color-mix(in srgb, var(--status-danger) 35%, transparent);
     }
 
     .device-grid {
@@ -290,10 +328,15 @@
       border-color: var(--border-strong);
     }
 
+    .check-item.checked {
+      border-color: color-mix(in srgb, var(--status-ok) 35%, var(--border-subtle));
+    }
+
     .check-item input[type="checkbox"] {
       width: 14px;
       height: 14px;
       margin-top: 2px;
+      padding: 0;
       accent-color: var(--action-ink);
       cursor: pointer;
       flex-shrink: 0;
@@ -309,6 +352,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .check-title {
@@ -343,9 +387,9 @@
           <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
         </svg>
       </span>
-      <div style="min-width: 0;">
+      <div class="title-text">
         <h1>真机状态与长跑兼容性预警台</h1>
-        <div id="deviceLabel" class="subtitle mono">等待宿主连接 · 内置离线演示</div>
+        <div id="deviceLabel" class="subtitle mono">正在连接宿主...</div>
       </div>
     </div>
     <button type="button" id="themeBtn" title="切换明暗主题预览">
@@ -365,7 +409,7 @@
           <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
           <path d="M16 16h5v5" />
         </svg>
-        <span>刷新设备状态</span>
+        <span id="refreshBtnText">刷新设备状态</span>
       </button>
       <button type="button" id="checkAllBtn">全部勾选</button>
     </div>
@@ -380,6 +424,8 @@
       <span id="copyBtnText">复制环境基线 Markdown</span>
     </button>
   </section>
+
+  <div id="statusBar" class="status-bar" role="status" aria-live="polite">核对真机供电、屏幕与系统设置以保障长跑稳定性</div>
 
   <section class="device-grid" aria-label="当前真机环境参数">
     <div class="info-card">
@@ -411,7 +457,7 @@
   </section>
 
   <section class="note-row">
-    <input type="text" id="runNoteInput" placeholder="可选备注：如 24h 压测 / 8 台并发 / Release v2.4.0" />
+    <input type="text" id="runNoteInput" aria-label="批次备注" placeholder="可选备注：如 24h 压测 / 8 台并发 / Release v2.4.0" />
   </section>
 
   <div class="section-title">
@@ -423,10 +469,53 @@
   <script>
     (function () {
       const CHANNEL = "aerotest-plugin-v1";
+      const RPC_TIMEOUT_MS = 10000;
+      const isHosted = window.parent !== window;
+
+      const themeBtnEl = document.getElementById("themeBtn");
+      if (isHosted && themeBtnEl) {
+        themeBtnEl.style.display = "none";
+        themeBtnEl.setAttribute("aria-hidden", "true");
+      }
+
+      const SESSION_NONCE = (function () {
+        try {
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            const buf = new Uint32Array(2);
+            window.crypto.getRandomValues(buf);
+            return buf[0].toString(36) + buf[1].toString(36);
+          }
+        } catch (_e) {}
+        return Math.random().toString(36).slice(2) + Date.now().toString(36);
+      })();
+
       let reqSeq = 0;
       const pending = new Map();
       let hostOrigin = null;
+      let initReceived = false;
       let isConnected = false;
+      let demoTimer = null;
+      let isRefreshing = false;
+
+      function cancelDemoFallback() {
+        if (demoTimer !== null) {
+          clearTimeout(demoTimer);
+          demoTimer = null;
+        }
+      }
+
+      function setStatus(text, isError) {
+        const el = document.getElementById("statusBar");
+        el.textContent = text;
+        el.classList.toggle("error", Boolean(isError));
+      }
+
+      function escapeMdCell(val) {
+        return String(val == null ? "" : val)
+          .replace(/\r?\n/g, " ")
+          .replace(/\|/g, "\\|")
+          .replace(/`/g, "'");
+      }
 
       function postToHost(payload) {
         if (window.parent === window) return;
@@ -440,11 +529,11 @@
             reject(new Error("standalone-preview"));
             return;
           }
-          const requestId = "req_" + (++reqSeq);
+          const requestId = "req_" + SESSION_NONCE + "_" + (++reqSeq);
           const timer = setTimeout(function () {
             pending.delete(requestId);
             reject(new Error("rpc-timeout"));
-          }, 3000);
+          }, RPC_TIMEOUT_MS);
           pending.set(requestId, { resolve: resolve, reject: reject, timer: timer });
           postToHost({
             channel: CHANNEL,
@@ -469,7 +558,7 @@
         readonly: false
       };
 
-      let currentDevice = DEMO_DEVICE;
+      let currentDevice = null;
 
       const CHECK_ITEMS = [
         {
@@ -530,6 +619,8 @@
         }
       ];
 
+      const itemRefs = [];
+
       function classifyRatio(w, h) {
         if (!w || !h) return "未知";
         const r = Math.min(w, h) / Math.max(w, h);
@@ -538,34 +629,32 @@
         return "直板屏";
       }
 
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
       function renderDevice() {
         const d = currentDevice;
+        const modelEl = document.getElementById("devModel");
+        const osEl = document.getElementById("devOs");
+        const screenEl = document.getElementById("devScreen");
+        const stateEl = document.getElementById("devState");
+
         if (!d) {
-          document.getElementById("devModel").textContent = "未选中设备";
-          document.getElementById("devOs").textContent = "-";
-          document.getElementById("devScreen").textContent = "-";
-          document.getElementById("devState").textContent = "OFFLINE";
+          modelEl.textContent = "未选中设备";
+          modelEl.title = "未选中设备";
+          osEl.textContent = "-";
+          screenEl.textContent = "-";
+          stateEl.textContent = isConnected ? "NO DEVICE" : "OFFLINE";
           return;
         }
-        document.getElementById("devModel").textContent =
-          (d.brand ? d.brand + " " : "") + (d.model || d.serial);
-        document.getElementById("devOs").textContent =
-          String(d.platform || "-").toUpperCase() + " " + (d.osVersion || "-");
-        document.getElementById("devScreen").textContent =
+        const modelText = [d.brand, d.model].filter(Boolean).join(" ") || d.alias || d.serial || "-";
+        modelEl.textContent = modelText;
+        modelEl.title = modelText;
+        osEl.textContent = String(d.platform || "-").toUpperCase() + " " + (d.osVersion || "-");
+        screenEl.textContent =
           (d.width && d.height ? d.width + "x" + d.height : "-") + " · " + classifyRatio(d.width, d.height);
-        document.getElementById("devState").textContent =
+        stateEl.textContent =
           (d.state || "UNKNOWN") + (d.readonly ? " · 只读" : " · 可控");
       }
 
-      function renderChecklist() {
+      function updateChecklistSummary() {
         const total = CHECK_ITEMS.length;
         const done = CHECK_ITEMS.filter(function (i) { return i.checked; }).length;
         const pct = Math.round((done / total) * 100);
@@ -573,6 +662,14 @@
         document.getElementById("checkProgress").textContent = done + " / " + total;
         const fill = document.getElementById("progressFill");
         fill.style.width = pct + "%";
+
+        const allChecked = done === total;
+        document.getElementById("checkAllBtn").textContent = allChecked ? "取消全选" : "全部勾选";
+
+        itemRefs.forEach(function (ref) {
+          ref.checkbox.checked = ref.item.checked;
+          ref.label.classList.toggle("checked", Boolean(ref.item.checked));
+        });
 
         const badge = document.getElementById("readinessBadge");
         const unhealthyState = currentDevice && (currentDevice.state === "OFFLINE" || currentDevice.state === "DEGRADED");
@@ -594,64 +691,130 @@
           badge.textContent = "高风险 (" + pct + "%)";
           fill.style.background = "var(--status-danger)";
         }
+      }
 
+      function buildChecklistDom() {
         const listEl = document.getElementById("checklist");
-        listEl.innerHTML = "";
+        listEl.textContent = "";
+        itemRefs.length = 0;
+
         CHECK_ITEMS.forEach(function (item) {
           const label = document.createElement("label");
-          label.className = "check-item";
-          label.innerHTML =
-            '<input type="checkbox" ' + (item.checked ? "checked" : "") + ' />' +
-            '<div class="check-body">' +
-              '<div class="check-head">' +
-                '<span class="check-title">' + escapeHtml(item.title) + '</span>' +
-                '<span class="badge">' + escapeHtml(item.category) + '</span>' +
-              '</div>' +
-              '<div class="check-desc">' + escapeHtml(item.desc) + '</div>' +
-            '</div>';
+          label.className = "check-item" + (item.checked ? " checked" : "");
 
-          label.querySelector("input").addEventListener("change", function (e) {
-            item.checked = e.target.checked;
-            renderChecklist();
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = item.checked;
+          cb.addEventListener("change", function () {
+            item.checked = cb.checked;
+            updateChecklistSummary();
           });
+
+          const body = document.createElement("div");
+          body.className = "check-body";
+
+          const head = document.createElement("div");
+          head.className = "check-head";
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "check-title";
+          titleSpan.textContent = item.title;
+
+          const catBadge = document.createElement("span");
+          catBadge.className = "badge";
+          catBadge.textContent = item.category;
+
+          head.appendChild(titleSpan);
+          head.appendChild(catBadge);
+
+          const descDiv = document.createElement("div");
+          descDiv.className = "check-desc";
+          descDiv.textContent = item.desc;
+
+          body.appendChild(head);
+          body.appendChild(descDiv);
+          label.appendChild(cb);
+          label.appendChild(body);
           listEl.appendChild(label);
+
+          itemRefs.push({ item: item, label: label, checkbox: cb });
         });
+
+        updateChecklistSummary();
+      }
+
+      function setRefreshLoading(loading) {
+        isRefreshing = loading;
+        document.getElementById("refreshBtn").disabled = loading;
+        document.getElementById("refreshBtnText").textContent = loading ? "刷新中..." : "刷新设备状态";
+      }
+
+      function formatDeviceLabel(dev) {
+        return (dev.alias || [dev.brand, dev.model].filter(Boolean).join(" ") || dev.serial) +
+          " (" + dev.platform + ")";
       }
 
       async function refreshDevice() {
+        if (isRefreshing) return;
+        if (!isConnected) {
+          currentDevice = DEMO_DEVICE;
+          renderDevice();
+          updateChecklistSummary();
+          setStatus("离线预览模式：显示内置 Xiaomi 14 演示参数", false);
+          return;
+        }
+
+        setRefreshLoading(true);
+        setStatus("正在刷新当前在线真机状态...", false);
         try {
           const dev = await callHostRpc("device.getActive", {});
-          if (dev) {
-            currentDevice = dev;
-            document.getElementById("deviceLabel").textContent =
-              (dev.alias || dev.model || dev.serial) + " (" + dev.platform + ")";
-          }
-        } catch (_err) {}
-        renderDevice();
-        renderChecklist();
+          currentDevice = dev || null;
+          document.getElementById("deviceLabel").textContent = currentDevice
+            ? formatDeviceLabel(currentDevice)
+            : "当前未选中在线真机";
+          setStatus(
+            currentDevice ? "设备状态已刷新：" + (currentDevice.state || "ONLINE") : "当前未选中在线真机",
+            false
+          );
+        } catch (err) {
+          setStatus("刷新设备状态失败：" + ((err && err.message) || "RPC 请求异常"), true);
+        } finally {
+          setRefreshLoading(false);
+          renderDevice();
+          updateChecklistSummary();
+        }
       }
 
       function buildBaselineMarkdown() {
-        const d = currentDevice || DEMO_DEVICE;
+        const d = currentDevice || (isConnected ? null : DEMO_DEVICE);
         const note = document.getElementById("runNoteInput").value.trim();
         const done = CHECK_ITEMS.filter(function (i) { return i.checked; }).length;
         const lines = [
           "## AeroTest 真机环境基线与长跑兼容检查表",
           "",
           "| 维度 | 基线值 |",
-          "| :--- | :--- |",
-          "| 设备型号 | " + (d.brand || "") + " " + (d.model || d.serial) + " (`" + d.serial + "`) |",
-          "| 平台与系统 | `" + d.platform + "` " + (d.osVersion || "-") + " |",
-          "| 分辨率与形态 | `" + d.width + "x" + d.height + "` (" + classifyRatio(d.width, d.height) + ") |",
-          "| 设备状态 | `" + d.state + "` (" + (d.readonly ? "只读" : "可控") + ") |",
-          "| 长跑就绪度 | " + done + " / " + CHECK_ITEMS.length + " (" + Math.round((done / CHECK_ITEMS.length) * 100) + "%) |"
+          "| :--- | :--- |"
         ];
+        if (d) {
+          const modelName = [d.brand, d.model].filter(Boolean).join(" ") || d.alias || d.serial || "-";
+          const resText = d.width && d.height ? (d.width + "x" + d.height) : "-";
+          lines.push("| 设备型号 | " + escapeMdCell(modelName) + " (`" + escapeMdCell(d.serial || "-") + "`) |");
+          lines.push("| 平台与系统 | `" + escapeMdCell(d.platform || "-") + "` " + escapeMdCell(d.osVersion || "-") + " |");
+          lines.push("| 分辨率与形态 | `" + escapeMdCell(resText) + "` (" + escapeMdCell(classifyRatio(d.width, d.height)) + ") |");
+          lines.push("| 设备状态 | `" + escapeMdCell(d.state || "UNKNOWN") + "` (" + (d.readonly ? "只读" : "可控") + ") |");
+        } else {
+          lines.push("| 设备型号 | 未选中在线真机 |");
+          lines.push("| 平台与系统 | `-` |");
+          lines.push("| 分辨率与形态 | `-` |");
+          lines.push("| 设备状态 | `NO DEVICE` |");
+        }
+        lines.push("| 长跑就绪度 | " + done + " / " + CHECK_ITEMS.length + " (" + Math.round((done / CHECK_ITEMS.length) * 100) + "%) |");
         if (note) {
-          lines.push("| 批次备注 | " + note.replace(/\|/g, "\\|") + " |");
+          lines.push("| 批次备注 | " + escapeMdCell(note) + " |");
         }
         lines.push("", "### 长跑自检项明细");
         CHECK_ITEMS.forEach(function (item) {
-          lines.push("- [" + (item.checked ? "x" : " ") + "] **" + item.title + "**（" + item.category + "）");
+          lines.push("- [" + (item.checked ? "x" : " ") + "] **" + escapeMdCell(item.title) + "**（" + escapeMdCell(item.category) + "）");
         });
         return lines.join("\n");
       }
@@ -661,16 +824,18 @@
       let copyTimer = null;
 
       async function copyTextSafe(text) {
+        if (isConnected) {
+          try {
+            const res = await callHostRpc("clipboard.writeText", { text: text });
+            if (res && res.copied === true) return true;
+          } catch (_err) {}
+        }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           try {
             await navigator.clipboard.writeText(text);
             return true;
           } catch (_err) {}
         }
-        try {
-          const res = await callHostRpc("clipboard.writeText", { text: text });
-          if (res && res.copied === true) return true;
-        } catch (_err) {}
         if (typeof document.execCommand === "function" && document.body) {
           let ta = null;
           try {
@@ -694,31 +859,41 @@
 
       window.addEventListener("message", function (event) {
         if (event.source !== window.parent) return;
-        if (hostOrigin && event.origin !== hostOrigin) return;
         const msg = event.data;
         if (!msg || msg.channel !== CHANNEL) return;
 
         if (msg.type === "aerotest:plugin:init") {
-          isConnected = true;
-          if (!hostOrigin && typeof event.origin === "string" && event.origin && event.origin !== "null") {
-            hostOrigin = event.origin;
+          if (hostOrigin && event.origin !== hostOrigin) return;
+          if (!hostOrigin) {
+            hostOrigin = typeof event.origin === "string" && event.origin ? event.origin : "null";
           }
-          document.documentElement.classList.toggle("dark", msg.payload && msg.payload.theme === "dark");
+          initReceived = true;
+          isConnected = true;
+          cancelDemoFallback();
+
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
           currentDevice = (msg.payload && msg.payload.activeDevice) || null;
           document.getElementById("deviceLabel").textContent = currentDevice
-            ? (currentDevice.alias || currentDevice.model || currentDevice.serial) + " (" + currentDevice.platform + ")"
+            ? formatDeviceLabel(currentDevice)
             : "已连接宿主 · 等待选中在线真机";
           renderDevice();
-          renderChecklist();
-        } else if (msg.type === "aerotest:plugin:theme-changed") {
-          document.documentElement.classList.toggle("dark", msg.payload && msg.payload.theme === "dark");
+          updateChecklistSummary();
+          return;
+        }
+
+        if (!initReceived || !hostOrigin) return;
+        if (hostOrigin !== "null" && event.origin !== hostOrigin) return;
+        if (hostOrigin === "null" && event.origin !== "null") return;
+
+        if (msg.type === "aerotest:plugin:theme-changed") {
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
         } else if (msg.type === "aerotest:plugin:device-changed") {
           currentDevice = (msg.payload && msg.payload.device) || null;
           document.getElementById("deviceLabel").textContent = currentDevice
-            ? (currentDevice.alias || currentDevice.model || currentDevice.serial) + " (" + currentDevice.platform + ")"
+            ? formatDeviceLabel(currentDevice)
             : "当前未选中在线真机";
           renderDevice();
-          renderChecklist();
+          updateChecklistSummary();
         } else if (msg.type === "aerotest:plugin:rpc-response") {
           const entry = pending.get(msg.requestId);
           if (!entry) return;
@@ -733,18 +908,24 @@
       document.getElementById("checkAllBtn").addEventListener("click", function () {
         const allChecked = CHECK_ITEMS.every(function (i) { return i.checked; });
         CHECK_ITEMS.forEach(function (i) { i.checked = !allChecked; });
-        document.getElementById("checkAllBtn").textContent = allChecked ? "全部勾选" : "取消全选";
-        renderChecklist();
+        updateChecklistSummary();
       });
       document.getElementById("themeBtn").addEventListener("click", function () {
         document.documentElement.classList.toggle("dark");
       });
       document.getElementById("copyBtn").addEventListener("click", function () {
         copyTextSafe(buildBaselineMarkdown()).then(function (ok) {
-          if (!ok) return;
+          if (copyTimer) clearTimeout(copyTimer);
+          if (!ok) {
+            document.getElementById("copyBtnText").textContent = "复制失败";
+            setStatus("复制失败：无法写入剪贴板", true);
+            copyTimer = setTimeout(function () {
+              document.getElementById("copyBtnText").textContent = "复制环境基线 Markdown";
+            }, 2000);
+            return;
+          }
           document.getElementById("copyIconWrap").innerHTML = CHECK_SVG;
           document.getElementById("copyBtnText").textContent = "已复制";
-          if (copyTimer) clearTimeout(copyTimer);
           copyTimer = setTimeout(function () {
             document.getElementById("copyIconWrap").innerHTML = COPY_SVG;
             document.getElementById("copyBtnText").textContent = "复制环境基线 Markdown";
@@ -758,8 +939,23 @@
         payload: { pluginId: "perf-thermal-guard", sdkVersion: "1.0" }
       });
 
-      renderDevice();
-      renderChecklist();
+      buildChecklistDom();
+
+      function initStandaloneDemo() {
+        document.getElementById("deviceLabel").textContent = "等待宿主连接 · 内置离线演示";
+        currentDevice = DEMO_DEVICE;
+        renderDevice();
+        updateChecklistSummary();
+      }
+
+      if (isHosted) {
+        demoTimer = setTimeout(function () {
+          demoTimer = null;
+          if (!initReceived) initStandaloneDemo();
+        }, 150);
+      } else {
+        initStandaloneDemo();
+      }
     })();
   </script>
 </body>

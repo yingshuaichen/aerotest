@@ -13,12 +13,12 @@
       --border-strong: #D4D4D8;
       --text-primary: #18181B;
       --text-secondary: #52525B;
-      --text-muted: #71717A;
+      --text-muted: #52525B;
       --action-ink: #18181B;
       --action-ink-text: #FFFFFF;
       --brand-primary: #2563EB;
-      --status-ok: #16A34A;
-      --status-warn: #D97706;
+      --status-ok: #15803D;
+      --status-warn: #B45309;
       --status-danger: #DC2626;
       color-scheme: light;
     }
@@ -57,6 +57,15 @@
       padding: 12px;
     }
 
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 1px;
+    }
+
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
@@ -76,6 +85,12 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .title-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .icon-box {
@@ -102,10 +117,10 @@
     .subtitle {
       font-size: 11px;
       color: var(--text-muted);
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 240px;
     }
 
     .toolbar {
@@ -137,7 +152,13 @@
       transition: border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
     }
 
+    select {
+      color: var(--text-primary);
+    }
+
     button {
+      white-space: nowrap;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -160,6 +181,7 @@
     }
 
     button.primary:hover:not(:disabled) {
+      color: var(--action-ink-text);
       opacity: 0.9;
     }
 
@@ -192,6 +214,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -267,6 +290,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-error {
+      color: var(--status-danger);
     }
 
     .section-title {
@@ -275,6 +303,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
@@ -319,12 +348,6 @@
       font-weight: 600;
       color: var(--text-primary);
       word-break: break-all;
-    }
-
-    .card-desc {
-      margin-top: 3px;
-      font-size: 11px;
-      color: var(--text-secondary);
     }
 
     .card-meta {
@@ -394,9 +417,9 @@
           <path d="M12 16h.01" />
         </svg>
       </span>
-      <div style="min-width: 0;">
+      <div class="title-text">
         <h1>国产 ROM 兼容自检与一键修复台</h1>
-        <div id="deviceLabel" class="subtitle mono">等待宿主连接 · 内置离线快照预览</div>
+        <div id="deviceLabel" class="subtitle mono">正在连接宿主...</div>
       </div>
     </div>
     <button type="button" id="themeBtn" title="切换明暗主题预览">
@@ -415,6 +438,7 @@
         <option value="honor">荣耀 MagicOS</option>
         <option value="oppo">OPPO ColorOS</option>
         <option value="vivo">vivo OriginOS</option>
+        <option value="generic">通用 Android (AOSP / Pixel / Samsung)</option>
         <option value="harmonyos">HarmonyOS NEXT</option>
         <option value="ios">iOS 17–26</option>
       </select>
@@ -425,13 +449,13 @@
           <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
           <path d="M16 16h5v5" />
         </svg>
-        <span>扫描阻塞</span>
+        <span id="scanBtnText">扫描阻塞</span>
       </button>
       <button type="button" class="primary" id="fixAllBtn">
         <svg viewBox="0 0 24 24">
           <path d="M20 6 9 17l-5-5" />
         </svg>
-        <span>一键放行</span>
+        <span id="fixAllBtnText">一键放行</span>
       </button>
     </div>
 
@@ -466,14 +490,14 @@
     </div>
   </section>
 
-  <div class="status-bar">
+  <div class="status-bar" role="status" aria-live="polite">
     <span id="statusText">就绪：点击「扫描阻塞」检测当前真机 ROM 拦截弹窗</span>
     <span id="hitStat" class="mono" style="color: var(--text-muted)">命中 0 / 已修复 0</span>
   </div>
 
   <div class="section-title">
     <span>实时 UI 树命中的 ROM 阻塞弹窗</span>
-    <span id="pkgHint" class="mono" style="font-weight: 400; color: var(--text-muted)">-</span>
+    <span id="pkgHint" class="mono" style="font-weight: 400; color: var(--text-muted); max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">-</span>
   </div>
   <main id="hitList" class="list" aria-label="命中阻塞列表"></main>
 
@@ -486,11 +510,50 @@
   <script>
     (function () {
       const CHANNEL = "aerotest-plugin-v1";
+      const RPC_TIMEOUT_MS = 10000;
+      const ALLOWED_LEVELS = { danger: true, warn: true, info: true, ok: true };
+      const isHosted = window.parent !== window;
+
+      const themeBtnEl = document.getElementById("themeBtn");
+      if (isHosted && themeBtnEl) {
+        themeBtnEl.style.display = "none";
+        themeBtnEl.setAttribute("aria-hidden", "true");
+      }
+
+      const SESSION_NONCE = (function () {
+        try {
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            const buf = new Uint32Array(2);
+            window.crypto.getRandomValues(buf);
+            return buf[0].toString(36) + buf[1].toString(36);
+          }
+        } catch (_e) {}
+        return Math.random().toString(36).slice(2) + Date.now().toString(36);
+      })();
+
       let reqSeq = 0;
       const pending = new Map();
       let hostOrigin = null;
+      let initReceived = false;
       let isConnected = false;
       let activeDevice = null;
+      let demoTimer = null;
+      let isActionInFlight = false;
+      let isScanning = false;
+
+      function cancelDemoFallback() {
+        if (demoTimer !== null) {
+          clearTimeout(demoTimer);
+          demoTimer = null;
+        }
+      }
+
+      function escapeMdCell(val) {
+        return String(val == null ? "" : val)
+          .replace(/\r?\n/g, " ")
+          .replace(/\|/g, "\\|")
+          .replace(/`/g, "'");
+      }
 
       function postToHost(payload) {
         if (window.parent === window) return;
@@ -504,11 +567,11 @@
             reject(new Error("standalone-preview"));
             return;
           }
-          const requestId = "req_" + (++reqSeq);
+          const requestId = "req_" + SESSION_NONCE + "_" + (++reqSeq);
           const timer = setTimeout(function () {
             pending.delete(requestId);
             reject(new Error("rpc-timeout"));
-          }, 3000);
+          }, RPC_TIMEOUT_MS);
           pending.set(requestId, { resolve: resolve, reject: reject, timer: timer });
           postToHost({
             channel: CHANNEL,
@@ -721,6 +784,48 @@
             }
           ]
         },
+        generic: {
+          id: "generic",
+          name: "通用 Android (AOSP / Pixel / Samsung)",
+          brands: [],
+          platform: "android",
+          castParam: "maxSize=1080 · 4Mbps · H.264 · 标准 ADB 通道",
+          riskParam: "标准系统权限弹窗 / Play Protect 侧载提示",
+          rules: [
+            {
+              id: "aosp-install",
+              label: "Android 安装确认弹窗",
+              level: "danger",
+              texts: [/^继续安装$/, /^仍要安装$/, /^install anyway$/i, /^install$/i, /^继续$/],
+              ids: [/packageinstaller.*button1/i, /install_confirm/i],
+              pkg: /packageinstaller|vending/i
+            },
+            {
+              id: "aosp-perm",
+              label: "Android 运行时权限弹窗",
+              level: "warn",
+              texts: [/^仅在使用中允许$/, /^仅本次允许$/, /^始终允许$/, /^while using the app$/i, /^only this time$/i, /^allow$/i],
+              ids: [/permission_allow/i]
+            }
+          ],
+          pitfalls: [
+            {
+              title: "开启「不锁定屏幕 (Stay Awake)」",
+              level: "danger",
+              fix: "开发者选项 -> 开启「USB 调试」与「充电时不锁定屏幕」，防止长跑中途息屏导致 UI 树采集失败。"
+            },
+            {
+              title: "关闭 Play Protect / 未知来源安装拦截",
+              level: "warn",
+              fix: "如侧载测试包触发安全验证提示，可在 Google Play 设置关闭应用扫描或预先授予 ADB 安装权限。"
+            },
+            {
+              title: "关闭电池优化避免后台保活受限",
+              level: "info",
+              fix: "在应用电池设置中将被测 App 与测试代理设为「不受限制」。"
+            }
+          ]
+        },
         harmonyos: {
           id: "harmonyos",
           name: "HarmonyOS NEXT",
@@ -865,33 +970,47 @@
       };
 
       let currentProfileId = "xiaomi";
-      let autoMatched = false;
-      let currentSnapshot = DEMO_SNAPSHOTS.xiaomi;
+      let matchState = "demo"; // "demo" | "auto" | "generic" | "manual"
+      let currentSnapshot = null;
       let currentHits = [];
       let fixedTotal = 0;
 
-      function detectProfileId(device) {
-        if (!device) return "xiaomi";
+      function normalizeBounds(raw) {
+        if (!raw || typeof raw !== "object") return { x: 0, y: 0, width: 0, height: 0 };
+        const x = Number(raw.x);
+        const y = Number(raw.y);
+        const w = Number(raw.width);
+        const h = Number(raw.height);
+        return {
+          x: Number.isFinite(x) ? Math.round(x) : 0,
+          y: Number.isFinite(y) ? Math.round(y) : 0,
+          width: Number.isFinite(w) ? Math.round(w) : 0,
+          height: Number.isFinite(h) ? Math.round(h) : 0
+        };
+      }
+
+      function detectProfile(device) {
+        if (!device) return { id: "generic", matched: false };
         const platform = String(device.platform || "").toLowerCase();
-        if (platform === "ios") return "ios";
-        if (platform === "harmonyos") return "harmonyos";
+        if (platform === "ios") return { id: "ios", matched: true };
+        if (platform === "harmonyos") return { id: "harmonyos", matched: true };
         const brand = String(device.brand || "").toLowerCase();
         const model = String(device.model || "").toLowerCase();
         const combined = brand + " " + model;
         const keys = Object.keys(ROM_PROFILES);
         for (let i = 0; i < keys.length; i++) {
           const p = ROM_PROFILES[keys[i]];
-          if (p.brands.some(function (b) { return combined.indexOf(b) !== -1; })) {
-            return p.id;
+          if (p.brands.length > 0 && p.brands.some(function (b) { return combined.indexOf(b) !== -1; })) {
+            return { id: p.id, matched: true };
           }
         }
-        return "xiaomi";
+        return { id: "generic", matched: false };
       }
 
       function flattenNodes(root) {
         const out = [];
         function walk(node) {
-          if (!node) return;
+          if (!node || typeof node !== "object") return;
           out.push(node);
           if (Array.isArray(node.children)) {
             for (let i = 0; i < node.children.length; i++) walk(node.children[i]);
@@ -902,32 +1021,34 @@
       }
 
       function analyzeSnapshot(snapshot, profile) {
-        if (!snapshot || !snapshot.root) return [];
+        if (!snapshot || !snapshot.root || !profile) return [];
         const nodes = flattenNodes(snapshot.root);
-        const activePkg = String(snapshot.activePackage || "");
+        const activePkg = String(snapshot.activePackage || "").trim();
         const hits = [];
 
         for (let i = 0; i < nodes.length; i++) {
           const node = nodes[i];
-          if (!node.visible || !node.enabled || !node.clickable) continue;
+          if (node.visible === false || node.enabled === false || !node.clickable) continue;
           const label = String(node.text || node.contentDesc || node.accessibilityId || "").trim();
-          const resId = String(node.resourceId || node.accessibilityId || "");
-          const pkg = String(node.packageName || activePkg);
+          const resId = String(node.resourceId || node.accessibilityId || "").trim();
+          const pkg = String(node.packageName || activePkg || "").trim();
 
           for (let r = 0; r < profile.rules.length; r++) {
             const rule = profile.rules[r];
-            const textMatch = label && rule.texts.some(function (re) { return re.test(label); });
-            const idMatch = resId && rule.ids.some(function (re) { return re.test(resId); });
-            const pkgOk = !rule.pkg || rule.pkg.test(pkg) || textMatch;
+            const textMatch = Boolean(label && rule.texts.some(function (re) { return re.test(label); }));
+            const idMatch = Boolean(resId && rule.ids.some(function (re) { return re.test(resId); }));
+            // When rule.pkg is specified and pkg is known, strictly require rule.pkg.test(pkg)
+            // so ordinary app buttons are never false-positive tapped.
+            const pkgOk = !rule.pkg || (pkg ? rule.pkg.test(pkg) : textMatch);
             if ((textMatch || idMatch) && pkgOk) {
               hits.push({
-                refId: node.refId,
-                label: label || resId || node.className,
+                refId: String(node.refId || ("#E" + i)),
+                label: label || resId || String(node.className || "node"),
                 ruleLabel: rule.label,
-                level: rule.level,
+                level: ALLOWED_LEVELS[rule.level] ? rule.level : "warn",
                 resourceId: resId,
                 packageName: pkg,
-                bounds: node.bounds,
+                bounds: normalizeBounds(node.bounds),
                 fixed: false
               });
               break;
@@ -937,20 +1058,14 @@
         return hits;
       }
 
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function setStatus(text) {
-        document.getElementById("statusText").textContent = text;
+      function setStatus(text, isError) {
+        const el = document.getElementById("statusText");
+        el.textContent = text;
+        el.classList.toggle("status-error", Boolean(isError));
       }
 
       function renderProfile() {
-        const profile = ROM_PROFILES[currentProfileId] || ROM_PROFILES.xiaomi;
+        const profile = ROM_PROFILES[currentProfileId] || ROM_PROFILES.generic;
         document.getElementById("profileSelect").value = profile.id;
         document.getElementById("profileName").textContent = profile.name;
         document.getElementById("castParam").textContent = profile.castParam;
@@ -958,10 +1073,22 @@
 
         const matchBadge = document.getElementById("matchBadge");
         if (isConnected && activeDevice) {
-          matchBadge.className = "badge ok";
-          matchBadge.textContent = autoMatched ? "已自动匹配真机" : "已手动切换档案";
+          if (matchState === "auto") {
+            matchBadge.className = "badge ok";
+            matchBadge.textContent = "已自动匹配真机";
+          } else if (matchState === "generic") {
+            matchBadge.className = "badge info";
+            matchBadge.textContent = "通用 Android 档案";
+          } else {
+            matchBadge.className = "badge warn";
+            matchBadge.textContent = "已手动切换档案";
+          }
           document.getElementById("osBadge").textContent =
-            activeDevice.platform.toUpperCase() + " " + (activeDevice.osVersion || "");
+            String(activeDevice.platform || "").toUpperCase() + (activeDevice.osVersion ? " " + activeDevice.osVersion : "");
+        } else if (isConnected) {
+          matchBadge.className = "badge info";
+          matchBadge.textContent = "等待真机";
+          document.getElementById("osBadge").textContent = profile.platform.toUpperCase();
         } else {
           matchBadge.className = "badge info";
           matchBadge.textContent = "离线演示";
@@ -969,95 +1096,168 @@
         }
 
         const pitfallList = document.getElementById("pitfallList");
+        pitfallList.textContent = "";
         document.getElementById("pitfallCount").textContent = profile.pitfalls.length + " 项";
-        pitfallList.innerHTML = profile.pitfalls
-          .map(function (item) {
-            const levelText = item.level === "danger" ? "必做" : item.level === "warn" ? "高频" : "建议";
-            return (
-              '<article class="pitfall-item">' +
-                '<div class="pitfall-head">' +
-                  '<span class="pitfall-name">' + escapeHtml(item.title) + '</span>' +
-                  '<span class="badge ' + item.level + '">' + levelText + '</span>' +
-                '</div>' +
-                '<div class="pitfall-fix">' + escapeHtml(item.fix) + '</div>' +
-              '</article>'
-            );
-          })
-          .join("");
+        profile.pitfalls.forEach(function (item) {
+          const levelText = item.level === "danger" ? "必做" : item.level === "warn" ? "高频" : "建议";
+          const safeLevel = ALLOWED_LEVELS[item.level] ? item.level : "info";
+
+          const art = document.createElement("article");
+          art.className = "pitfall-item";
+
+          const head = document.createElement("div");
+          head.className = "pitfall-head";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "pitfall-name";
+          nameSpan.textContent = item.title;
+
+          const levelBadge = document.createElement("span");
+          levelBadge.className = "badge " + safeLevel;
+          levelBadge.textContent = levelText;
+
+          head.appendChild(nameSpan);
+          head.appendChild(levelBadge);
+
+          const fixDiv = document.createElement("div");
+          fixDiv.className = "pitfall-fix";
+          fixDiv.textContent = item.fix;
+
+          art.appendChild(head);
+          art.appendChild(fixDiv);
+          pitfallList.appendChild(art);
+        });
       }
 
       function renderHits() {
         const listEl = document.getElementById("hitList");
+        listEl.textContent = "";
+
         const activeHits = currentHits.filter(function (h) { return !h.fixed; });
         document.getElementById("hitStat").textContent =
           "命中 " + activeHits.length + " / 已修复 " + fixedTotal;
-        document.getElementById("pkgHint").textContent =
-          (currentSnapshot && currentSnapshot.activePackage) || "-";
-        document.getElementById("fixAllBtn").disabled = activeHits.length === 0;
+        const pkgHintEl = document.getElementById("pkgHint");
+        const pkgVal = (currentSnapshot && currentSnapshot.activePackage) || "-";
+        pkgHintEl.textContent = pkgVal;
+        pkgHintEl.title = pkgVal;
+        document.getElementById("fixAllBtn").disabled = isActionInFlight || activeHits.length === 0;
 
         if (activeHits.length === 0) {
-          listEl.innerHTML =
-            '<div class="empty-state">当前屏幕未检测到该 ROM 的阻塞型弹窗，可正常执行自动化与远控。</div>';
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = currentSnapshot
+            ? "当前屏幕未检测到该 ROM 的阻塞型弹窗，可正常执行自动化与远控。"
+            : "尚未获取实时 UI 树，请点击「扫描阻塞」。";
+          listEl.appendChild(empty);
           return;
         }
 
-        listEl.innerHTML = "";
         activeHits.forEach(function (hit) {
           const card = document.createElement("article");
           card.className = "card";
-          const b = hit.bounds || { x: 0, y: 0, width: 0, height: 0 };
-          card.innerHTML =
-            '<div class="card-top">' +
-              '<div class="card-left">' +
-                '<span class="badge ' + hit.level + '">' + escapeHtml(hit.ruleLabel) + '</span>' +
-                '<span class="badge mono">' + escapeHtml(hit.refId) + '</span>' +
-              '</div>' +
-              '<button type="button" class="sm primary">一键放行</button>' +
-            '</div>' +
-            '<div class="card-title">' + escapeHtml(hit.label) + '</div>' +
-            '<div class="card-meta mono">' +
-              '<span>bounds: ' + b.x + ',' + b.y + ' ' + b.width + 'x' + b.height + '</span>' +
-              (hit.resourceId ? '<span>id: ' + escapeHtml(hit.resourceId) + '</span>' : '') +
-            '</div>';
+          card.tabIndex = 0;
+          const b = normalizeBounds(hit.bounds);
+          const safeLevel = ALLOWED_LEVELS[hit.level] ? hit.level : "warn";
 
-          card.addEventListener("mouseenter", function () {
-            if (hit.bounds) {
+          const top = document.createElement("div");
+          top.className = "card-top";
+
+          const left = document.createElement("div");
+          left.className = "card-left";
+
+          const ruleBadge = document.createElement("span");
+          ruleBadge.className = "badge " + safeLevel;
+          ruleBadge.textContent = hit.ruleLabel;
+
+          const refBadge = document.createElement("span");
+          refBadge.className = "badge mono";
+          refBadge.textContent = hit.refId;
+
+          left.appendChild(ruleBadge);
+          left.appendChild(refBadge);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sm primary";
+          btn.disabled = isActionInFlight;
+          btn.textContent = isActionInFlight ? "处理中..." : "一键放行";
+          btn.addEventListener("click", function () {
+            fixSingle(hit, btn);
+          });
+
+          top.appendChild(left);
+          top.appendChild(btn);
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "card-title";
+          titleEl.textContent = hit.label;
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "card-meta mono";
+
+          const boundsSpan = document.createElement("span");
+          boundsSpan.textContent = "bounds: " + b.x + "," + b.y + " " + b.width + "x" + b.height;
+          metaEl.appendChild(boundsSpan);
+
+          if (hit.resourceId) {
+            const idSpan = document.createElement("span");
+            idSpan.textContent = "id: " + hit.resourceId;
+            metaEl.appendChild(idSpan);
+          }
+
+          card.appendChild(top);
+          card.appendChild(titleEl);
+          card.appendChild(metaEl);
+
+          const highlight = function () {
+            if (b.width > 0 && b.height > 0) {
               postToHost({
                 channel: CHANNEL,
                 type: "aerotest:plugin:highlight-bounds",
-                payload: { bounds: hit.bounds }
+                payload: { bounds: b }
               });
             }
-          });
-          card.addEventListener("mouseleave", function () {
+          };
+          const clearHighlight = function () {
             postToHost({
               channel: CHANNEL,
               type: "aerotest:plugin:highlight-bounds",
               payload: { bounds: null }
             });
-          });
+          };
 
-          const btn = card.querySelector("button");
-          btn.addEventListener("click", function () {
-            fixSingle(hit, btn);
-          });
+          card.addEventListener("mouseenter", highlight);
+          card.addEventListener("mouseleave", clearHighlight);
+          card.addEventListener("focus", highlight);
+          card.addEventListener("blur", clearHighlight);
           listEl.appendChild(card);
         });
       }
 
+      function setActionInFlight(busy) {
+        isActionInFlight = busy;
+        document.getElementById("fixAllBtn").disabled = busy || currentHits.filter(function (h) { return !h.fixed; }).length === 0;
+        document.getElementById("fixAllBtnText").textContent = busy ? "放行中..." : "一键放行";
+        document.querySelectorAll("#hitList button").forEach(function (b) {
+          b.disabled = busy;
+        });
+      }
+
       async function fixSingle(hit, btnEl) {
+        if (isActionInFlight) return false;
+        setActionInFlight(true);
         if (btnEl) {
-          btnEl.disabled = true;
           btnEl.textContent = "处理中...";
         }
-        if (!isConnected) {
-          hit.fixed = true;
-          fixedTotal += 1;
-          setStatus("离线预览模式：已模拟放行 " + hit.refId + "（「" + hit.label + "」）");
-          renderHits();
-          return true;
-        }
+
         try {
+          if (!isConnected) {
+            hit.fixed = true;
+            fixedTotal += 1;
+            setStatus("离线预览模式：已模拟放行 " + hit.refId + "（「" + hit.label + "」）", false);
+            return true;
+          }
+
           const res = await callHostRpc("device.act", {
             type: "tap",
             refId: hit.refId,
@@ -1066,24 +1266,44 @@
           if (res && res.ok) {
             hit.fixed = true;
             fixedTotal += 1;
-            setStatus("已放行 " + hit.refId + "（「" + hit.label + "」）");
-            renderHits();
+            setStatus("已放行 " + hit.refId + "（「" + hit.label + "」）", false);
             return true;
           }
-          setStatus(res && res.staleSnapshot ? "界面已变更，请重新扫描阻塞" : "放行失败：" + (res && res.message ? res.message : "宿主拒绝"));
+          setStatus(
+            res && res.staleSnapshot
+              ? "界面已变更，请重新扫描阻塞"
+              : "放行失败：" + (res && res.message ? res.message : "宿主拒绝"),
+            true
+          );
+          return false;
         } catch (err) {
-          setStatus("放行异常：" + (err && err.message ? err.message : "未知错误"));
+          setStatus("放行异常：" + (err && err.message ? err.message : "未知错误"), true);
+          return false;
+        } finally {
+          setActionInFlight(false);
+          renderHits();
         }
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.textContent = "一键放行";
-        }
-        return false;
+      }
+
+      function setScanLoading(loading) {
+        isScanning = loading;
+        document.getElementById("scanBtn").disabled = loading;
+        document.getElementById("scanBtnText").textContent = loading ? "扫描中..." : "扫描阻塞";
       }
 
       async function scanScreen() {
-        const profile = ROM_PROFILES[currentProfileId] || ROM_PROFILES.xiaomi;
-        setStatus("正在抓取真机 UI 树并匹配 " + profile.name + " 兼容规则...");
+        if (isScanning) return;
+        const profile = ROM_PROFILES[currentProfileId] || ROM_PROFILES.generic;
+        if (!isConnected) {
+          currentSnapshot = currentProfileId === "ios" ? DEMO_SNAPSHOTS.ios : DEMO_SNAPSHOTS.xiaomi;
+          currentHits = analyzeSnapshot(currentSnapshot, profile);
+          setStatus("离线预览模式：已加载 " + profile.name + " 演示快照（命中 " + currentHits.length + " 项）", false);
+          renderHits();
+          return;
+        }
+
+        setScanLoading(true);
+        setStatus("正在抓取真机 UI 树并匹配 " + profile.name + " 兼容规则...", false);
         try {
           const snapshot = await callHostRpc("uiTree.capture", { includeInvisible: false });
           if (snapshot && snapshot.root) {
@@ -1092,28 +1312,35 @@
             setStatus(
               currentHits.length > 0
                 ? "扫描完成：命中 " + currentHits.length + " 处 ROM 阻塞弹窗"
-                : "扫描完成：当前界面未发现阻塞弹窗"
+                : "扫描完成：当前界面未发现阻塞弹窗",
+              false
             );
-            renderHits();
-            return;
+          } else {
+            currentSnapshot = null;
+            currentHits = [];
+            setStatus("扫描失败：宿主未返回有效 UI 树快照", true);
           }
-        } catch (_err) {}
-
-        currentSnapshot = currentProfileId === "ios" ? DEMO_SNAPSHOTS.ios : DEMO_SNAPSHOTS.xiaomi;
-        currentHits = analyzeSnapshot(currentSnapshot, profile);
-        setStatus("离线预览模式：已加载 " + profile.name + " 演示快照（命中 " + currentHits.length + " 项）");
-        renderHits();
+        } catch (err) {
+          currentSnapshot = null;
+          currentHits = [];
+          setStatus("扫描失败：" + ((err && err.message) || "RPC 请求异常"), true);
+        } finally {
+          setScanLoading(false);
+          renderHits();
+        }
       }
 
       async function fixAll() {
+        if (isActionInFlight) return;
         const targets = currentHits.filter(function (h) { return !h.fixed; });
         if (targets.length === 0) return;
+
         if (!isConnected) {
           targets.forEach(function (t) {
             t.fixed = true;
             fixedTotal += 1;
           });
-          setStatus("离线预览模式：已一键放行 " + targets.length + " 处阻塞弹窗");
+          setStatus("离线预览模式：已一键放行 " + targets.length + " 处阻塞弹窗", false);
           renderHits();
           return;
         }
@@ -1123,21 +1350,33 @@
         }
       }
 
+      function formatDeviceName(dev) {
+        if (!dev) return isConnected ? "未选中在线真机" : "离线演示设备";
+        const name = [dev.brand, dev.model].filter(Boolean).join(" ") || dev.alias || dev.serial || "Unknown";
+        const osPart = [dev.platform, dev.osVersion].filter(Boolean).join(" ");
+        return osPart ? name + " (" + osPart + ")" : name;
+      }
+
+      function formatDeviceLabel(dev) {
+        const name = dev.alias || [dev.brand, dev.model].filter(Boolean).join(" ") || dev.serial || "Unknown";
+        return name + (dev.platform ? " (" + dev.platform + ")" : "");
+      }
+
       function buildMarkdownReport() {
-        const profile = ROM_PROFILES[currentProfileId] || ROM_PROFILES.xiaomi;
+        const profile = ROM_PROFILES[currentProfileId] || ROM_PROFILES.generic;
         const lines = [
           "## AeroTest ROM 兼容诊断报告",
           "",
-          "- **匹配 ROM 档案**：" + profile.name,
-          "- **目标设备**：" + (activeDevice ? (activeDevice.brand + " " + activeDevice.model + " (" + activeDevice.platform + " " + activeDevice.osVersion + ")") : "离线演示设备"),
-          "- **推荐投屏参数**：`" + profile.castParam + "`",
-          "- **高频拦截通道**：" + profile.riskParam,
+          "- **匹配 ROM 档案**：" + escapeMdCell(profile.name),
+          "- **目标设备**：" + escapeMdCell(formatDeviceName(activeDevice)),
+          "- **推荐投屏参数**：`" + escapeMdCell(profile.castParam) + "`",
+          "- **高频拦截通道**：" + escapeMdCell(profile.riskParam),
           "- **本轮已放行阻塞**：" + fixedTotal + " 项",
           "",
           "### 专项避坑清单"
         ];
         profile.pitfalls.forEach(function (p, idx) {
-          lines.push((idx + 1) + ". **" + p.title + "** — " + p.fix);
+          lines.push((idx + 1) + ". **" + escapeMdCell(p.title) + "** — " + escapeMdCell(p.fix));
         });
         return lines.join("\n");
       }
@@ -1147,16 +1386,18 @@
       let copyTimer = null;
 
       async function copyTextSafe(text) {
+        if (isConnected) {
+          try {
+            const res = await callHostRpc("clipboard.writeText", { text: text });
+            if (res && res.copied === true) return true;
+          } catch (_err) {}
+        }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           try {
             await navigator.clipboard.writeText(text);
             return true;
           } catch (_err) {}
         }
-        try {
-          const res = await callHostRpc("clipboard.writeText", { text: text });
-          if (res && res.copied === true) return true;
-        } catch (_err) {}
         if (typeof document.execCommand === "function" && document.body) {
           let ta = null;
           try {
@@ -1180,38 +1421,51 @@
 
       function applyDevice(device) {
         activeDevice = device || null;
+        currentSnapshot = null;
+        currentHits = [];
         if (activeDevice) {
-          document.getElementById("deviceLabel").textContent =
-            (activeDevice.alias || (activeDevice.brand + " " + activeDevice.model) || activeDevice.serial) +
-            " (" + activeDevice.platform + ")";
-          currentProfileId = detectProfileId(activeDevice);
-          autoMatched = true;
+          document.getElementById("deviceLabel").textContent = formatDeviceLabel(activeDevice);
+          const detected = detectProfile(activeDevice);
+          currentProfileId = detected.id;
+          matchState = detected.matched ? "auto" : "generic";
           renderProfile();
+          renderHits();
           scanScreen();
         } else {
           document.getElementById("deviceLabel").textContent = isConnected
             ? "已连接宿主 · 等待选中在线真机"
             : "等待宿主连接 · 内置离线快照预览";
-          autoMatched = false;
+          matchState = isConnected ? "generic" : "demo";
           renderProfile();
+          renderHits();
         }
       }
 
       window.addEventListener("message", function (event) {
         if (event.source !== window.parent) return;
-        if (hostOrigin && event.origin !== hostOrigin) return;
         const msg = event.data;
         if (!msg || msg.channel !== CHANNEL) return;
 
         if (msg.type === "aerotest:plugin:init") {
-          isConnected = true;
-          if (!hostOrigin && typeof event.origin === "string" && event.origin && event.origin !== "null") {
-            hostOrigin = event.origin;
+          if (hostOrigin && event.origin !== hostOrigin) return;
+          if (!hostOrigin) {
+            hostOrigin = typeof event.origin === "string" && event.origin ? event.origin : "null";
           }
-          document.documentElement.classList.toggle("dark", msg.payload && msg.payload.theme === "dark");
+          initReceived = true;
+          isConnected = true;
+          cancelDemoFallback();
+
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
           applyDevice(msg.payload && msg.payload.activeDevice);
-        } else if (msg.type === "aerotest:plugin:theme-changed") {
-          document.documentElement.classList.toggle("dark", msg.payload && msg.payload.theme === "dark");
+          return;
+        }
+
+        if (!initReceived || !hostOrigin) return;
+        if (hostOrigin !== "null" && event.origin !== hostOrigin) return;
+        if (hostOrigin === "null" && event.origin !== "null") return;
+
+        if (msg.type === "aerotest:plugin:theme-changed") {
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
         } else if (msg.type === "aerotest:plugin:device-changed") {
           applyDevice(msg.payload && msg.payload.device);
         } else if (msg.type === "aerotest:plugin:rpc-response") {
@@ -1226,9 +1480,14 @@
 
       document.getElementById("profileSelect").addEventListener("change", function (e) {
         currentProfileId = e.target.value;
-        autoMatched = false;
+        matchState = isConnected ? "manual" : "demo";
         renderProfile();
-        scanScreen();
+        if (isConnected && currentSnapshot) {
+          currentHits = analyzeSnapshot(currentSnapshot, ROM_PROFILES[currentProfileId] || ROM_PROFILES.generic);
+          renderHits();
+        } else {
+          scanScreen();
+        }
       });
 
       document.getElementById("scanBtn").addEventListener("click", scanScreen);
@@ -1238,10 +1497,17 @@
       });
       document.getElementById("copyBtn").addEventListener("click", function () {
         copyTextSafe(buildMarkdownReport()).then(function (copied) {
-          if (!copied) return;
+          if (copyTimer) clearTimeout(copyTimer);
+          if (!copied) {
+            document.getElementById("copyBtnText").textContent = "复制失败";
+            setStatus("复制失败：无法写入剪贴板", true);
+            copyTimer = setTimeout(function () {
+              document.getElementById("copyBtnText").textContent = "复制诊断报告";
+            }, 2000);
+            return;
+          }
           document.getElementById("copyIconWrap").innerHTML = CHECK_SVG;
           document.getElementById("copyBtnText").textContent = "已复制";
-          if (copyTimer) clearTimeout(copyTimer);
           copyTimer = setTimeout(function () {
             document.getElementById("copyIconWrap").innerHTML = COPY_SVG;
             document.getElementById("copyBtnText").textContent = "复制诊断报告";
@@ -1255,9 +1521,24 @@
         payload: { pluginId: "rom-compat-doctor", sdkVersion: "1.0" }
       });
 
-      renderProfile();
-      currentHits = analyzeSnapshot(currentSnapshot, ROM_PROFILES[currentProfileId]);
-      renderHits();
+      function initStandaloneDemo() {
+        document.getElementById("deviceLabel").textContent = "等待宿主连接 · 内置离线快照预览";
+        currentProfileId = "xiaomi";
+        matchState = "demo";
+        currentSnapshot = DEMO_SNAPSHOTS.xiaomi;
+        renderProfile();
+        currentHits = analyzeSnapshot(currentSnapshot, ROM_PROFILES[currentProfileId]);
+        renderHits();
+      }
+
+      if (isHosted) {
+        demoTimer = setTimeout(function () {
+          demoTimer = null;
+          if (!initReceived) initStandaloneDemo();
+        }, 150);
+      } else {
+        initStandaloneDemo();
+      }
     })();
   </script>
 </body>

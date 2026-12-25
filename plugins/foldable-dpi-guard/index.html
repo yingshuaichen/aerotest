@@ -13,12 +13,12 @@
       --border-strong: #D4D4D8;
       --text-primary: #18181B;
       --text-secondary: #52525B;
-      --text-muted: #71717A;
+      --text-muted: #52525B;
       --action-ink: #18181B;
       --action-ink-text: #FFFFFF;
       --brand-primary: #2563EB;
-      --status-ok: #16A34A;
-      --status-warn: #D97706;
+      --status-ok: #15803D;
+      --status-warn: #B45309;
       --status-danger: #DC2626;
       color-scheme: light;
     }
@@ -57,6 +57,15 @@
       padding: 12px;
     }
 
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 1px;
+    }
+
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
@@ -76,6 +85,12 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .title-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .icon-box {
@@ -102,10 +117,10 @@
     .subtitle {
       font-size: 11px;
       color: var(--text-muted);
+      min-width: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 240px;
     }
 
     .toolbar {
@@ -125,6 +140,8 @@
     }
 
     button {
+      white-space: nowrap;
+      flex-shrink: 0;
       height: 28px;
       border-radius: 6px;
       font-size: 11px;
@@ -145,6 +162,11 @@
       color: var(--text-primary);
     }
 
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     button.primary {
       background: var(--action-ink);
       color: var(--action-ink-text);
@@ -152,6 +174,7 @@
     }
 
     button.primary:hover:not(:disabled) {
+      color: var(--action-ink-text);
       opacity: 0.9;
     }
 
@@ -221,6 +244,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-error {
+      color: var(--status-danger);
     }
 
     .list {
@@ -346,9 +374,9 @@
           <path d="M15 15h2" />
         </svg>
       </span>
-      <div style="min-width: 0;">
+      <div class="title-text">
         <h1>折叠屏 / 异形屏 / 大字号布局走查器</h1>
-        <div id="deviceLabel" class="subtitle mono">等待宿主连接 · 内置离线快照预览</div>
+        <div id="deviceLabel" class="subtitle mono">正在连接宿主...</div>
       </div>
     </div>
     <button type="button" id="themeBtn" title="切换明暗主题预览">
@@ -368,7 +396,7 @@
           <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
           <path d="M16 16h5v5" />
         </svg>
-        <span>扫描布局</span>
+        <span id="scanBtnText">扫描布局</span>
       </button>
     </div>
 
@@ -406,8 +434,8 @@
     <button type="button" class="chip" data-filter="squeeze">文本挤压 (<span id="cntSqueeze">0</span>)</button>
   </section>
 
-  <div class="status-bar">
-    <span id="statusText">悬停任意缺陷卡片可在真机画布上高亮定位</span>
+  <div class="status-bar" role="status" aria-live="polite">
+    <span id="statusText">悬停或聚焦任意缺陷卡片可在真机画布上高亮定位</span>
     <span id="safeZoneHint" class="mono" style="color: var(--text-muted)">top&lt;72 / bottom&lt;60</span>
   </div>
 
@@ -416,14 +444,58 @@
   <script>
     (function () {
       const CHANNEL = "aerotest-plugin-v1";
+      const RPC_TIMEOUT_MS = 10000;
       const TOP_SAFE_PX = 72;
       const BOTTOM_SAFE_PX = 60;
+      const ALLOWED_ISSUE_TYPES = { overflow: true, notch: true, nav: true, squeeze: true };
+      const isHosted = window.parent !== window;
+
+      const themeBtnEl = document.getElementById("themeBtn");
+      if (isHosted && themeBtnEl) {
+        themeBtnEl.style.display = "none";
+        themeBtnEl.setAttribute("aria-hidden", "true");
+      }
+
+      const SESSION_NONCE = (function () {
+        try {
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            const buf = new Uint32Array(2);
+            window.crypto.getRandomValues(buf);
+            return buf[0].toString(36) + buf[1].toString(36);
+          }
+        } catch (_e) {}
+        return Math.random().toString(36).slice(2) + Date.now().toString(36);
+      })();
+
       let reqSeq = 0;
       const pending = new Map();
       let hostOrigin = null;
+      let initReceived = false;
       let isConnected = false;
       let activeDevice = null;
       let activeFilter = "all";
+      let demoTimer = null;
+      let isScanning = false;
+
+      function cancelDemoFallback() {
+        if (demoTimer !== null) {
+          clearTimeout(demoTimer);
+          demoTimer = null;
+        }
+      }
+
+      function setStatus(text, isError) {
+        const el = document.getElementById("statusText");
+        el.textContent = text;
+        el.classList.toggle("status-error", Boolean(isError));
+      }
+
+      function escapeMdCell(val) {
+        return String(val == null ? "" : val)
+          .replace(/\r?\n/g, " ")
+          .replace(/\|/g, "\\|")
+          .replace(/`/g, "'");
+      }
 
       function postToHost(payload) {
         if (window.parent === window) return;
@@ -437,11 +509,11 @@
             reject(new Error("standalone-preview"));
             return;
           }
-          const requestId = "req_" + (++reqSeq);
+          const requestId = "req_" + SESSION_NONCE + "_" + (++reqSeq);
           const timer = setTimeout(function () {
             pending.delete(requestId);
             reject(new Error("rpc-timeout"));
-          }, 3000);
+          }, RPC_TIMEOUT_MS);
           pending.set(requestId, { resolve: resolve, reject: reject, timer: timer });
           postToHost({
             channel: CHANNEL,
@@ -518,13 +590,25 @@
         }
       };
 
-      let currentSnapshot = DEMO_SNAPSHOT;
+      let currentSnapshot = null;
       let currentIssues = [];
+
+      function normalizeBounds(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const x = Number(raw.x);
+        const y = Number(raw.y);
+        const width = Number(raw.width);
+        const height = Number(raw.height);
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(width) || !Number.isFinite(height)) {
+          return null;
+        }
+        return { x: Math.round(x), y: Math.round(y), width: Math.round(width), height: Math.round(height) };
+      }
 
       function flattenNodes(root) {
         const out = [];
         function walk(node) {
-          if (!node) return;
+          if (!node || typeof node !== "object") return;
           out.push(node);
           if (Array.isArray(node.children)) {
             for (let i = 0; i < node.children.length; i++) walk(node.children[i]);
@@ -560,15 +644,16 @@
 
         for (let i = 0; i < nodes.length; i++) {
           const node = nodes[i];
-          if (!node.visible || !node.bounds) continue;
-          const b = node.bounds;
-          if (b.width <= 0 || b.height <= 0) continue;
+          if (node.visible === false) continue;
+          const b = normalizeBounds(node.bounds);
+          if (!b || b.width <= 0 || b.height <= 0) continue;
           const isRootFull = b.x === 0 && b.y === 0 && b.width >= sw && b.height >= sh;
           if (isRootFull) continue;
 
-          const label = String(node.text || node.contentDesc || node.accessibilityId || node.resourceId || node.className).trim();
+          const label = String(node.text || node.contentDesc || node.accessibilityId || node.resourceId || node.className || "node").trim();
+          const refId = String(node.refId || ("#E" + i));
+          const resourceId = String(node.resourceId || "");
 
-          // 1. Out of screen bounds clipping
           if (b.x < 0 || b.y < 0 || b.x + b.width > sw || b.y + b.height > sh) {
             const overflowRight = Math.max(0, b.x + b.width - sw);
             const overflowBottom = Math.max(0, b.y + b.height - sh);
@@ -581,43 +666,40 @@
               type: "overflow",
               typeLabel: "超出屏幕边界裁切",
               severity: "高",
-              refId: node.refId,
+              refId: refId,
               label: label,
               detail: parts.join(" · ") + "（屏幕 " + sw + "x" + sh + "）",
               bounds: b,
-              resourceId: node.resourceId || ""
+              resourceId: resourceId
             });
           }
 
-          // 2. Top status bar / notch / dynamic island intrusion for clickable controls
           if (node.clickable && b.y >= 0 && b.y < TOP_SAFE_PX) {
             issues.push({
               type: "notch",
               typeLabel: "顶部安全区侵入",
               severity: "中",
-              refId: node.refId,
+              refId: refId,
               label: label,
               detail: "可点击控件顶部 y=" + b.y + "px 小于安全区阈值 " + TOP_SAFE_PX + "px，易被状态栏/刘海/灵动岛遮挡",
               bounds: b,
-              resourceId: node.resourceId || ""
+              resourceId: resourceId
             });
           }
 
-          // 3. Bottom gesture navigation bar overlap risk
           if (node.clickable && b.y + b.height > sh - BOTTOM_SAFE_PX && b.y + b.height <= sh + 20) {
             issues.push({
               type: "nav",
               typeLabel: "底部手势条遮挡风险",
               severity: "中",
-              refId: node.refId,
+              refId: refId,
               label: label,
               detail: "控件底边 y+h=" + (b.y + b.height) + "px 侵入底部 " + BOTTOM_SAFE_PX + "px 手势导航区",
               bounds: b,
-              resourceId: node.resourceId || ""
+              resourceId: resourceId
             });
           }
 
-          // 4. Large-font / narrow-container text squeeze
           const textVal = String(node.text || "").trim();
           if (textVal.length >= 6 && b.width > 0 && b.height > 0) {
             const visualChars = estimateVisualChars(textVal);
@@ -628,24 +710,16 @@
                 type: "squeeze",
                 typeLabel: "大字号/窄容器文本挤压",
                 severity: "中",
-                refId: node.refId,
+                refId: refId,
                 label: textVal,
                 detail: "宽文本（约 " + textVal.length + " 字）落在 " + b.width + "x" + b.height + "px 窄容器内（均宽 " + pxPerUnit.toFixed(1) + "px/单位），大字号下极易截断或重叠",
                 bounds: b,
-                resourceId: node.resourceId || ""
+                resourceId: resourceId
               });
             }
           }
         }
         return issues;
-      }
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
       }
 
       function render() {
@@ -672,94 +746,175 @@
           : currentIssues.filter(function (i) { return i.type === activeFilter; });
 
         const listEl = document.getElementById("issueList");
+        listEl.textContent = "";
+
         if (filtered.length === 0) {
-          listEl.innerHTML =
-            '<div class="empty-state">当前筛选条件下未发现屏幕布局兼容缺陷。</div>';
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = currentSnapshot
+            ? "当前筛选条件下未发现屏幕布局兼容缺陷。"
+            : "尚未获取屏幕布局快照，请点击「扫描布局」。";
+          listEl.appendChild(empty);
           return;
         }
 
-        listEl.innerHTML = "";
         filtered.forEach(function (item) {
           const card = document.createElement("article");
           card.className = "issue-card";
-          const b = item.bounds;
-          card.innerHTML =
-            '<div class="issue-top">' +
-              '<div class="issue-left">' +
-                '<span class="badge ' + item.type + '">' + escapeHtml(item.typeLabel) + '</span>' +
-                '<span class="badge mono">' + escapeHtml(item.refId) + '</span>' +
-              '</div>' +
-              '<span class="mono" style="font-size: 10px; color: var(--text-muted)">风险: ' + escapeHtml(item.severity) + '</span>' +
-            '</div>' +
-            '<div class="issue-title">' + escapeHtml(item.label) + '</div>' +
-            '<div class="issue-detail">' + escapeHtml(item.detail) + '</div>' +
-            '<div class="issue-meta mono">' +
-              '<span>bounds: (' + b.x + ', ' + b.y + ') ' + b.width + 'x' + b.height + '</span>' +
-              (item.resourceId ? '<span>id: ' + escapeHtml(item.resourceId) + '</span>' : '') +
-            '</div>';
+          card.tabIndex = 0;
 
-          card.addEventListener("mouseenter", function () {
-            postToHost({
-              channel: CHANNEL,
-              type: "aerotest:plugin:highlight-bounds",
-              payload: { bounds: item.bounds }
-            });
-          });
-          card.addEventListener("mouseleave", function () {
+          const b = normalizeBounds(item.bounds) || { x: 0, y: 0, width: 0, height: 0 };
+          const safeType = ALLOWED_ISSUE_TYPES[item.type] ? item.type : "overflow";
+
+          const top = document.createElement("div");
+          top.className = "issue-top";
+
+          const left = document.createElement("div");
+          left.className = "issue-left";
+
+          const typeBadge = document.createElement("span");
+          typeBadge.className = "badge " + safeType;
+          typeBadge.textContent = item.typeLabel;
+
+          const refBadge = document.createElement("span");
+          refBadge.className = "badge mono";
+          refBadge.textContent = item.refId;
+
+          left.appendChild(typeBadge);
+          left.appendChild(refBadge);
+
+          const sevSpan = document.createElement("span");
+          sevSpan.className = "mono";
+          sevSpan.style.fontSize = "10px";
+          sevSpan.style.color = "var(--text-muted)";
+          sevSpan.textContent = "风险: " + item.severity;
+
+          top.appendChild(left);
+          top.appendChild(sevSpan);
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "issue-title";
+          titleEl.textContent = item.label;
+
+          const detailEl = document.createElement("div");
+          detailEl.className = "issue-detail";
+          detailEl.textContent = item.detail;
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "issue-meta mono";
+
+          const boundsSpan = document.createElement("span");
+          boundsSpan.textContent = "bounds: (" + b.x + ", " + b.y + ") " + b.width + "x" + b.height;
+          metaEl.appendChild(boundsSpan);
+
+          if (item.resourceId) {
+            const idSpan = document.createElement("span");
+            idSpan.textContent = "id: " + item.resourceId;
+            metaEl.appendChild(idSpan);
+          }
+
+          card.appendChild(top);
+          card.appendChild(titleEl);
+          card.appendChild(detailEl);
+          card.appendChild(metaEl);
+
+          const highlight = function () {
+            if (b.width > 0 && b.height > 0) {
+              postToHost({
+                channel: CHANNEL,
+                type: "aerotest:plugin:highlight-bounds",
+                payload: { bounds: b }
+              });
+            }
+          };
+          const clearHighlight = function () {
             postToHost({
               channel: CHANNEL,
               type: "aerotest:plugin:highlight-bounds",
               payload: { bounds: null }
             });
-          });
+          };
+
+          card.addEventListener("mouseenter", highlight);
+          card.addEventListener("mouseleave", clearHighlight);
+          card.addEventListener("focus", highlight);
+          card.addEventListener("blur", clearHighlight);
           listEl.appendChild(card);
         });
       }
 
+      function setScanLoading(loading) {
+        isScanning = loading;
+        document.getElementById("scanBtn").disabled = loading;
+        document.getElementById("scanBtnText").textContent = loading ? "扫描中..." : "扫描布局";
+      }
+
       async function scanLayout() {
-        document.getElementById("statusText").textContent = "正在抓取当前真机 UI 树坐标...";
+        if (isScanning) return;
+        if (!isConnected) {
+          currentSnapshot = DEMO_SNAPSHOT;
+          currentIssues = auditLayout(currentSnapshot);
+          setStatus("离线预览模式：已加载折叠屏展开态演示快照（检出 " + currentIssues.length + " 项）", false);
+          render();
+          return;
+        }
+
+        setScanLoading(true);
+        setStatus("正在抓取当前真机 UI 树坐标...", false);
         try {
           const snapshot = await callHostRpc("uiTree.capture", { includeInvisible: false });
           if (snapshot && snapshot.root) {
             currentSnapshot = snapshot;
             currentIssues = auditLayout(snapshot);
-            document.getElementById("statusText").textContent =
+            setStatus(
               currentIssues.length > 0
-                ? "走查完成：检出 " + currentIssues.length + " 处布局兼容风险（悬停卡片可高亮）"
-                : "走查完成：当前页面未发现明显越界或安全区侵入";
-            render();
-            return;
+                ? "走查完成：检出 " + currentIssues.length + " 处布局兼容风险（悬停或聚焦卡片可高亮）"
+                : "走查完成：当前页面未发现明显越界或安全区侵入",
+              false
+            );
+          } else {
+            currentSnapshot = null;
+            currentIssues = [];
+            setStatus("扫描失败：宿主未返回有效 UI 树快照", true);
           }
-        } catch (_err) {}
+        } catch (err) {
+          currentSnapshot = null;
+          currentIssues = [];
+          setStatus("扫描失败：" + ((err && err.message) || "RPC 请求异常"), true);
+        } finally {
+          setScanLoading(false);
+          render();
+        }
+      }
 
-        currentSnapshot = DEMO_SNAPSHOT;
-        currentIssues = auditLayout(currentSnapshot);
-        document.getElementById("statusText").textContent =
-          "离线预览模式：已加载折叠屏展开态演示快照（检出 " + currentIssues.length + " 项）";
-        render();
+      function formatDeviceDesc(dev) {
+        if (!dev) return isConnected ? "未选中在线真机" : "离线演示折叠屏";
+        const name = [dev.brand, dev.model].filter(Boolean).join(" ") || dev.alias || dev.serial || "Unknown";
+        const osPart = [dev.platform, dev.osVersion].filter(Boolean).join(" ");
+        return osPart ? name + " (" + osPart + ")" : name;
       }
 
       function buildMarkdown() {
-        const sw = (currentSnapshot && currentSnapshot.screenWidth) || 0;
-        const sh = (currentSnapshot && currentSnapshot.screenHeight) || 0;
+        const sw = Number((currentSnapshot && currentSnapshot.screenWidth) || (activeDevice && activeDevice.width) || 0);
+        const sh = Number((currentSnapshot && currentSnapshot.screenHeight) || (activeDevice && activeDevice.height) || 0);
         const lines = [
           "## AeroTest 屏幕布局兼容走查报告",
           "",
-          "- **设备**：" + (activeDevice ? activeDevice.brand + " " + activeDevice.model + " (" + activeDevice.platform + " " + activeDevice.osVersion + ")" : "离线演示折叠屏"),
-          "- **分辨率与形态**：`" + sw + "x" + sh + "` · " + classifyFormFactor(sw, sh),
-          "- **页面包名**：`" + ((currentSnapshot && currentSnapshot.activePackage) || "-") + "`",
+          "- **设备**：" + escapeMdCell(formatDeviceDesc(activeDevice)),
+          "- **分辨率与形态**：`" + sw + "x" + sh + "` · " + escapeMdCell(classifyFormFactor(sw, sh)),
+          "- **页面包名**：`" + escapeMdCell((currentSnapshot && currentSnapshot.activePackage) || "-") + "`",
           "- **检出缺陷数**：" + currentIssues.length,
           "",
           "| 节点 | 缺陷类型 | 控件文案/标识 | 坐标 (x,y,w,h) | 说明 |",
           "| :--- | :--- | :--- | :--- | :--- |"
         ];
         currentIssues.forEach(function (it) {
-          const b = it.bounds;
+          const b = normalizeBounds(it.bounds) || { x: 0, y: 0, width: 0, height: 0 };
           lines.push(
-            "| `" + it.refId + "` | " + it.typeLabel + " | " +
-            String(it.label).replace(/\|/g, "\\|") + " | `" +
+            "| `" + escapeMdCell(it.refId) + "` | " + escapeMdCell(it.typeLabel) + " | " +
+            escapeMdCell(it.label) + " | `" +
             b.x + "," + b.y + "," + b.width + "," + b.height + "` | " +
-            String(it.detail).replace(/\|/g, "\\|") + " |"
+            escapeMdCell(it.detail) + " |"
           );
         });
         return lines.join("\n");
@@ -770,16 +925,18 @@
       let copyTimer = null;
 
       async function copyTextSafe(text) {
+        if (isConnected) {
+          try {
+            const res = await callHostRpc("clipboard.writeText", { text: text });
+            if (res && res.copied === true) return true;
+          } catch (_err) {}
+        }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           try {
             await navigator.clipboard.writeText(text);
             return true;
           } catch (_err) {}
         }
-        try {
-          const res = await callHostRpc("clipboard.writeText", { text: text });
-          if (res && res.copied === true) return true;
-        } catch (_err) {}
         if (typeof document.execCommand === "function" && document.body) {
           let ta = null;
           try {
@@ -801,35 +958,59 @@
         return false;
       }
 
+      function formatDeviceLabel(dev) {
+        return (dev.alias || [dev.brand, dev.model].filter(Boolean).join(" ") || dev.serial) +
+          " (" + dev.platform + ")";
+      }
+
       window.addEventListener("message", function (event) {
         if (event.source !== window.parent) return;
-        if (hostOrigin && event.origin !== hostOrigin) return;
         const msg = event.data;
         if (!msg || msg.channel !== CHANNEL) return;
 
         if (msg.type === "aerotest:plugin:init") {
-          isConnected = true;
-          if (!hostOrigin && typeof event.origin === "string" && event.origin && event.origin !== "null") {
-            hostOrigin = event.origin;
+          if (hostOrigin && event.origin !== hostOrigin) return;
+          if (!hostOrigin) {
+            hostOrigin = typeof event.origin === "string" && event.origin ? event.origin : "null";
           }
-          document.documentElement.classList.toggle("dark", msg.payload && msg.payload.theme === "dark");
+          initReceived = true;
+          isConnected = true;
+          cancelDemoFallback();
+
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
           activeDevice = (msg.payload && msg.payload.activeDevice) || null;
           if (activeDevice) {
-            document.getElementById("deviceLabel").textContent =
-              (activeDevice.alias || activeDevice.model || activeDevice.serial) +
-              " (" + activeDevice.platform + ")";
+            document.getElementById("deviceLabel").textContent = formatDeviceLabel(activeDevice);
             scanLayout();
           } else {
+            currentSnapshot = null;
+            currentIssues = [];
             document.getElementById("deviceLabel").textContent = "已连接宿主 · 等待选中在线真机";
+            setStatus("请先在宿主中选择一台在线真机", false);
+            render();
           }
-        } else if (msg.type === "aerotest:plugin:theme-changed") {
-          document.documentElement.classList.toggle("dark", msg.payload && msg.payload.theme === "dark");
+          return;
+        }
+
+        if (!initReceived || !hostOrigin) return;
+        if (hostOrigin !== "null" && event.origin !== hostOrigin) return;
+        if (hostOrigin === "null" && event.origin !== "null") return;
+
+        if (msg.type === "aerotest:plugin:theme-changed") {
+          document.documentElement.classList.toggle("dark", Boolean(msg.payload && msg.payload.theme === "dark"));
         } else if (msg.type === "aerotest:plugin:device-changed") {
           activeDevice = (msg.payload && msg.payload.device) || null;
-          document.getElementById("deviceLabel").textContent = activeDevice
-            ? (activeDevice.alias || activeDevice.model || activeDevice.serial) + " (" + activeDevice.platform + ")"
-            : "当前未选中在线真机";
-          if (activeDevice) scanLayout();
+          currentSnapshot = null;
+          currentIssues = [];
+          if (activeDevice) {
+            document.getElementById("deviceLabel").textContent = formatDeviceLabel(activeDevice);
+            render();
+            scanLayout();
+          } else {
+            document.getElementById("deviceLabel").textContent = "当前未选中在线真机";
+            setStatus("当前未选中在线真机", false);
+            render();
+          }
         } else if (msg.type === "aerotest:plugin:rpc-response") {
           const entry = pending.get(msg.requestId);
           if (!entry) return;
@@ -856,10 +1037,17 @@
       });
       document.getElementById("copyBtn").addEventListener("click", function () {
         copyTextSafe(buildMarkdown()).then(function (copied) {
-          if (!copied) return;
+          if (copyTimer) clearTimeout(copyTimer);
+          if (!copied) {
+            document.getElementById("copyBtnText").textContent = "复制失败";
+            setStatus("复制失败：无法写入剪贴板", true);
+            copyTimer = setTimeout(function () {
+              document.getElementById("copyBtnText").textContent = "复制缺陷 Markdown";
+            }, 2000);
+            return;
+          }
           document.getElementById("copyIconWrap").innerHTML = CHECK_SVG;
           document.getElementById("copyBtnText").textContent = "已复制";
-          if (copyTimer) clearTimeout(copyTimer);
           copyTimer = setTimeout(function () {
             document.getElementById("copyIconWrap").innerHTML = COPY_SVG;
             document.getElementById("copyBtnText").textContent = "复制缺陷 Markdown";
@@ -873,8 +1061,21 @@
         payload: { pluginId: "foldable-dpi-guard", sdkVersion: "1.0" }
       });
 
-      currentIssues = auditLayout(currentSnapshot);
-      render();
+      function initStandaloneDemo() {
+        document.getElementById("deviceLabel").textContent = "等待宿主连接 · 内置离线快照预览";
+        currentSnapshot = DEMO_SNAPSHOT;
+        currentIssues = auditLayout(currentSnapshot);
+        render();
+      }
+
+      if (isHosted) {
+        demoTimer = setTimeout(function () {
+          demoTimer = null;
+          if (!initReceived) initStandaloneDemo();
+        }, 150);
+      } else {
+        initStandaloneDemo();
+      }
     })();
   </script>
 </body>

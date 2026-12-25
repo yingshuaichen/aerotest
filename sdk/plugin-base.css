@@ -1,0 +1,506 @@
+/**
+ * AeroTest Open Ecosystem — Canonical 3rd-Pane Plugin Base Stylesheet
+ * License: MIT
+ *
+ * Zero-dependency, offline-safe WCAG 2.1 AA design system for sandboxed
+ * 3rd-pane plugins (300px–420px narrow workspace slot).
+ *
+ * Usage:
+ *   1. Inline into your single-file `index.html` <style> block (recommended
+ *      for zero-build plugins), or import in your bundler build.
+ *   2. Sync theme from `aerotest:plugin:init` / `aerotest:plugin:theme-changed`
+ *      by setting `document.documentElement.dataset.theme = theme` (`"light"` | `"dark"`).
+ *      (`html.dark` is also supported as a compatibility alias.)
+ */
+
+/* ==========================================================================
+   1. Theme Tokens — Paper Light (Default) & Matte Dark (WCAG 2.1 AA Verified)
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F4F4F5;
+  --border-subtle: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #52525B;
+  --action-ink: #18181B;
+  --action-ink-text: #FFFFFF;
+  --brand-primary: #2563EB;
+  --status-ok: #15803D;
+  --status-warn: #B45309;
+  --status-danger: #DC2626;
+
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"],
+html.dark {
+  --bg-canvas: #0C0C0D;
+  --bg-surface: #111113;
+  --bg-elevated: #18181B;
+  --border-subtle: #222226;
+  --border-strong: #323238;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #8E8E98;
+  --action-ink: #F4F4F5;
+  --action-ink-text: #09090B;
+  --brand-primary: #3B82F6;
+  --status-ok: #22C55E;
+  --status-warn: #F59E0B;
+  --status-danger: #EF4444;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. Base Reset, Typography & Keyboard Focus Accessibility
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding: 12px;
+  overflow-x: hidden;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 1px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   3. Narrow-Pane Header & Toolbar (300px–420px Slot Ready)
+   ========================================================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.title-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.icon-box {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header h1,
+.plugin-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   4. Buttons & Form Controls (.btn)
+   ========================================================================== */
+
+.btn,
+button {
+  height: 28px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:hover:not(:disabled),
+button:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn:disabled,
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.primary,
+.btn-primary,
+button.primary {
+  background: var(--action-ink);
+  color: var(--action-ink-text);
+  border-color: transparent;
+}
+
+.btn.primary:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+button.primary:hover:not(:disabled) {
+  color: var(--action-ink-text);
+  opacity: 0.9;
+}
+
+.btn.danger,
+.btn-danger,
+button.danger {
+  color: var(--status-danger);
+  border-color: color-mix(in srgb, var(--status-danger) 40%, transparent);
+}
+
+.btn.sm,
+.btn-sm,
+button.sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+select,
+input[type="text"],
+input[type="search"],
+input[type="url"],
+input[type="number"],
+textarea {
+  font-family: inherit;
+  font-size: 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+select,
+input[type="text"],
+input[type="search"],
+input[type="url"],
+input[type="number"] {
+  height: 28px;
+  padding: 0 8px;
+}
+
+textarea {
+  width: 100%;
+  padding: 6px 8px;
+  resize: vertical;
+}
+
+/* ==========================================================================
+   5. Badges (.badge)
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.badge.ok,
+.badge-ok {
+  color: var(--status-ok);
+  border-color: color-mix(in srgb, var(--status-ok) 35%, transparent);
+}
+
+.badge.warn,
+.badge-warn {
+  color: var(--status-warn);
+  border-color: color-mix(in srgb, var(--status-warn) 35%, transparent);
+}
+
+.badge.danger,
+.badge-danger {
+  color: var(--status-danger);
+  border-color: color-mix(in srgb, var(--status-danger) 35%, transparent);
+}
+
+.badge.info,
+.badge-info {
+  color: var(--brand-primary);
+  border-color: color-mix(in srgb, var(--brand-primary) 35%, transparent);
+}
+
+/* ==========================================================================
+   6. Summary Strip & Metric Cards (.summary-strip)
+   ========================================================================== */
+
+.summary-strip {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.metric-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metric-val {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   7. Status Bar (.status-bar)
+   ========================================================================== */
+
+.status-bar {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-bar.ok {
+  color: var(--status-ok);
+  border-color: color-mix(in srgb, var(--status-ok) 35%, transparent);
+}
+
+.status-bar.warn {
+  color: var(--status-warn);
+  border-color: color-mix(in srgb, var(--status-warn) 35%, transparent);
+}
+
+.status-bar.error {
+  color: var(--status-danger);
+  border-color: color-mix(in srgb, var(--status-danger) 35%, transparent);
+}
+
+/* ==========================================================================
+   8. Cards, Lists & Empty States (.card, .empty-state)
+   ========================================================================== */
+
+.list,
+.stack {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  min-width: 0;
+  transition: border-color 0.12s ease;
+}
+
+.card.interactive,
+.card-interactive {
+  cursor: pointer;
+}
+
+.card.interactive:hover,
+.card-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+.card.pinned {
+  border-color: var(--brand-primary);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.card-meta {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty-state {
+  margin-top: 10px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   9. Ultra-Narrow 3rd-Pane Responsive Adjustments (300px–340px)
+   ========================================================================== */
+
+@media (max-width: 340px) {
+  body {
+    padding: 10px;
+  }
+
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .header {
+    gap: 6px;
+  }
+
+  .btn,
+  button {
+    padding: 0 8px;
+  }
+}

@@ -1,5 +1,12 @@
 # GitHub Actions Example: Tri-Platform Real-Device Regression Gate with AeroTest
 # Place under `.github/workflows/mobile-device-gate.yml` in your mobile app repository.
+#
+# SECURITY WARNING (Public Repositories):
+#   NEVER combine `on: pull_request` with `runs-on: self-hosted` on a PUBLIC repository without
+#   strict isolation — untrusted fork PRs could execute arbitrary code on your lab host.
+#   - Private repos: `pull_request` + `self-hosted` is fine when all contributors are trusted.
+#   - Public repos: switch trigger to `push` / `workflow_dispatch`, or guard the job behind a
+#     GitHub Environment (`environment: device-lab`) with required reviewers and ephemeral runners.
 name: Mobile Real-Device Regression Gate
 
 on:
@@ -7,18 +14,35 @@ on:
     branches: [main, release/*]
   workflow_dispatch:
     inputs:
-      suite_id:
-        description: "AeroTest Engineering Suite ID"
+      case_path:
+        description: "Declarative AeroTest YAML test case path"
         required: true
+        default: "examples/checkout-smoke-case.yaml"
+      device_serials:
+        description: "Optional comma-separated target device serials (leave empty to auto-select IDLE devices)"
+        required: false
+        default: ""
+      suite_id:
+        description: "Optional AeroTest Team Suite ID (used when triggering via Webhook option)"
+        required: false
         default: "suite_checkout_core"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: aerotest-device-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
+  AEROTEST_VERSION: v1.5.1
   AEROTEST_SERVER_URL: ${{ secrets.AEROTEST_SERVER_URL }}
   AEROTEST_API_TOKEN: ${{ secrets.AEROTEST_API_TOKEN }}
+  APP_ARTIFACT_PATH: ./app/build/outputs/apk/release/app-release.apk
 
 jobs:
   real-device-smoke:
-    name: Run AeroTest Real-Device Suite
+    name: Run AeroTest Real-Device Gate
     runs-on: self-hosted
     timeout-minutes: 25
 
@@ -26,47 +50,129 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install AeroTest CLI (verified via SHA256)
+      - name: Pre-flight check for required secrets & tools
+        shell: bash
         run: |
-          curl -fsSL https://raw.githubusercontent.com/yingshuaichen/aerotest/main/scripts/install.sh | sh
+          set -euo pipefail
+          if [ -z "${AEROTEST_SERVER_URL:-}" ] || [ -z "${AEROTEST_API_TOKEN:-}" ]; then
+            echo "::error::Missing AEROTEST_SERVER_URL or AEROTEST_API_TOKEN secret. Configure repository/environment secrets (fork PRs do not receive secrets)." >&2
+            exit 1
+          fi
+          command -v jq >/dev/null 2>&1 || { echo "::error::'jq' is required on the runner." >&2; exit 1; }
+
+      - name: Install AeroTest CLI (pinned & verified via SHA256)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.aerotest/bin:$PATH"
+          INSTALLED_VERSION="$(aerotest --version 2>/dev/null | grep -Eo 'v?[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+          if [ "$INSTALLED_VERSION" = "$AEROTEST_VERSION" ] || [ "v$INSTALLED_VERSION" = "$AEROTEST_VERSION" ]; then
+            echo "AeroTest CLI ${AEROTEST_VERSION} already installed; skipping download."
+          else
+            curl -fsSL --proto '=https' --tlsv1.2 https://raw.githubusercontent.com/yingshuaichen/aerotest/main/scripts/install.sh \
+              | AEROTEST_VERSION="$AEROTEST_VERSION" sh
+          fi
           echo "$HOME/.aerotest/bin" >> "$GITHUB_PATH"
 
-      - name: Verify AeroTest server & connected real devices
+      - name: Build or download candidate mobile artifact
+        shell: bash
         run: |
-          aerotest doctor --server "$AEROTEST_SERVER_URL" --token "$AEROTEST_API_TOKEN" --json
-          aerotest device list --server "$AEROTEST_SERVER_URL" --token "$AEROTEST_API_TOKEN" --state IDLE --json
+          set -euo pipefail
+          # Replace with your real build or artifact-download step, for example:
+          #   ./gradlew :app:assembleRelease
+          # or use `actions/download-artifact@v4` from an upstream build job.
+          if [ ! -f "$APP_ARTIFACT_PATH" ]; then
+            echo "::error::Candidate app artifact not found at '${APP_ARTIFACT_PATH}'. Build or download the APK/IPA/HAP before running the device gate." >&2
+            exit 1
+          fi
+          ls -lh "$APP_ARTIFACT_PATH"
 
-      - name: Upload Release Candidate Artifact & Trigger Suite
-        id: run_suite
-        env:
-          INPUT_SUITE_ID: ${{ inputs.suite_id }}
+      - name: Verify AeroTest server health & available IDLE real devices
+        shell: bash
         run: |
-          SUITE_ID="${INPUT_SUITE_ID:-suite_checkout_core}"
-          RESULT_JSON=$(aerotest suite run \
-            --server "$AEROTEST_SERVER_URL" \
-            --token "$AEROTEST_API_TOKEN" \
-            --suite-id "$SUITE_ID" \
-            --artifact ./app/build/outputs/apk/release/app-release.apk \
-            --wait \
-            --timeout 1200 \
-            --json)
-
-          echo "$RESULT_JSON" > aerotest-suite-report.json
-          VERDICT=$(echo "$RESULT_JSON" | jq -r '.verdict')
-          SUITE_RUN_ID=$(echo "$RESULT_JSON" | jq -r '.suiteRunId')
-          echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
-          echo "suite_run_id=$SUITE_RUN_ID" >> "$GITHUB_OUTPUT"
-
-          if [ "$VERDICT" != "PASSED" ]; then
-            echo "AeroTest 3-State Quality Gate blocked merge: verdict=$VERDICT (suiteRunId=$SUITE_RUN_ID)" >&2
+          set -euo pipefail
+          aerotest doctor --json
+          DEVICES_JSON="$(aerotest devices --server "$AEROTEST_SERVER_URL" --token "$AEROTEST_API_TOKEN" --json)"
+          IDLE_COUNT="$(printf '%s\n' "$DEVICES_JSON" | jq '[((if type == "array" then . else (.devices // .data // []) end)[]) | select((.state // .status // "" | ascii_upcase) == "IDLE")] | length')"
+          echo "Connected IDLE real devices: ${IDLE_COUNT}"
+          if [ "$IDLE_COUNT" -lt 1 ]; then
+            echo "::error::No IDLE real devices available on AeroTest server (${AEROTEST_SERVER_URL})." >&2
             exit 1
           fi
 
-      - name: Archive AeroTest JSON & Standalone HTML Report
+      - name: Execute AeroTest Real-Device Gate & Save Reports
+        id: run_gate
+        shell: bash
+        env:
+          INPUT_CASE_PATH: ${{ inputs.case_path }}
+          INPUT_DEVICE_SERIALS: ${{ inputs.device_serials }}
+          INPUT_SUITE_ID: ${{ inputs.suite_id }}
+        run: |
+          set -euo pipefail
+          CASE_PATH="${INPUT_CASE_PATH:-examples/checkout-smoke-case.yaml}"
+          if [ ! -f "$CASE_PATH" ]; then
+            echo "::error::Test case file not found: ${CASE_PATH}" >&2
+            exit 2
+          fi
+
+          RUN_ARGS=(
+            run "$CASE_PATH"
+            --server "$AEROTEST_SERVER_URL"
+            --token "$AEROTEST_API_TOKEN"
+            --wait
+            --junit aerotest-junit.xml
+            --json
+          )
+          if [ -n "${INPUT_DEVICE_SERIALS:-}" ]; then
+            RUN_ARGS+=(--serial "$INPUT_DEVICE_SERIALS")
+          fi
+
+          # Capture exit code without aborting early under `set -e` so JSON & JUnit artifacts,
+          # outputs, and step summary are ALWAYS written before enforcing the release gate.
+          # Exit codes: 0 = passed, 1 = test/assertion failed, 2 = CLI/YAML/connection error.
+          EXIT_CODE=0
+          aerotest "${RUN_ARGS[@]}" > aerotest-report.json || EXIT_CODE=$?
+
+          # Team / Enterprise alternative: trigger a saved multi-device Engineering Suite via CI Webhook:
+          #   curl -fsSL --proto '=https' --tlsv1.2 -X POST \
+          #     -H "X-AeroTest-Webhook-Token: ${AEROTEST_WEBHOOK_TOKEN}" \
+          #     -H "Content-Type: application/json" \
+          #     -d "{\"artifactPath\":\"${APP_ARTIFACT_PATH}\",\"wait\":true}" \
+          #     "${AEROTEST_SERVER_URL%/}/api/v1/webhooks/suites/${INPUT_SUITE_ID:-suite_checkout_core}/trigger" \
+          #     > aerotest-report.json
+
+          VERDICT="$(jq -r '.verdict // .status // "ERROR"' aerotest-report.json 2>/dev/null || echo "ERROR")"
+          RUN_ID="$(jq -r '.runId // .suiteRunId // .id // ""' aerotest-report.json 2>/dev/null || echo "")"
+
+          {
+            echo "verdict=${VERDICT}"
+            echo "run_id=${RUN_ID}"
+            echo "exit_code=${EXIT_CODE}"
+          } >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### AeroTest Real-Device Regression Gate"
+            echo ""
+            echo "| Metric | Value |"
+            echo "| :--- | :--- |"
+            echo "| **Case** | \`${CASE_PATH}\` |"
+            echo "| **Verdict** | \`${VERDICT}\` |"
+            echo "| **Run ID** | \`${RUN_ID:-n/a}\` |"
+            echo "| **Exit Code** | \`${EXIT_CODE}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "::error::AeroTest 3-State Quality Gate blocked merge: exit=${EXIT_CODE}, verdict=${VERDICT}, runId=${RUN_ID:-n/a}" >&2
+            exit "$EXIT_CODE"
+          fi
+
+      - name: Archive AeroTest JSON & JUnit XML Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aerotest-real-device-report-${{ steps.run_suite.outputs.suite_run_id || github.run_id }}
+          name: aerotest-real-device-report-${{ steps.run_gate.outputs.run_id || github.run_id }}
           path: |
-            aerotest-suite-report.json
+            aerotest-report.json
+            aerotest-junit.xml
+          if-no-files-found: warn
           retention-days: 14

@@ -16,6 +16,52 @@
       --text-muted: #71717A;
       --action-ink: #18181B;
       --action-ink-text: #FFFFFF;
+      --status-danger: #DC2626;
+      --status-danger-bg: rgba(220, 38, 38, 0.08);
+      --status-warn: #B45309;
+      --status-warn-bg: rgba(217, 119, 6, 0.1);
+      --status-ok: #15803D;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-canvas: #0C0C0D;
+        --bg-surface: #111113;
+        --bg-elevated: #18181B;
+        --border-subtle: #222226;
+        --border-strong: #323238;
+        --text-primary: #F4F4F5;
+        --text-secondary: #A1A1AA;
+        --text-muted: #8E8E98;
+        --action-ink: #F4F4F5;
+        --action-ink-text: #09090B;
+        --status-danger: #F87171;
+        --status-danger-bg: rgba(239, 68, 68, 0.14);
+        --status-warn: #FBBF24;
+        --status-warn-bg: rgba(245, 158, 11, 0.14);
+        --status-ok: #4ADE80;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-canvas: #0C0C0D;
+      --bg-surface: #111113;
+      --bg-elevated: #18181B;
+      --border-subtle: #222226;
+      --border-strong: #323238;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #8E8E98;
+      --action-ink: #F4F4F5;
+      --action-ink-text: #09090B;
+      --status-danger: #F87171;
+      --status-danger-bg: rgba(239, 68, 68, 0.14);
+      --status-warn: #FBBF24;
+      --status-warn-bg: rgba(245, 158, 11, 0.14);
+      --status-ok: #4ADE80;
+      color-scheme: dark;
     }
 
     * {
@@ -28,23 +74,24 @@
       background: var(--bg-canvas);
       color: var(--text-primary);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-      padding: 24px;
+      padding: 18px 24px;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1360px;
+      max-width: 1400px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
     .bar {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 16px 20px;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -55,6 +102,7 @@
     h1 {
       font-size: 16px;
       font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
     .desc {
@@ -63,48 +111,155 @@
       margin-top: 2px;
     }
 
-    .config-row {
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    input, select, button {
+    .config-grid {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .checkbox-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-field input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--action-ink);
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    button {
       height: 32px;
       border-radius: 8px;
       font-size: 12px;
     }
 
-    input, select {
+    input[type="text"],
+    input[type="password"],
+    select {
       border: 1px solid var(--border-subtle);
       background: var(--bg-canvas);
       color: var(--text-primary);
       padding: 0 10px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      transition: border-color 120ms ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
+    input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: var(--bg-elevated);
     }
 
     input.host {
-      width: 240px;
+      width: 220px;
+    }
+
+    input.target {
+      width: 170px;
     }
 
     input.token {
-      width: 260px;
+      width: 220px;
     }
 
     button {
-      padding: 0 14px;
+      padding: 0 12px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--text-secondary);
       font-weight: 500;
       cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
     }
 
-    button.active, button.primary {
+    button:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    button.active,
+    button.primary {
       background: var(--action-ink);
       color: var(--action-ink-text);
       border-color: transparent;
+    }
+
+    button.active:hover,
+    button.primary:hover {
+      opacity: 0.92;
+      color: var(--action-ink-text);
+    }
+
+    .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .banner {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .banner.visible {
+      display: block;
+    }
+
+    .banner.error {
+      background: var(--status-danger-bg);
+      color: var(--status-danger);
+      border: 1px solid var(--status-danger);
+    }
+
+    .banner.warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn);
+      border: 1px solid var(--status-warn);
     }
 
     .frame-shell {
@@ -112,16 +267,27 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       overflow: hidden;
-      height: 760px;
+      height: calc(100vh - 230px);
+      min-height: 460px;
       display: flex;
       flex-direction: column;
     }
 
-    .frame-meta {
+    .frame-toolbar {
       padding: 8px 14px;
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .frame-meta {
+      flex: 1;
+      min-width: 240px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -129,10 +295,92 @@
       text-overflow: ellipsis;
     }
 
+    .width-presets {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .width-presets span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .width-presets button {
+      height: 26px;
+      padding: 0 9px;
+      font-size: 11px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    .frame-stage {
+      flex: 1;
+      background: var(--bg-canvas);
+      display: flex;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .frame-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      transition: width 160ms ease;
+    }
+
+    .frame-viewport.constrained {
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+
     iframe {
       width: 100%;
       flex: 1;
       border: 0;
+    }
+
+    iframe[hidden] {
+      display: none;
+    }
+
+    .placeholder {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 32px 24px;
+      color: var(--text-secondary);
+    }
+
+    .placeholder[hidden] {
+      display: none;
+    }
+
+    .placeholder h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .placeholder p {
+      max-width: 560px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .placeholder code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--text-primary);
+      font-size: 11px;
     }
   </style>
 </head>
@@ -146,92 +394,479 @@
         </p>
       </div>
 
-      <div class="config-row">
-        <button type="button" id="modeFullBtn" class="active">
+      <div class="header-actions">
+        <button type="button" id="modeFullBtn" class="active" aria-pressed="true">
           整站完整嵌入 (layout=full)
         </button>
-        <button type="button" id="modeChromelessBtn">
+        <button type="button" id="modeChromelessBtn" aria-pressed="false">
           单视图无框嵌入 (layout=chromeless)
+        </button>
+        <button type="button" id="themeToggleBtn" aria-label="切换亮色或暗色主题">
+          主题: 自动
         </button>
       </div>
     </header>
 
     <section class="bar">
-      <div class="config-row">
-        <input id="hostInput" class="host" type="text" value="http://127.0.0.1:8080" aria-label="AeroTest 服务地址" />
-        <select id="scopeSelect" aria-label="嵌入作用域">
-          <option value="workspace">scope=workspace (全工作区)</option>
-          <option value="device">scope=device (锁定单台真机)</option>
-          <option value="run">scope=run (锁定单份报告)</option>
-        </select>
-        <input id="targetInput" type="text" placeholder="targetId (serial 或 runId)" aria-label="目标设备或报告 ID" />
-        <select id="readonlySelect" aria-label="读写权限">
-          <option value="1">readonly=1 (只读观摩)</option>
-          <option value="0">readonly=0 (允许交互)</option>
-        </select>
-        <input id="tokenInput" class="token" type="text" placeholder="粘贴签发的 at_emb_... 令牌" aria-label="embedToken" />
-        <button type="button" id="applyBtn" class="primary">加载嵌入视图</button>
+      <div class="config-grid">
+        <div class="field">
+          <label for="hostInput">AeroTest 服务地址 (仅 http/https)</label>
+          <input
+            id="hostInput"
+            class="host"
+            type="text"
+            value="http://127.0.0.1:8080"
+            placeholder="https://aerotest.internal"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="field">
+          <label for="scopeSelect">嵌入作用域 (scope)</label>
+          <select id="scopeSelect">
+            <option value="workspace">workspace (全工作区)</option>
+            <option value="device">device (锁定单台真机)</option>
+            <option value="run">run (锁定单份报告)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="targetInput">目标 ID (targetId)</label>
+          <input
+            id="targetInput"
+            class="target"
+            type="text"
+            placeholder="workspace 模式无需填写"
+            disabled
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="field">
+          <label for="readonlySelect">读写权限 (readonly)</label>
+          <select id="readonlySelect">
+            <option value="1">1 (只读观摩)</option>
+            <option value="0">0 (允许交互)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tokenInput">签名令牌 (embedToken)</label>
+          <input
+            id="tokenInput"
+            class="token"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="粘贴签发的 at_emb_... 令牌"
+          />
+        </div>
+
+        <label class="checkbox-field" for="hideBrandingCheck">
+          <input id="hideBrandingCheck" type="checkbox" />
+          <span>隐藏品牌角标 (hideBranding=1)</span>
+        </label>
+
+        <div class="actions-group">
+          <button type="button" id="copyHtmlBtn">复制 &lt;iframe&gt; HTML</button>
+          <button type="button" id="applyBtn" class="primary">加载嵌入视图</button>
+        </div>
       </div>
+
+      <div id="validationError" class="banner error" role="alert" aria-live="assertive"></div>
+      <div id="statusNotice" class="banner warn" role="status" aria-live="polite"></div>
     </section>
 
     <main class="frame-shell">
-      <div id="urlPreview" class="frame-meta">URL: --</div>
-      <iframe
-        id="aerotestFrame"
-        title="AeroTest Embedded Studio"
-        allow="clipboard-read; clipboard-write"
-        loading="lazy"
-      ></iframe>
+      <div class="frame-toolbar">
+        <div id="urlPreview" class="frame-meta">iframe src (预览已脱敏): --</div>
+        <div class="width-presets" role="group" aria-label="视口宽度预设">
+          <span>视口宽度:</span>
+          <button type="button" data-width="480px">480px</button>
+          <button type="button" data-width="960px">960px</button>
+          <button type="button" data-width="100%" class="active">100%</button>
+        </div>
+      </div>
+
+      <div class="frame-stage">
+        <div id="frameViewport" class="frame-viewport">
+          <div id="framePlaceholder" class="placeholder">
+            <h2>尚未加载嵌入式 AeroTest 视图</h2>
+            <p>
+              请先确认服务地址与作用域，通过 <code>POST /api/v1/embed/tokens</code> 签发短时效受限
+              <code>at_emb_...</code> 令牌后粘贴至上方，再点击「加载嵌入视图」。
+            </p>
+            <p>
+              安全策略：上方地址栏仅允许 <code>http://</code> 或 <code>https://</code> 协议，URL 预览会自动脱敏
+              <code>embedToken=***</code>，且 <code>readonly=1</code> 时会自动移除 <code>clipboard-read</code> 权限。
+            </p>
+          </div>
+          <iframe
+            id="aerotestFrame"
+            title="AeroTest Embedded Studio"
+            allow="clipboard-write"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+            hidden
+          ></iframe>
+        </div>
+      </div>
     </main>
   </div>
 
   <script>
     (function () {
       let currentLayout = "full";
+      let currentWidth = "100%";
+      let hasLoadedFrame = false;
+      let copyResetTimer = null;
 
-      function buildUrl() {
-        const base = document.getElementById("hostInput").value.trim().replace(/\/+$/, "") || "http://127.0.0.1:8080";
-        const scope = document.getElementById("scopeSelect").value;
-        const targetId = document.getElementById("targetInput").value.trim();
-        const readonly = document.getElementById("readonlySelect").value;
-        const token = document.getElementById("tokenInput").value.trim();
+      const hostInput = document.getElementById("hostInput");
+      const scopeSelect = document.getElementById("scopeSelect");
+      const targetInput = document.getElementById("targetInput");
+      const readonlySelect = document.getElementById("readonlySelect");
+      const tokenInput = document.getElementById("tokenInput");
+      const hideBrandingCheck = document.getElementById("hideBrandingCheck");
+      const urlPreview = document.getElementById("urlPreview");
+      const validationError = document.getElementById("validationError");
+      const statusNotice = document.getElementById("statusNotice");
+      const frame = document.getElementById("aerotestFrame");
+      const placeholder = document.getElementById("framePlaceholder");
+      const frameViewport = document.getElementById("frameViewport");
+      const modeFullBtn = document.getElementById("modeFullBtn");
+      const modeChromelessBtn = document.getElementById("modeChromelessBtn");
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const copyHtmlBtn = document.getElementById("copyHtmlBtn");
+      const applyBtn = document.getElementById("applyBtn");
 
-        const params = new URLSearchParams();
-        params.set("embed", "1");
-        params.set("layout", currentLayout);
-        params.set("scope", scope);
-        if (scope !== "workspace" && targetId) {
-          params.set("targetId", targetId);
+      function showError(msg) {
+        if (msg) {
+          validationError.textContent = msg;
+          validationError.classList.add("visible");
+        } else {
+          validationError.textContent = "";
+          validationError.classList.remove("visible");
         }
-        params.set("readonly", readonly);
-        if (token) {
-          params.set("embedToken", token);
-        }
-        return base + "/?" + params.toString();
       }
 
-      function refreshFrame() {
-        const url = buildUrl();
-        document.getElementById("urlPreview").textContent = "iframe src: " + url;
-        document.getElementById("aerotestFrame").src = url;
+      function showNotice(msg) {
+        if (msg) {
+          statusNotice.textContent = msg;
+          statusNotice.classList.add("visible");
+        } else {
+          statusNotice.textContent = "";
+          statusNotice.classList.remove("visible");
+        }
       }
 
-      document.getElementById("modeFullBtn").addEventListener("click", function () {
-        currentLayout = "full";
-        this.classList.add("active");
-        document.getElementById("modeChromelessBtn").classList.remove("active");
-        refreshFrame();
+      function parseAndValidateHost(rawHost) {
+        const trimmed = rawHost.trim();
+        if (!trimmed) {
+          return { ok: false, error: "请填写 AeroTest 服务地址（仅支持 http:// 或 https://）。" };
+        }
+        let parsed;
+        try {
+          parsed = new URL(trimmed);
+        } catch (_err) {
+          return { ok: false, error: "服务地址格式无效，请填写合法的 http:// 或 https:// URL。" };
+        }
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+          return {
+            ok: false,
+            error: "已拦截不安全协议 (" + parsed.protocol + ")：仅允许 http: 或 https: 服务地址。"
+          };
+        }
+        return { ok: true, url: parsed };
+      }
+
+      function computeAllowPolicy(readonlyValue) {
+        return readonlyValue === "1" ? "clipboard-write" : "clipboard-read; clipboard-write";
+      }
+
+      function escapeHtmlAttr(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function buildEmbedConfig(options) {
+        const strict = Boolean(options && options.strict);
+        const hostResult = parseAndValidateHost(hostInput.value);
+        if (!hostResult.ok) {
+          return { ok: false, error: hostResult.error, focusEl: hostInput };
+        }
+
+        const scope = scopeSelect.value;
+        const targetId = targetInput.value.trim();
+        const readonly = readonlySelect.value;
+        const token = tokenInput.value.trim();
+        const hideBranding = hideBrandingCheck.checked;
+
+        if (strict && scope !== "workspace" && !targetId) {
+          return {
+            ok: false,
+            error:
+              scope === "device"
+                ? "当 scope=device 时必须填写目标设备 serial (targetId)。"
+                : "当 scope=run 时必须填写目标报告 runId (targetId)。",
+            focusEl: targetInput
+          };
+        }
+
+        const basePath = hostResult.url.pathname.replace(/\/+$/, "") + "/";
+
+        function makeUrl(tokenDisplayMode) {
+          const out = new URL(hostResult.url.origin + basePath);
+          out.searchParams.set("embed", "1");
+          out.searchParams.set("layout", currentLayout);
+          out.searchParams.set("scope", scope);
+          if (scope !== "workspace" && targetId) {
+            out.searchParams.set("targetId", targetId);
+          }
+          out.searchParams.set("readonly", readonly);
+          if (hideBranding) {
+            out.searchParams.set("hideBranding", "1");
+          }
+          if (tokenDisplayMode === "real" && token) {
+            out.searchParams.set("embedToken", token);
+          } else if (tokenDisplayMode === "masked" && token) {
+            out.searchParams.set("embedToken", "***");
+          } else if (tokenDisplayMode === "placeholder") {
+            out.searchParams.set("embedToken", "at_emb_YOUR_SCOPED_TOKEN");
+          }
+          return out.toString();
+        }
+
+        return {
+          ok: true,
+          realUrl: makeUrl("real"),
+          maskedUrl: makeUrl("masked"),
+          snippetUrl: makeUrl("placeholder"),
+          allow: computeAllowPolicy(readonly),
+          hasToken: Boolean(token)
+        };
+      }
+
+      function syncScopeControl() {
+        const isWorkspace = scopeSelect.value === "workspace";
+        targetInput.disabled = isWorkspace;
+        if (isWorkspace) {
+          targetInput.placeholder = "workspace 模式无需填写";
+        } else if (scopeSelect.value === "device") {
+          targetInput.placeholder = "必填：设备 serial (如 R5CT123)";
+        } else {
+          targetInput.placeholder = "必填：报告 runId";
+        }
+      }
+
+      function updatePreviewOnly() {
+        const cfg = buildEmbedConfig({ strict: false });
+        if (!cfg.ok) {
+          urlPreview.textContent = "iframe src (配置无效): " + cfg.error;
+          return;
+        }
+        urlPreview.textContent = "iframe src (预览已脱敏): " + cfg.maskedUrl;
+      }
+
+      function loadEmbeddedFrame() {
+        const cfg = buildEmbedConfig({ strict: true });
+        if (!cfg.ok) {
+          showError(cfg.error);
+          if (cfg.focusEl && !cfg.focusEl.disabled) {
+            cfg.focusEl.focus();
+          }
+          return;
+        }
+        showError("");
+        if (!cfg.hasToken) {
+          showNotice(
+            "提示：当前未填写 embedToken，仅适用于本地 127.0.0.1 免鉴权调试；局域网或生产集成请使用 POST /api/v1/embed/tokens 签发的短时效令牌。"
+          );
+        } else {
+          showNotice("");
+        }
+
+        frame.setAttribute("allow", cfg.allow);
+        frame.setAttribute("referrerpolicy", "no-referrer");
+        urlPreview.textContent = "iframe src (预览已脱敏): " + cfg.maskedUrl;
+        placeholder.hidden = true;
+        frame.hidden = false;
+        frame.src = cfg.realUrl;
+        hasLoadedFrame = true;
+      }
+
+      function setLayout(nextLayout) {
+        currentLayout = nextLayout;
+        const isFull = nextLayout === "full";
+        modeFullBtn.classList.toggle("active", isFull);
+        modeFullBtn.setAttribute("aria-pressed", String(isFull));
+        modeChromelessBtn.classList.toggle("active", !isFull);
+        modeChromelessBtn.setAttribute("aria-pressed", String(!isFull));
+        updatePreviewOnly();
+        if (hasLoadedFrame) {
+          loadEmbeddedFrame();
+        }
+      }
+
+      function applyViewportWidth(widthValue) {
+        currentWidth = widthValue;
+        frameViewport.style.width = widthValue;
+        frameViewport.classList.toggle("constrained", widthValue !== "100%");
+        const buttons = document.querySelectorAll(".width-presets button");
+        buttons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-width") === widthValue);
+        });
+      }
+
+      function getEffectiveDarkMode() {
+        const explicit = document.documentElement.getAttribute("data-theme");
+        if (explicit === "dark") return true;
+        if (explicit === "light") return false;
+        return Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      }
+
+      function refreshThemeButtonLabel() {
+        const explicit = document.documentElement.getAttribute("data-theme");
+        if (explicit === "dark") {
+          themeToggleBtn.textContent = "主题: 暗色";
+        } else if (explicit === "light") {
+          themeToggleBtn.textContent = "主题: 亮色";
+        } else {
+          themeToggleBtn.textContent = getEffectiveDarkMode() ? "主题: 跟随系统 (暗)" : "主题: 跟随系统 (亮)";
+        }
+      }
+
+      function buildSafeIframeSnippet(cfg) {
+        const styleWidth = currentWidth === "100%" ? "100%" : currentWidth;
+        return [
+          "<!-- Replace embedToken with a freshly issued short-lived token from POST /api/v1/embed/tokens -->",
+          "<iframe",
+          '  src="' + escapeHtmlAttr(cfg.snippetUrl) + '"',
+          '  title="AeroTest Embedded Studio"',
+          '  allow="' + escapeHtmlAttr(cfg.allow) + '"',
+          '  referrerpolicy="no-referrer"',
+          '  loading="lazy"',
+          '  style="width: ' + styleWidth + '; height: 680px; border: 0;"',
+          "></iframe>"
+        ].join("\n");
+      }
+
+      function setCopyFeedback(label) {
+        copyHtmlBtn.textContent = label;
+        if (copyResetTimer) {
+          clearTimeout(copyResetTimer);
+        }
+        copyResetTimer = setTimeout(function () {
+          copyHtmlBtn.textContent = "复制 <iframe> HTML";
+          copyResetTimer = null;
+        }, 2000);
+      }
+
+      function copyIframeHtml() {
+        const cfg = buildEmbedConfig({ strict: true });
+        if (!cfg.ok) {
+          showError(cfg.error);
+          if (cfg.focusEl && !cfg.focusEl.disabled) {
+            cfg.focusEl.focus();
+          }
+          return;
+        }
+        showError("");
+        const snippet = buildSafeIframeSnippet(cfg);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard
+            .writeText(snippet)
+            .then(function () {
+              setCopyFeedback("已复制 (Token 已脱敏)");
+            })
+            .catch(function () {
+              fallbackCopyText(snippet);
+            });
+        } else {
+          fallbackCopyText(snippet);
+        }
+      }
+
+      function fallbackCopyText(text) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (_err) {
+          copied = false;
+        }
+        document.body.removeChild(area);
+        setCopyFeedback(copied ? "已复制 (Token 已脱敏)" : "复制失败，请手动复制");
+      }
+
+      modeFullBtn.addEventListener("click", function () {
+        setLayout("full");
       });
 
-      document.getElementById("modeChromelessBtn").addEventListener("click", function () {
-        currentLayout = "chromeless";
-        this.classList.add("active");
-        document.getElementById("modeFullBtn").classList.remove("active");
-        refreshFrame();
+      modeChromelessBtn.addEventListener("click", function () {
+        setLayout("chromeless");
       });
 
-      document.getElementById("applyBtn").addEventListener("click", refreshFrame);
-      refreshFrame();
+      themeToggleBtn.addEventListener("click", function () {
+        const nextDark = !getEffectiveDarkMode();
+        document.documentElement.setAttribute("data-theme", nextDark ? "dark" : "light");
+        refreshThemeButtonLabel();
+      });
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        if (typeof mq.addEventListener === "function") {
+          mq.addEventListener("change", refreshThemeButtonLabel);
+        }
+      }
+
+      scopeSelect.addEventListener("change", function () {
+        syncScopeControl();
+        showError("");
+        updatePreviewOnly();
+      });
+
+      [hostInput, targetInput, readonlySelect, tokenInput, hideBrandingCheck].forEach(function (el) {
+        el.addEventListener("input", function () {
+          showError("");
+          updatePreviewOnly();
+        });
+        el.addEventListener("change", function () {
+          showError("");
+          updatePreviewOnly();
+        });
+      });
+
+      [hostInput, targetInput, tokenInput].forEach(function (el) {
+        el.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            loadEmbeddedFrame();
+          }
+        });
+      });
+
+      document.querySelectorAll(".width-presets button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyViewportWidth(btn.getAttribute("data-width") || "100%");
+        });
+      });
+
+      copyHtmlBtn.addEventListener("click", copyIframeHtml);
+      applyBtn.addEventListener("click", loadEmbeddedFrame);
+
+      syncScopeControl();
+      refreshThemeButtonLabel();
+      applyViewportWidth("100%");
+      updatePreviewOnly();
     })();
   </script>
 </body>

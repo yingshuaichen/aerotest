@@ -8,14 +8,15 @@
 #     explicitly opts in via `AEROTEST_ALLOW_MIRROR_CHECKSUM=1`.
 # License: MIT
 
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $ErrorActionPreference = "Stop"
 
-$Repo = if ($env:AEROTEST_REPO) { $env:AEROTEST_REPO } else { "yingshuaichen/aerotest" }
-$Version = if ($env:AEROTEST_VERSION) { $env:AEROTEST_VERSION } else { "latest" }
-$InstallDir = if ($env:AEROTEST_INSTALL_DIR) { $env:AEROTEST_INSTALL_DIR } else { Join-Path $HOME ".aerotest\bin" }
-$PrimaryBase = if ($env:AEROTEST_GITHUB_BASE) { $env:AEROTEST_GITHUB_BASE.TrimEnd("/") } else { "https://github.com" }
-$CnMirrorBase = if ($env:AEROTEST_CN_MIRROR) { $env:AEROTEST_CN_MIRROR.TrimEnd("/") } else { "https://gh-proxy.com/https://github.com" }
+$Repo = if ($env:AEROTEST_REPO) { $env:AEROTEST_REPO.Trim() } else { "yingshuaichen/aerotest" }
+$Version = if ($env:AEROTEST_VERSION) { $env:AEROTEST_VERSION.Trim() } else { "latest" }
+$InstallDir = if ($env:AEROTEST_INSTALL_DIR) { $env:AEROTEST_INSTALL_DIR.Trim() } else { Join-Path $HOME ".aerotest\bin" }
+$PrimaryBase = if ($env:AEROTEST_GITHUB_BASE) { $env:AEROTEST_GITHUB_BASE.Trim().TrimEnd("/") } else { "https://github.com" }
+$CnMirrorBase = if ($env:AEROTEST_CN_MIRROR) { $env:AEROTEST_CN_MIRROR.Trim().TrimEnd("/") } else { "https://gh-proxy.com/https://github.com" }
+$CustomMirrorBase = if ($env:AEROTEST_MIRROR) { $env:AEROTEST_MIRROR.Trim().TrimEnd("/") } else { "" }
 $FallbackVersion = "1.5.1"
 $AllowMirrorChecksum = ($env:AEROTEST_ALLOW_MIRROR_CHECKSUM -eq "1")
 $PinnedSha256 = if ($env:AEROTEST_EXPECTED_SHA256) { $env:AEROTEST_EXPECTED_SHA256.Trim().ToLowerInvariant() } else { "" }
@@ -28,18 +29,51 @@ function Test-ValidSha256([string]$Candidate) {
   return [bool]($Candidate -and ($Candidate -match "^[0-9a-f]{64}$"))
 }
 
+function Test-ValidRepo([string]$Candidate) {
+  if (-not $Candidate -or $Candidate.Contains("..")) {
+    return $false
+  }
+  return [bool]($Candidate -match "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
+}
+
+function Test-ValidSemverTag([string]$Candidate) {
+  if (-not $Candidate -or $Candidate.Contains("..")) {
+    return $false
+  }
+  return [bool]($Candidate -match "^v?[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$")
+}
+
+function Test-ValidHttpsBase([string]$Candidate) {
+  return [bool]($Candidate -and ($Candidate -match "^https://\S+$"))
+}
+
 function Get-TargetArch {
-  $rawArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
+  $rawArch = ""
+  try {
+    $rawArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
+  } catch {
+    $rawArch = ""
+  }
+  if (-not $rawArch) {
+    $rawArch = if ($env:PROCESSOR_ARCHITEW6432) {
+      $env:PROCESSOR_ARCHITEW6432.ToLowerInvariant()
+    } elseif ($env:PROCESSOR_ARCHITECTURE) {
+      $env:PROCESSOR_ARCHITECTURE.ToLowerInvariant()
+    } else {
+      ""
+    }
+  }
   switch ($rawArch) {
     "x64"   { return "amd64" }
+    "amd64" { return "amd64" }
     "arm64" { return "arm64" }
     default { throw "Unsupported Windows CPU architecture: $rawArch (expected amd64 or arm64)." }
   }
 }
 
 function Select-DownloadBase {
-  if ($env:AEROTEST_MIRROR) {
-    return $env:AEROTEST_MIRROR.TrimEnd("/")
+  if ($CustomMirrorBase) {
+    return $CustomMirrorBase
   }
   try {
     $null = Invoke-WebRequest -Uri "$PrimaryBase/$Repo" -Method Head -TimeoutSec 4 -UseBasicParsing
@@ -52,12 +86,16 @@ function Select-DownloadBase {
 
 function Invoke-ArchiveDownloadWithFallback([string]$RelPath, [string]$OutFile, [string]$PreferredBase) {
   try {
-    Invoke-WebRequest -Uri "$PreferredBase/$RelPath" -OutFile $OutFile -TimeoutSec 120 -UseBasicParsing
+    Invoke-WebRequest -Uri "$PreferredBase/$RelPath" -OutFile $OutFile -TimeoutSec 300 -UseBasicParsing
     return
   } catch {
-    $FallbackBase = if ($PreferredBase -eq $CnMirrorBase) { $PrimaryBase } else { $CnMirrorBase }
-    Write-AeroInfo "Primary archive download failed; retrying via fallback endpoint: $FallbackBase/$RelPath"
-    Invoke-WebRequest -Uri "$FallbackBase/$RelPath" -OutFile $OutFile -TimeoutSec 120 -UseBasicParsing
+    # Primary falls back to CN mirror; both CN mirror and custom AEROTEST_MIRROR fall back to authoritative PrimaryBase
+    $FallbackBase = if ($PreferredBase -eq $PrimaryBase) { $CnMirrorBase } else { $PrimaryBase }
+    if ($FallbackBase -eq $PreferredBase) {
+      throw
+    }
+    Write-AeroInfo "Preferred archive download failed; retrying via fallback endpoint: $FallbackBase/$RelPath"
+    Invoke-WebRequest -Uri "$FallbackBase/$RelPath" -OutFile $OutFile -TimeoutSec 300 -UseBasicParsing
   }
 }
 
@@ -67,13 +105,54 @@ function Invoke-AuthoritativeChecksumDownload([string]$RelPath, [string]$OutFile
     return
   } catch {
     if ($AllowMirrorChecksum) {
-      $MirrorBase = if ($env:AEROTEST_MIRROR) { $env:AEROTEST_MIRROR.TrimEnd("/") } else { $CnMirrorBase }
+      $MirrorBase = if ($CustomMirrorBase) { $CustomMirrorBase } else { $CnMirrorBase }
       Write-AeroInfo "WARNING: Official GitHub checksum endpoint unreachable; fetching SHA256SUMS.txt from mirror because AEROTEST_ALLOW_MIRROR_CHECKSUM=1 is set."
       Invoke-WebRequest -Uri "$MirrorBase/$RelPath" -OutFile $OutFile -TimeoutSec 30 -UseBasicParsing
       return
     }
     throw "Failed to fetch authoritative SHA256SUMS.txt from official GitHub ($PrimaryBase). Pin AEROTEST_EXPECTED_SHA256=<64-hex-sha256> or explicitly opt in via AEROTEST_ALLOW_MIRROR_CHECKSUM=1."
   }
+}
+
+function Resolve-RedirectTag([string]$Url) {
+  try {
+    $Resp = Invoke-WebRequest -Uri $Url -MaximumRedirection 5 -TimeoutSec 10 -UseBasicParsing
+    $FinalUri = ""
+    if ($Resp.BaseResponse -and $Resp.BaseResponse.ResponseUri) {
+      $FinalUri = [string]$Resp.BaseResponse.ResponseUri.AbsoluteUri
+    } elseif ($Resp.BaseResponse -and $Resp.BaseResponse.RequestMessage -and $Resp.BaseResponse.RequestMessage.RequestUri) {
+      $FinalUri = [string]$Resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri
+    }
+    if ($FinalUri -match "/releases/tag/([^/?#]+)") {
+      $Candidate = $Matches[1]
+      if (Test-ValidSemverTag $Candidate) {
+        return $Candidate
+      }
+    }
+  } catch {
+    return ""
+  }
+  return ""
+}
+
+if (-not (Test-ValidRepo $Repo)) {
+  throw "Invalid AEROTEST_REPO value '$Repo' (expected owner/repo)."
+}
+
+if (($Version -ne "latest") -and (-not (Test-ValidSemverTag $Version))) {
+  throw "Invalid AEROTEST_VERSION value '$Version' (expected 'latest' or semantic version such as v1.3.0)."
+}
+
+if (-not (Test-ValidHttpsBase $PrimaryBase)) {
+  throw "Invalid AEROTEST_GITHUB_BASE '$PrimaryBase' (must use https://)."
+}
+
+if (-not (Test-ValidHttpsBase $CnMirrorBase)) {
+  throw "Invalid AEROTEST_CN_MIRROR '$CnMirrorBase' (must use https://)."
+}
+
+if ($CustomMirrorBase -and (-not (Test-ValidHttpsBase $CustomMirrorBase))) {
+  throw "Invalid AEROTEST_MIRROR '$CustomMirrorBase' (must use https://)."
 }
 
 if ($PinnedSha256 -and -not (Test-ValidSha256 $PinnedSha256)) {
@@ -84,27 +163,16 @@ $Arch = Get-TargetArch
 $ChecksumsName = "SHA256SUMS.txt"
 
 if ($Version -eq "latest") {
-  $ResolvedTag = ""
-  try {
-    $Resp = Invoke-WebRequest -Uri "$PrimaryBase/$Repo/releases/latest" -MaximumRedirection 5 -TimeoutSec 8 -UseBasicParsing
-    $FinalUri = ""
-    if ($Resp.BaseResponse -and $Resp.BaseResponse.ResponseUri) {
-      $FinalUri = [string]$Resp.BaseResponse.ResponseUri.AbsoluteUri
-    } elseif ($Resp.BaseResponse -and $Resp.BaseResponse.RequestMessage -and $Resp.BaseResponse.RequestMessage.RequestUri) {
-      $FinalUri = [string]$Resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri
-    }
-    if ($FinalUri -match "/releases/tag/([^/?#]+)") {
-      $ResolvedTag = $Matches[1]
-    }
-  } catch {
-    $ResolvedTag = ""
-  }
+  $ResolvedTag = Resolve-RedirectTag "$PrimaryBase/$Repo/releases/latest"
 
   if (-not $ResolvedTag) {
     try {
-      $ReleaseMeta = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ "User-Agent" = "AeroTest-Installer" } -TimeoutSec 10
+      $ReleaseMeta = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ "User-Agent" = "AeroTest-Installer" } -TimeoutSec 15
       if ($ReleaseMeta -and $ReleaseMeta.tag_name) {
-        $ResolvedTag = [string]$ReleaseMeta.tag_name
+        $ApiCandidate = [string]$ReleaseMeta.tag_name
+        if (Test-ValidSemverTag $ApiCandidate) {
+          $ResolvedTag = $ApiCandidate
+        }
       }
     } catch {
       $ResolvedTag = ""
@@ -112,18 +180,28 @@ if ($Version -eq "latest") {
   }
 
   if (-not $ResolvedTag) {
+    $MirrorTagBase = if ($CustomMirrorBase) { $CustomMirrorBase } else { $CnMirrorBase }
+    $ResolvedTag = Resolve-RedirectTag "$MirrorTagBase/$Repo/releases/latest"
+  }
+
+  if (-not $ResolvedTag) {
+    Write-AeroInfo "WARNING: Unable to query latest release version from GitHub or mirror; falling back to v$FallbackVersion."
     $ResolvedTag = $FallbackVersion
+  }
+
+  if (-not (Test-ValidSemverTag $ResolvedTag)) {
+    throw "Resolved release tag '$ResolvedTag' failed semantic version validation."
   }
 
   $CleanVer = $ResolvedTag.TrimStart("v")
   $Version = "v$CleanVer"
-  $ReleasePrefix = "$Repo/releases/download/v$CleanVer"
-  $ArchiveName = "aerotest-v$CleanVer-windows-$Arch.zip"
 } else {
   $CleanVer = $Version.TrimStart("v")
-  $ReleasePrefix = "$Repo/releases/download/v$CleanVer"
-  $ArchiveName = "aerotest-v$CleanVer-windows-$Arch.zip"
+  $Version = "v$CleanVer"
 }
+
+$ReleasePrefix = "$Repo/releases/download/v$CleanVer"
+$ArchiveName = "aerotest-v$CleanVer-windows-$Arch.zip"
 
 $BaseUrl = Select-DownloadBase
 $TmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("aerotest_install_" + [System.Guid]::NewGuid().ToString("N"))
@@ -145,7 +223,7 @@ try {
     foreach ($Line in Get-Content -Path $ChecksumsPath) {
       $Parts = $Line.Trim() -split "\s+"
       if ($Parts.Count -ge 2) {
-        $FileName = $Parts[1].TrimStart("*")
+        $FileName = ($Parts[1].TrimStart("*")) -replace '^\./', ''
         if ($FileName -eq $ArchiveName) {
           $ExpectedHash = $Parts[0].ToLowerInvariant()
           break
@@ -172,20 +250,24 @@ try {
   New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
 
   $Installed = 0
+  $InstalledUnified = $false
   foreach ($Bin in @("aerotest.exe", "aerotest-server.exe", "aerotest-agent.exe")) {
-    $Candidate = Join-Path $ExtractDir $Bin
-    if (Test-Path $Candidate) {
+    $CandidateItem = Get-ChildItem -Path $ExtractDir -Filter $Bin -Recurse -Depth 3 -File -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($CandidateItem) {
       $StagedBin = Join-Path $InstallDir (".$Bin.tmp.$PID")
-      Copy-Item -Path $Candidate -Destination $StagedBin -Force
+      Copy-Item -Path $CandidateItem.FullName -Destination $StagedBin -Force
       Move-Item -Path $StagedBin -Destination (Join-Path $InstallDir $Bin) -Force
       $Installed++
+      if ($Bin -eq "aerotest.exe") {
+        $InstalledUnified = $true
+      }
     }
   }
 
-  # Ensure unified 'aerotest.exe' command exists even when archive packages 'aerotest-server.exe'
+  # Always update unified 'aerotest.exe' when archive ships 'aerotest-server.exe' without standalone 'aerotest.exe'
   $UnifiedBin = Join-Path $InstallDir "aerotest.exe"
   $ServerBin = Join-Path $InstallDir "aerotest-server.exe"
-  if ((-not (Test-Path $UnifiedBin)) -and (Test-Path $ServerBin)) {
+  if ((-not $InstalledUnified) -and (Test-Path $ServerBin)) {
     $StagedUnified = Join-Path $InstallDir (".aerotest.exe.tmp.$PID")
     Copy-Item -Path $ServerBin -Destination $StagedUnified -Force
     Move-Item -Path $StagedUnified -Destination $UnifiedBin -Force
@@ -195,18 +277,34 @@ try {
     throw "Extracted archive did not contain expected AeroTest Windows executable."
   }
 
+  $NormalizedInstallDir = $InstallDir.Trim().TrimEnd("\")
   $UserPath = [Environment]::GetEnvironmentVariable("Path", "User")
   if (-not $UserPath) { $UserPath = "" }
-  if (($UserPath -split ";") -notcontains $InstallDir) {
-    $NewPath = if ($UserPath.Length -gt 0) { "$UserPath;$InstallDir" } else { $InstallDir }
-    [Environment]::SetEnvironmentVariable("Path", $NewPath, "User")
-    $env:Path = "$env:Path;$InstallDir"
-    Write-AeroInfo "Added $InstallDir to your User PATH."
+  $UserEntries = @($UserPath -split ";" | Where-Object { $_ -and $_.Trim().Length -gt 0 })
+  $NormalizedUserEntries = @($UserEntries | ForEach-Object { $_.Trim().TrimEnd("\").ToLowerInvariant() })
+  if ($NormalizedUserEntries -notcontains $NormalizedInstallDir.ToLowerInvariant()) {
+    $NewUserPath = ($UserEntries + $NormalizedInstallDir) -join ";"
+    [Environment]::SetEnvironmentVariable("Path", $NewUserPath, "User")
+    Write-AeroInfo "Added $NormalizedInstallDir to your User PATH."
+  }
+
+  $ProcessEntries = @($env:Path -split ";" | Where-Object { $_ -and $_.Trim().Length -gt 0 })
+  $NormalizedProcessEntries = @($ProcessEntries | ForEach-Object { $_.Trim().TrimEnd("\").ToLowerInvariant() })
+  if ($NormalizedProcessEntries -notcontains $NormalizedInstallDir.ToLowerInvariant()) {
+    $env:Path = ($ProcessEntries + $NormalizedInstallDir) -join ";"
   }
 
   Write-AeroInfo "Installed AeroTest to $InstallDir"
   Write-AeroInfo "Run 'aerotest up' to start AeroTest Studio on http://127.0.0.1:8080"
 } finally {
+  if ($InstallDir -and (Test-Path $InstallDir)) {
+    foreach ($Bin in @("aerotest.exe", "aerotest-server.exe", "aerotest-agent.exe")) {
+      $LeftoverStaged = Join-Path $InstallDir (".$Bin.tmp.$PID")
+      if (Test-Path $LeftoverStaged) {
+        Remove-Item -Path $LeftoverStaged -Force -ErrorAction SilentlyContinue
+      }
+    }
+  }
   if (Test-Path $TmpDir) {
     Remove-Item -Path $TmpDir -Recurse -Force -ErrorAction SilentlyContinue
   }

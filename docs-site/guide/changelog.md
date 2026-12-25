@@ -4,6 +4,23 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.1
+
+**Theme: WebRTC Local Connectivity Hardening, Complete English Web Studio Parity, Unified Destructive Confirmation & Open-Source Trident Convergence**
+
+### Connectivity, Stability & Self-Upgrade
+- **WebRTC Loopback & Local ICE Hardening**: Configured loopback host candidate discovery and immediate `control` DataChannel flush in the pure-Go WebRTC bridge, eliminating intermittent local/VPN connection timeouts.
+- **Self-Upgrade & Deployment Hygiene**: Removed defunct CN fallback mirrors from `aerotest upgrade`, aligned HA Docker Compose & Kubernetes Helm manifests with `ghcr.io/yingshuaichen/aerotest:v1.5.1`, and wired deployment manifests into automated version drift verification.
+
+### Web Studio Internationalization, Safety & Accessibility
+- **Complete English i18n Coverage**: Completed English localization across Remote Studio, all 7 right-hand panels (Controls, Apps, UI Inspector, WebView, Files, Automation, 1-to-N Sync), bottom debug dock, Enterprise Cloud management, Recorder drawer, AI model configuration, and built-in default profile labels.
+- **Unified Confirmation, Drag-and-Drop & A11y Polish**: Routed all destructive actions (deleting cases, suites, projects, patrols, baselines, alert channels, MCP connectors, skills, members, media files, uninstalling apps, and clearing WebView storage) through the unified bilingual confirmation dialog with keyboard focus trap; added drag-and-drop upload zones to Device Files, Visual Baselines, and Page Element Library; refined dark-mode text preview contrast and keyboard navigation semantics.
+
+### Open-Source Driver Trident Upgrade
+- **Trident Engine Updates (`aero-ios@v0.3.3`, `aero-android@v0.3.2`, `aero-harmony@v0.3.2`)**: Added `push_file` MCP tool (24 tools total) and `input --ref/--snapshot` CLI parity to `aero-ios`, aligned `pull_file` Base64 response fields across all three platforms, unified iOS WebKit CDP command execution inside `aero-ios`, and added independent `AERO_IOS_*` / `AERO_ANDROID_*` environment variable aliases with full backward compatibility.
+
+---
+
 ## v1.5.0
 
 **Theme: AI Self-Healing Write-Back Closed Loop, AI Visual Semantic Assertion (`assertAI`), Per-Step Recorder Live Tryout, CSV/JSON Data-Driven Execution, 3-in-1 Lightweight HTML Triage Reports, Flaky Governance Dashboard, 1-Click Wireless Debug & iOS 5-Step Preflight Wizard**

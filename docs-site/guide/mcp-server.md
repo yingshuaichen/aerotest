@@ -1,6 +1,6 @@
 # CLI, MCP & Dual-Habitat Skills
 
-AeroTest v1.5.0 connects external AI coding agents (**Cursor, Claude Code, OpenAI Codex, Trae, Antigravity**) and CI pipelines to physical Android, iOS, and HarmonyOS NEXT devices through three unified interfaces:
+AeroTest v1.5.1 connects external AI coding agents (**Cursor, Claude Code, OpenAI Codex, Trae, Antigravity**) and CI pipelines to physical Android, iOS, and HarmonyOS NEXT devices through three unified interfaces:
 
 1. **Tiered Mobile MCP Server** (**37** built-in real-device, Skill & WebView CDP tools — **35** in default `standard` profile, **14** in `readonly`, **37** in `full` — via Streamable HTTP or `aerotest mcp` stdio + inbound external connectors).
 2. **Unified `aerotest --json` CLI** for deterministic scripts and shell-capable agents.

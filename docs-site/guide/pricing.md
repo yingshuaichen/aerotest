@@ -49,7 +49,7 @@ All free local workbench capabilities in `Personal` remain **100% free forever**
   - **AI test-run analysis & locator self-healing** Diff recommendations.
   - **One-click AI bug forensics & triage bundle** available both in the Web/Desktop UI and via MCP.
   - **Natural-language API Mock generation** for rapid fault reproduction.
-  - **Upcoming Pro productivity capabilities**: data-driven test suites, reusable subflows, and offline 3-in-1 HTML triage reports.
+  - **CSV/JSON data-driven parameterization & offline 3-in-1 HTML triage reports**: parameterized multi-row test execution (`${column}` references with sensitive-column scrubbing), standalone single-file HTML triage reports correlating failure-window 4xx/5xx requests, **AI visual semantic assertions (`assertAI`)**, and 1-click self-heal write-back to cases & the element library.
 
 ---
 

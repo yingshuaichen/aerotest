@@ -36,23 +36,43 @@ AeroTest adopts a "Core-Closed, Ecosystem-Open" model:
 2. Pre-built AeroTest Core Binaries, Desktop Apps & Container Images:
    Official AeroTest runtime binaries (`aerotest`, `aerotest-server`,
    `aerotest-agent`, AeroTest Desktop, and official Docker images) distributed
-   via GitHub Releases, npm, GHCR, and Docker Hub are proprietary software
-   governed by the AeroTest Binary End-User License Terms:
+   via GitHub Releases, npm, Homebrew, Scoop, GHCR, and Docker Hub are
+   proprietary software governed by the AeroTest Binary End-User License Terms:
 
-   - Personal Tier (Free):
+   - Personal Tier (Free Forever):
      Free for individual developers and local evaluation without registration
-     or nag prompts. Restricted to local loopback (`127.0.0.1`) access with up
-     to 2 concurrent local USB devices, plus a built-in one-click 14-day local
-     Team trial.
-   - Team Tier (Commercial License Key):
-     Unlocks `0.0.0.0` LAN team sharing (up to 15 concurrent devices on a
-     single host), the 4-stage Test Engineering Studio, remote LAN CLI/MCP
-     access, and standard `iframe` embedding.
-   - Enterprise Tier (Commercial License Key):
-     Unlocks multi-host distributed `aerotest-agent` clusters, PostgreSQL /
-     Redis HA, SSO (OIDC/SAML), 5-role RBAC, dynamic blind watermarks, pure-Go
-     `/wd/hub` Appium gateway, 7x24 smart-PDU battery watchdog, and white-label
-     cross-origin `iframe` embedding.
+     or nag prompts, 100% offline with zero outbound calls. Restricted to local
+     loopback (`127.0.0.1`), 1 node, and up to 5 local USB devices, with full
+     free access permanently preserved for live control, recording, the Page &
+     Multi-Modal Element Library, single/multi-device concurrent playback, test
+     suites, BYOK AI workbench, local CLI/MCP, and manual diagnostics — plus a
+     built-in one-click 14-day local Team trial.
+   - Pro Tier (Personal Pro — Commercial License Key or Opt-In Subscription):
+     Local loopback (`127.0.0.1`), 1 node, up to 10 local devices (online
+     subscription binds up to 2 personal machines), up to 5 scheduled Cron
+     patrols, and up to 2 alert channels. Unlocks AI test-run analysis &
+     1-click self-heal write-back, AI visual semantic assertions (`assertAI`),
+     1-click AI bug forensics bundles, natural-language API Mock generation,
+     CSV/JSON data-driven parameterization, and offline 3-in-1 HTML triage
+     reports.
+   - Team Tier (Agile Team — Commercial License Key or Opt-In Subscription):
+     Unlocks `0.0.0.0` LAN collaboration with unlimited team member accounts
+     (Unlimited Seats), up to 2 nodes / 15 concurrent online devices base
+     (expandable via capacity add-on packs), unlimited scheduled patrols and
+     alert channels, remote LAN CLI/MCP access, shared team models & Skill
+     library, media & report share links, intranet iframe embedding, and
+     battery over-temperature patrol auto-pause.
+   - Enterprise Tier (Enterprise HA — Commercial License Key):
+     Unlocks unlimited distributed `aerotest-agent` nodes & devices,
+     PostgreSQL + Redis HA external storage, Kubernetes Helm deployment,
+     5-tier RBAC, OIDC/LDAP SSO, device borrow approvals, dynamic blind
+     watermarks, immutable audit logs, external MCP/CLI governance master
+     switch & role ceilings, pure-Go W3C WebDriver (`/wd/hub`) gateway,
+     7x24 smart-PDU physical power cutoff guard, white-label frameless
+     embedding (`hideBranding`), and 100% air-gapped offline delivery.
 
-   Reverse engineering, decompiling, redistributing modified core binaries, or
-   tampering with cryptographic Ed25519 license verification is prohibited.
+   Expired paid licenses or subscriptions include a 14-day grace period before
+   smoothly downgrading to Personal while preserving 100% read, export, and
+   delete access to all user data. Reverse engineering, decompiling,
+   redistributing modified core binaries, or tampering with cryptographic
+   Ed25519 license verification is prohibited.

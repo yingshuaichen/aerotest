@@ -66,7 +66,7 @@ AeroTest 套件门禁严格区分 **通过（Pass）/ 失败（Fail）/ 未测�
 ## 5. AI 工作台大模型 Key 与免费兜底模型切换
 
 ### 开箱即用免费兜底模型与 AI 联合寻插件诊断
-AeroTest v1.5.0 内置免费兜底模型配额，首次运行 `aerotest up` 无需配置任何 API Key 即可直接体验 AI 控机与三层报错卡片的一键 AI 自动诊断。每次 `POST /api/v1/ai/diagnose-error` 还会联合返回 **`recommendedPlugins`** 与 **`pluginCreationGuide`**（市场暂无现成插件时可一键复制 AI 写插件提示词或预填草稿创建）。
+AeroTest v1.5.1 内置免费兜底模型配额，首次运行 `aerotest up` 无需配置任何 API Key 即可直接体验 AI 控机与三层报错卡片的一键 AI 自动诊断。每次 `POST /api/v1/ai/diagnose-error` 还会联合返回 **`recommendedPlugins`** 与 **`pluginCreationGuide`**（市场暂无现成插件时可一键复制 AI 写插件提示词或预填草稿创建）。
 
 ### 常见模型调用异常排查
 

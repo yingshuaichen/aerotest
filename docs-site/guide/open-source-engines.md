@@ -8,7 +8,7 @@ AeroTest extracts and open-sources its three single-binary, zero-CGO **Pure-Go m
 | :--- | :--- | :--- | :---: | :---: |
 | **[aero-android](https://github.com/yingshuaichen/aero-android)** | **Android 5–16+** | Pure-Go ADB 5037 Smart Socket (`localabstract` direct dial), embedded `scrcpy-server v2.7` 60fps H.264 + 48kHz audio multi-tab WebCodecs pool, **zero-install resident `aero-u2.dex` (14 KB)** with `waitIdle=0` fast UI trees & Toast stream, embedded CJK IME, WebView/Chrome CDP | ~7.7 MB | **24 Tools** |
 | **[aero-harmony](https://github.com/yingshuaichen/aero-harmony)** | **HarmonyOS NEXT (API 12+)** | Pure-Go `hdc` auto-discovery & wireless switch, persistent `uitest start-daemon` TCP `8012` RPC + push-mode `startCaptureScreen` streaming + CLI auto-fallback, **ArkWeb CDP H5 inspection**, foldable/tri-fold geometry adaptation, `.hap`/`.hsp`/`.app` multi-module install | ~7.4 MB | **23 Tools** |
-| **[aero-ios](https://github.com/yingshuaichen/aero-ios)** | **iOS 15–27+ & Simulators** | Pure-Go `usbmuxd`/`lockdownd`, zero-WDA macOS CoreMediaIO 60fps H.264 + 48kHz audio multi-tab pool, iOS 27+ CoreDevice `UniversalHID`/RSD/`axAuditDaemon`, managed WDA, `.ips` crash triage, Safari/WKWebView inspection, ESP32-S3 USB-HID firmware | ~8.3 MB | **23 Tools** |
+| **[aero-ios](https://github.com/yingshuaichen/aero-ios)** | **iOS 15–27+ & Simulators** | Pure-Go `usbmuxd`/`lockdownd`, zero-WDA macOS CoreMediaIO 60fps H.264 + 48kHz audio multi-tab pool, iOS 27+ CoreDevice `UniversalHID`/RSD/`axAuditDaemon`, managed WDA, `.ips` crash triage, Safari/WKWebView inspection, ESP32-S3 USB-HID firmware | ~8.3 MB | **24 Tools** |
 
 ## Shared Design Across All Three Engines
 
@@ -21,7 +21,7 @@ Learn one CLI and immediately master all three platforms:
 
 ## Quick Install (`npx`, Homebrew, Scoop, or Shell)
 
-All three engines (`aero-android@v0.3.1`, `aero-harmony@v0.3.1`, `aero-ios@v0.3.2`) ship prebuilt binaries across **npm (`npx`)**, **npmmirror (China CDN)**, **Homebrew Tap**, **Windows Scoop**, and direct shell scripts:
+All three engines (`aero-android@v0.3.2`, `aero-harmony@v0.3.2`, `aero-ios@v0.3.3`) ship prebuilt binaries across **npm (`npx`)**, **npmmirror (China CDN)**, **Homebrew Tap**, **Windows Scoop**, and direct shell scripts:
 
 ```bash
 # Option 1: Zero-install via npx (global / China npmmirror)

@@ -21,7 +21,7 @@ AeroTest 将三端底层真机控制引擎剥离并以 **AGPLv3 + 商业双授�
 
 ## 多渠道一键安装（`npx` / 国内镜像 / Homebrew / Scoop / 脚本）
 
-三款引擎（`aero-android@v0.3.1`、`aero-harmony@v0.3.1`、`aero-ios@v0.3.2`）全面支持 **npm (`npx`)**、**国内 `npmmirror` CDN**、**macOS/Linux Homebrew Tap**、**Windows Scoop Bucket** 与一键安装脚本：
+三款引擎（`aero-android@v0.3.2`、`aero-harmony@v0.3.2`、`aero-ios@v0.3.3`）全面支持 **npm (`npx`)**、**国内 `npmmirror` CDN**、**macOS/Linux Homebrew Tap**、**Windows Scoop Bucket** 与一键安装脚本：
 
 ```bash
 # 方式 1：npx 免安装直启（国内高速镜像推荐）

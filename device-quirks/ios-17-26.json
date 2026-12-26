@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "platform": "ios",
   "brands": ["apple", "iphone", "ipad"],
-  "osVersionPrefix": ["17.", "18.", "19.", "26."],
+  "osVersionPrefix": ["17.", "18.", "19.", "26.", "27."],
   "popupMatchers": [
     {
       "id": "ios-trust-computer",
@@ -47,15 +47,16 @@
   ],
   "recommendedStream": {
     "maxSize": 1080,
-    "maxFps": 30,
-    "bitRateKbps": 4000,
-    "codec": "mjpeg",
-    "audio": false,
-    "notes": "iOS WDA MJPEG 通道建议 1080p / 30fps，避免高分辨率抓帧占用过多 USB 带宽。"
+    "maxFps": 60,
+    "bitRateKbps": 6000,
+    "codec": "h264",
+    "audio": true,
+    "notes": "macOS 宿主机优先使用免签名 CoreMediaIO 60fps H.264 + 48kHz 音频流池；Linux/Windows 宿主机自动回落至 WDA MJPEG（建议 ≤ 30fps、无音频）以控制 USB 带宽。"
   },
   "notes": [
-    "iOS 17–26 必须在设备『设置 -> 隐私与安全性 -> 开发者模式』中手动开启开发者模式并重启设备。",
-    "iOS 17+ 引入了 CoreDevice RemoteXPC 安全隧道，拉起 WebDriverAgent (WDA) 需要确保开发者镜像（DDI）已正确挂载且 WDA 签名证书在设备『VPN 与设备管理』中处于已信任状态。",
-    "若 WDA 启动后无响应，请先解锁屏幕并确认未停留在锁屏密码界面或『信任此电脑』弹窗。"
+    "macOS 宿主机通过免签名 CoreMediaIO 硬件采集通道（aero-ios v0.3.3）原生输出 60fps H.264 + 48kHz 音频多标签流池，即插即看且无需 Apple 开发者签名；Linux/Windows 宿主机自动回落至 WDA MJPEG 流。",
+    "如需 100% 零签名触控与物理按键控制，可选配开源 ESP32-S3 USB HID 硬件桥接固件（hardware/esp32-s3-hid/，协议 aerotest-hid/1），并在设备『设置 -> 辅助功能 -> 触控 -> 辅助触控』中开启『执行触控手势』。",
+    "iOS 17–27+ 设备使用托管 WDA 或原生调试通道时，须在『设置 -> 隐私与安全性 -> 开发者模式』中开启开发者模式并重启；iOS 17+ 依赖 CoreDevice RSD 安全隧道（确保 DDI 已挂载且 WDA 证书已在『VPN 与设备管理』中受信任），iOS 27+ 进一步支持 CoreDevice UniversalHID / RSD / axAuditDaemon 原生通道。",
+    "若触控代理或 WDA 启动后无响应，请先解锁屏幕并确认未停留在锁屏密码界面或『信任此电脑』弹窗。"
   ]
 }

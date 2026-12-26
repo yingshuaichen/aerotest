@@ -6,7 +6,9 @@ AeroTest automatically discovers connected USB devices across all three mobile p
 
 ---
 
-## Android (4.4 – 15+)
+## Android (`4.4 – 16+` · `aero-android v0.3.2`)
+
+Powered by the embedded pure-Go **`aero-android v0.3.2`** engine (ADB 5037 Smart Socket, `scrcpy-server v2.7` hardware **H.264 up to 60fps + 48kHz audio**, zero-install 14 KB resident **`aero-u2.dex`** with `waitIdle=0` fast UI trees & Toast stream, embedded CJK IME, and **Chrome WebView CDP**):
 
 1. Open **Settings → Developer Options** and enable **USB Debugging**.
 2. Connect the phone via USB and tap **Always allow from this computer**.
@@ -21,15 +23,21 @@ If screen streaming works but touch taps do not respond:
 
 ---
 
-## iOS (iOS 17–26 Native Sessions, Physical Devices & Xcode Simulators)
+## iOS (`15 – 27+` · `aero-ios v0.3.3`, CoreMediaIO 60fps, ESP32-S3 HID & Xcode Simulators)
 
-AeroTest natively discovers USB-connected iPhones/iPads — covering legacy models through **iOS 17–26 native sessions** (`xcrun devicectl` Xcode-free WDA launch) — and also supports **macOS Xcode iOS Simulators** alongside a **1-click managed WebDriverAgent (WDA) launcher** on macOS.
+Powered by **`aero-ios v0.3.3`**, AeroTest natively discovers USB-connected iPhones/iPads across **iOS 15–27+** as well as **macOS Xcode Simulators**:
 
+- **Zero-Signing 60fps H.264 + 48kHz Audio on macOS**: On macOS hosts, AeroTest's built-in **CoreMediaIO** hardware capture streams **60fps H.264 video + 48kHz audio** into the multi-tab stream pool immediately upon USB plug-in — zero Apple Developer signing or WDA required for live view, audio, and screenshots.
+- **Linux/Windows Host Fallback**: On Linux and Windows hosts, video streaming automatically falls back to **WDA MJPEG (~20–30fps, no audio)** over `usbmuxd` / CoreDevice RSD.
+- **Flexible Touch & Automation Control**: Choose the control path that fits your lab:
+  1. **Managed WDA (macOS with Xcode / iOS 17–27+ `xcrun devicectl`)**: Click **WDA Setup** → **Launch WDA via Local Xcode** to build/sign and start `WebDriverAgentRunner`, launch pre-signed WDA over iOS 17–27+ native CoreDevice RSD/`devicectl` sessions without opening Xcode each time, or point AeroTest to a remote Mac WDA endpoint.
+  2. **iOS 27+ Native CoreDevice Channel**: Automatically leverages **iOS 27+ CoreDevice `UniversalHID` / RSD / `axAuditDaemon`** for native input and accessibility inspection.
+  3. **Zero-Signing Open-Source Hardware HID (`hardware/esp32-s3-hid/`)**: Pair an inexpensive **ESP32-S3 USB HID** bridge (`aerotest-hid/1` NDJSON protocol, enabling **Settings → Accessibility → Touch → AssistiveTouch → Perform Touch Gestures** on iOS) for 100% zero-Apple-ID, zero-7-day-re-signing touch and key control.
+
+Quick setup:
 1. Connect your iPhone/iPad via USB and tap **Trust This Computer** (or boot an Xcode Simulator on macOS to have it discovered automatically in **Devices (`⌘1`)**).
-2. On iOS 16+, enable **Settings → Privacy & Security → Developer Mode**.
-3. Click **WDA Setup** on the iOS device card in AeroTest:
-   - **Recommended (macOS with Xcode)**: Click **Launch WDA via Local Xcode** to build/sign and start `WebDriverAgentRunner` automatically.
-   - **iOS 17–26 Xcode-Free Native Session / Custom WDA**: Launch pre-signed WDA over the native iOS 17–26 RSD/`devicectl` channel without opening Xcode each time, or point AeroTest to a remote Mac WDA endpoint.
+2. On iOS 16+, enable **Settings → Privacy & Security → Developer Mode** when using managed WDA or CoreDevice debug channels.
+3. Click **iOS Setup / WDA** on the device card to select **auto**, **Managed WDA**, **iOS 27+ CoreDevice**, or **ESP32-S3 HID (`hid-hybrid`)**.
 
 ::: info Why doesn't AeroTest list nearby Wi-Fi iPhones by default?
 Only physically USB-attached iOS devices are listed by default so nearby macOS Continuity devices never pollute your lab pool. Set `AEROTEST_IOS_INCLUDE_WIFI_PAIRED=true` if you explicitly want Wi-Fi paired devices included.
@@ -37,15 +45,15 @@ Only physically USB-attached iOS devices are listed by default so nearby macOS C
 
 ---
 
-## HarmonyOS NEXT (`hdc`)
+## HarmonyOS NEXT (`API 12+ / 5.x+` · `aero-harmony v0.3.2`, `hdc`)
 
 1. Enable **Developer Options → USB Debugging** on the HarmonyOS NEXT device.
 2. Ensure `hdc` (from Command Line Tools / DevEco Studio) is available in your host `PATH`, then plug in the phone over USB.
-3. AeroTest automatically discovers the device and unlocks:
-   - Live screen control & touch/key injection
-   - `.hap` / `.hsp` package installation & app launching
-   - Unified UI hierarchy inspection (`uitest`)
-   - ArkWeb WebView CDP inspection, Browser F12 DevTools & AI/MCP H5 automation
+3. AeroTest (`aero-harmony v0.3.2`) automatically discovers the device and unlocks:
+   - Native **H.264 ~30fps** screen streaming (`startCaptureScreen` push mode with CLI auto-fallback) & touch/key injection
+   - Persistent **`uitest start-daemon` TCP `8012` RPC** unified UI hierarchy inspection, semantic recording & foldable/tri-fold geometry adaptation
+   - `.hap` / `.hsp` / `.app` multi-module package installation & app launching
+   - **ArkWeb WebView CDP** inspection, Browser F12 DevTools & AI/MCP H5 automation
    - Transparent remote HDC port tunneling (`aerotest connect <udid> --target harmony_hdc`)
    - Real-time `hilog` logs and interactive `hdc shell`
 
@@ -61,13 +69,16 @@ Only physically USB-attached iOS devices are listed by default so nearby macOS C
 
 ## Tri-Platform Technical Capability & Prerequisites Matrix
 
-| Dimension | Android (`4.4 – 15+`) | iOS (`15 – 26` & Simulators) | HarmonyOS NEXT (`5.x+`) |
+Powered by the shipped **`v1.5.1` Trident engines** ([Open-Source Mobile Control Engines](/guide/open-source-engines)): **`aero-android v0.3.2`**, **`aero-ios v0.3.3`**, and **`aero-harmony v0.3.2`**.
+
+| Dimension | Android (`4.4 – 16+`) | iOS (`15 – 27+` & Simulators) | HarmonyOS NEXT (`API 12+ / 5.x+`) |
 | :--- | :--- | :--- | :--- |
-| **Video Stream & Target FPS** | Hardware **H.264 up to 60fps** (sub-40ms; automatic JPEG fallback or `driver-android-mjpeg-fallback` for restricted ROMs) | **WDA MJPEG ~20–30fps** over USB `usbmuxd` / iOS 17–26 RSD tunnel (Xcode Simulators stream natively on macOS) | **H.264 ~30fps** via native Harmony screen service over `hdc` |
-| **External OS Tooling Prerequisites** | Zero-config on macOS/Linux (native ADB protocol / `adb`); Windows requires OEM or Google USB driver | macOS + Xcode required for 1-click WDA signing & launch; iOS 17–26 supports `xcrun devicectl` Xcode-free sessions (Linux/Windows hosts connect to a macOS WDA worker) | Huawei Command Line Tools / DevEco Studio **`hdc`** available in host `PATH` |
-| **UI Tree & WebView CDP** | Accessibility / UIAutomator2 + Chrome WebView CDP | WDA XCTest hierarchy + Safari / WKWebView Inspector | `uitest` hierarchy + ArkWeb WebView CDP |
+| **Shipped Engine (`v1.5.1`)** | `aero-android v0.3.2` | `aero-ios v0.3.3` | `aero-harmony v0.3.2` |
+| **Video Stream, Audio & Target FPS** | Hardware **H.264 up to 60fps + 48kHz audio** (`scrcpy-server v2.7`, sub-40ms; automatic JPEG fallback or `driver-android-mjpeg-fallback` for restricted ROMs) | **macOS host**: zero-signing **CoreMediaIO 60fps H.264 + 48kHz audio** multi-tab stream pool (Xcode Simulators stream natively); **Linux/Windows host fallback**: **WDA MJPEG ~20–30fps** (no audio) over `usbmuxd` / RSD | Native **H.264 ~30fps** (`startCaptureScreen` push stream over `hdc` with CLI auto-fallback) |
+| **Control & External OS Tooling Prerequisites** | Zero-config on macOS/Linux (pure-Go ADB 5037 Smart Socket / `adb`); Windows requires OEM or Google USB driver | **macOS live view/audio**: zero signing via CoreMediaIO; **Touch/control**: managed WDA (macOS + Xcode 1-click signing or iOS 17–27+ `xcrun devicectl` RSD), **iOS 27+ CoreDevice `UniversalHID` / RSD / `axAuditDaemon`**, or zero-signing open-source **ESP32-S3 USB HID** (`hardware/esp32-s3-hid/`); Linux/Windows hosts use WDA / remote Mac WDA or ESP32-S3 HID | Huawei Command Line Tools / DevEco Studio **`hdc`** available in host `PATH` |
+| **UI Tree & WebView CDP** | Zero-install 14 KB **`aero-u2.dex`** (`waitIdle=0` fast UI tree + Toast stream) / UIAutomator2 + **Chrome WebView CDP** | WDA XCTest hierarchy & iOS 27+ `axAuditDaemon` + **Safari / WKWebView CDP Inspector** | Persistent **`uitest start-daemon` TCP `8012` RPC** hierarchy + **ArkWeb WebView CDP** |
 | **Flutter / Unity / Canvas Fallback** | Flutter `Semantics` widgets appear in native UI trees when enabled; opaque `SurfaceView` / Unity / game canvases fall back to **`driver-unity-poco`** (`ATDP v1` `ui-tree` over TCP `5001`), Pure-Go **Element Snapshot Image Matching** (`locator_first` / `image_only`), or **`assertVisual`** | Same fallback chain (`Semantics` → `driver-unity-poco` / `locator_first` / `image_only` / `assertVisual`) | Same fallback chain (`Semantics` → `driver-unity-poco` / `locator_first` / `image_only` / `assertVisual`) |
-| **Package Install & Traffic Capture** | `.apk` (with install-time `device-quirks` popup guard) · USB zero-config reverse proxy | `.ipa` / `.app` (signed for physical devices) · LAN Wi-Fi proxy | `.hap` / `.hsp` · LAN Wi-Fi proxy |
+| **Package Install & Traffic Capture** | `.apk` (with install-time `device-quirks` popup guard) · USB zero-config reverse proxy | `.ipa` / `.app` (signed for physical devices) · LAN Wi-Fi proxy | `.hap` / `.hsp` / `.app` · LAN Wi-Fi proxy |
 
 ::: tip Multi-Device Live Wall: Hardware Decoder & Powered USB Hub Guidance
 - **Browser Hardware Decoder Budget**: The 2/3/4-column Live Wall decodes concurrent H.264 streams via browser WebCodecs/GPU hardware slots. Most desktop GPUs smoothly sustain **8–16 simultaneous high-bitrate 60fps H.264 feeds** per browser window; when monitoring larger walls, lower tile bitrate/FPS or rely on multi-tab stream pooling.

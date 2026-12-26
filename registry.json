@@ -330,13 +330,13 @@
     },
     {
       "id": "quirks-ios-17-26",
-      "name": "Apple iOS 17–26 兼容规则包",
+      "name": "Apple iOS 17–27+ 兼容规则包",
       "version": "1.0.0",
       "author": "AeroTest Ecosystem",
       "category": "rom-quirks",
       "kind": "rom-quirks",
       "trustTier": "declarative",
-      "description": "iOS 17–26 信任此电脑弹窗、系统权限弹窗、WDA 与 CoreDevice 隧道注意事项及推荐投屏参数。",
+      "description": "iOS 17–27+ 信任此电脑弹窗、系统权限弹窗、macOS CoreMediaIO 60fps H.264 投屏、ESP32-S3 零签名 HID、CoreDevice RSD/UniversalHID 与 WDA 注意事项。",
       "platforms": [
         "ios"
       ],
@@ -359,13 +359,14 @@
           "17.",
           "18.",
           "19.",
-          "26."
+          "26.",
+          "27."
         ],
         "priority": 90
       },
       "downloadUrl": "https://raw.githubusercontent.com/yingshuaichen/aerotest/main/device-quirks/ios-17-26.json",
       "repoPath": "device-quirks/ios-17-26.json",
-      "sha256": "fa8729cd54b37f6d9a68bb71c522b75d3ec2dc4d389f3b2e0e2bb62c5283c7a0",
+      "sha256": "f95f8f5867905d78a9852583aa9b18da932b07430348a1711977afae3471254c",
       "official": true
     },
     {

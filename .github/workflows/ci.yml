@@ -29,6 +29,18 @@ jobs:
       - name: Run zero-dependency ecosystem test suite
         run: npm test
 
+      - name: Verify Go ATDP SDK syntax
+        run: |
+          if command -v gofmt >/dev/null 2>&1; then
+            gofmt -e drivers/sdk/atdp_sdk.go > /dev/null
+            echo "Go ATDP SDK AST syntax OK"
+          else
+            echo "gofmt not found in PATH; skipping Go AST check"
+          fi
+          if command -v go >/dev/null 2>&1; then
+            go run drivers/sdk/atdp_sdk.go --self-test
+          fi
+
       - name: Validate install.sh with ShellCheck
         run: shellcheck -S warning scripts/install.sh
 

@@ -282,6 +282,7 @@ This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ec
   - **Crash Forensics & 1-to-N Regression Triage (2)**: `crash-network-root-cause-triage`, `ci-smoke-regression-triage`
 - **8 Open Device Compatibility Rule Packs ([`device-quirks/`](./device-quirks/))** — Declarative compatibility packs covering Xiaomi HyperOS/MIUI, Huawei EMUI/Honor MagicOS, OPPO ColorOS/vivo OriginOS, Samsung One UI, Google Pixel/Stock AOSP & Emulators, Transsion HiOS/XOS, HarmonyOS NEXT, and iOS 17–26. Supports **local hot-reload from `<dataDir>/quirks/` (default `~/.aerotest/data/quirks/`)** with zero rebuild or restart, automatic playback popup dismissal retries, install-time popup guards, and community PR contributions.
 - **CI & Embed Examples** ([`examples/`](./examples/)) — GitHub Actions CI gates, full-site & chromeless embed demo page, and declarative YAML test cases.
+- **Reproducible Benchmarks & Competitive Comparison** ([`benchmarks/`](./benchmarks/) · [Official Docs](https://yingshuaichen.github.io/aerotest/guide/benchmarks)) — Zero-dependency `#E1` vs. Raw XML vs. Pure-Vision token efficiency runner, live hardware soak/MTBF harness, and transparent Architecture & TCO comparison matrix.
 
 ---
 

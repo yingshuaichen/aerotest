@@ -282,6 +282,7 @@ docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingsh
   - **崩溃取证与 1 控 N 回归定界（2 套）**：`crash-network-root-cause-triage`、`ci-smoke-regression-triage`
 - **8 份开源机型兼容规则包（[`device-quirks/`](./device-quirks/)）**：声明式覆盖小米 HyperOS/MIUI、华为 EMUI/荣耀 MagicOS、OPPO ColorOS/vivo OriginOS、三星 One UI、Google Pixel / Stock AOSP 模拟器、传音 HiOS/XOS、HarmonyOS NEXT 与 iOS 17–26 的系统权限弹窗与机型适配规则；支持本机 **`<dataDir>/quirks/`（默认 `~/.aerotest/data/quirks/`）热加载**（免重启即时生效），并自动联动回放消弹窗重试与装包期弹窗守卫，欢迎社区提交 PR 共建机型覆盖。
 - **CI 与系统无缝嵌入示例**（[`examples/`](./examples/)）：GitHub Actions 真机回归流水线、整站与单页无框嵌入对比演示页及声明式 YAML 用例模板。
+- **可复现性能基准与竞品对比套件**（[`benchmarks/`](./benchmarks/) · [官方文档](https://yingshuaichen.github.io/aerotest/zh/guide/benchmarks)）：零依赖 `#E1` 控件树 vs. 原始 XML vs. 纯视觉 Token 效率评测脚本、真机长稳压测与 MTBF 基准，以及透明的架构与 TCO 竞品对比矩阵。
 
 ---
 

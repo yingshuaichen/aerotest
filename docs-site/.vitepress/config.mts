@@ -6,6 +6,7 @@ const enSidebar = [
     items: [
       { text: "What is AeroTest", link: "/guide/why-aerotest" },
       { text: "30-Second Quick Start", link: "/guide/getting-started" },
+      { text: "Benchmarks & Comparison", link: "/guide/benchmarks" },
     ],
   },
   {
@@ -79,6 +80,7 @@ const zhSidebar = [
     items: [
       { text: "什么是 AeroTest", link: "/zh/guide/why-aerotest" },
       { text: "30 秒快速上手", link: "/zh/guide/getting-started" },
+      { text: "性能基准与竞品对比", link: "/zh/guide/benchmarks" },
     ],
   },
   {

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs-site/public/logo.svg" width="48" height="48" alt="AeroTest Logo" />
+<img src="https://yingshuaichen.github.io/aerotest/logo.svg" width="48" height="48" alt="AeroTest Logo" />
 
 # AeroTest
 
@@ -16,7 +16,7 @@
 [**`English`**](./README.md) | **`简体中文`** · [**官方文档**](https://yingshuaichen.github.io/aerotest/zh/) · [**30 秒启动**](#30-秒安装与启动) · [**60 秒接入 MCP**](#60-秒接入-ai-编程助手mobile-mcp-与双栖-skill) · [**隐私与安全**](#隐私与安全承诺100-纯离线零遥测可抓包自证) · [**产品预览**](#产品预览) · [**版本与下载**](#版本与下载) · [**开放生态**](#开放生态共建)
 
 <p align="center">
-  <img src="./docs-site/public/screenshots/01-ai-workbench.png" alt="AeroTest 1:1:1 三联屏 AI 真机协同与控件树控制工作台" width="100%" />
+  <img src="https://yingshuaichen.github.io/aerotest/screenshots/01-ai-workbench.png" alt="AeroTest 1:1:1 三联屏 AI 真机协同与控件树控制工作台" width="100%" />
   <br />
   <sub>1:1:1 三联屏 AI 真机控制工作台：左侧自然语言总控与执行流 · 中间 60fps 实时真机操控与人工接管 · 右侧实时控件树（#E1/#E2）与插件沙箱</sub>
 </p>
@@ -175,17 +175,17 @@ aerotest devices --json
 - **三级容错双模回放（零 CGo/OpenCV）与 `device-quirks` 自动消弹窗重试**：单机或跨 **1 控 N 多机矩阵 / 批量套件**并发执行，依次走通**结构化定位 → 纯 Go 元素快照图像兜底 → AI 自愈**；步骤失败前自动联动 **`device-quirks`** 消除阻塞系统/ROM 弹窗并重试，装包期同步启用**弹窗守卫**；
 - **一份录制资产赋能全流程**：直接驱动多机并发回归、24/7 Cron 定时巡检、严格三态发版门禁（`通过 / 失败 / 未测`）、纯 Go 视觉基线比对与飞书/钉钉/企业微信/Slack 告警。
 
-![四阶测试工程中心](./docs-site/public/screenshots/02-engineering-studio.png)
+![四阶测试工程中心](https://yingshuaichen.github.io/aerotest/screenshots/02-engineering-studio.png)
 
 ### 3. 多平台真机矩阵与任意多机实时墙
 在一个工作台中统一纳管 Android（4.4–15+）、iOS（含 **iOS 17–26 原生会话与 Xcode 模拟器**）与 HarmonyOS NEXT 物理真机，提供亚 40ms H.264 流畅远控、**多标签无感流池与多观看者控制权协调**、**截图与录屏持久化保存及分享**、**真机文件管理面板**（直观浏览/上传/下载真机文件）、带**装包期弹窗守卫**的多机并发装包、**2/3/4 列自由切换的自适应多机实时墙与 1 控 N 语义同步**，以及 6 态断连自愈看门狗。
 
-![多平台真机矩阵](./docs-site/public/screenshots/03-device-hub.png)
+![多平台真机矩阵](https://yingshuaichen.github.io/aerotest/screenshots/03-device-hub.png)
 
 ### 4. 深度诊断实验室
 无需 Root 手机，实时联动 CPU、PSS 内存、渲染 FPS/Jank 与电池温度示波曲线、USB 零配抓包、自然语言接口 Mock、6 档出海弱网预设与一键脱敏 AI 故障取证包。
 
-![深度诊断实验室](./docs-site/public/screenshots/04-diagnostics-lab.png)
+![深度诊断实验室](https://yingshuaichen.github.io/aerotest/screenshots/04-diagnostics-lab.png)
 
 ---
 
@@ -299,11 +299,11 @@ docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingsh
 <table>
   <tr>
     <td align="center">
-      <img src="./docs-site/public/feishu-group-qr.png" alt="Aerotest 飞书交流群二维码" width="210" /><br />
+      <img src="https://yingshuaichen.github.io/aerotest/feishu-group-qr.png" alt="Aerotest 飞书交流群二维码" width="210" /><br />
       <strong>飞书交流群（扫码直接进群 · 永久有效）</strong>
     </td>
     <td align="center">
-      <img src="./docs-site/public/wechat-contact-qr.jpg" alt="AeroTest 作者微信二维码" width="210" /><br />
+      <img src="https://yingshuaichen.github.io/aerotest/wechat-contact-qr.jpg" alt="AeroTest 作者微信二维码" width="210" /><br />
       <strong>微信联系（备注 AeroTest）</strong>
     </td>
   </tr>

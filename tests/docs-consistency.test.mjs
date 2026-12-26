@@ -98,12 +98,12 @@ test("Critical internal anchors, local screenshot/media assets, and Lightbox CSS
   const css = fs.readFileSync(path.join(DOCS_DIR, ".vitepress/theme/custom.css"), "utf8");
   assert.ok(css.includes("isolation: isolate"), "Lightbox CSS must enforce isolation: isolate");
 
-  // 3. All local screenshot/logo paths referenced in READMEs & docs-site exist on disk
+  // 3. All screenshot/logo/QR paths referenced in READMEs & docs-site exist on disk
   for (const readme of ["README.md", "README.zh-CN.md"]) {
     const md = fs.readFileSync(path.join(ROOT, readme), "utf8");
-    for (const m of md.matchAll(/(?:src=|\]\()(\.\/docs-site\/public\/[^)"']+)/g)) {
-      const target = path.join(ROOT, m[1]);
-      assert.ok(fs.existsSync(target), `${readme}: missing referenced asset ${m[1]}`);
+    for (const m of md.matchAll(/(?:src=|\]\()(?:\.\/docs-site\/public\/|https:\/\/yingshuaichen\.github\.io\/aerotest\/)((?:screenshots|logo|feishu|wechat)[^)"'\s]+)/g)) {
+      const target = path.join(DOCS_DIR, "public", m[1]);
+      assert.ok(fs.existsSync(target), `${readme}: missing referenced asset docs-site/public/${m[1]}`);
     }
   }
   for (const mdPath of walkMarkdown(DOCS_DIR)) {

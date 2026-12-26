@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs-site/public/logo.svg" width="48" height="48" alt="AeroTest Logo" />
+<img src="https://yingshuaichen.github.io/aerotest/logo.svg" width="48" height="48" alt="AeroTest Logo" />
 
 # AeroTest
 
@@ -16,7 +16,7 @@
 **`English`** | [**`简体中文`**](./README.zh-CN.md) · [**Official Docs**](https://yingshuaichen.github.io/aerotest/) · [**30s Install**](#30-second-install--launch) · [**60s MCP**](#connect-ai-coding-agents-in-60s-mobile-mcp--dual-habitat-skills) · [**Privacy**](#privacy--security-100-offline-zero-telemetry-verifiable-by-packet-capture) · [**Preview**](#product-preview) · [**Downloads**](#editions--downloads) · [**Ecosystem**](#open-ecosystem)
 
 <p align="center">
-  <img src="./docs-site/public/screenshots/en/01-ai-workbench.png" alt="AeroTest 1:1:1 Tri-Pane AI & Real-Device Control Workbench" width="100%" />
+  <img src="https://yingshuaichen.github.io/aerotest/screenshots/en/01-ai-workbench.png" alt="AeroTest 1:1:1 Tri-Pane AI & Real-Device Control Workbench" width="100%" />
   <br />
   <sub>1:1:1 Tri-Pane AI Real-Device Control Workbench: Natural-Language AI Command Stream · 60fps Live Real-Device Control & Human Takeover · Real-Time UI Tree (#E1/#E2) & Plugin Sandbox</sub>
 </p>
@@ -175,17 +175,17 @@ Drive real phones in natural language with live execution traces, mid-run steeri
 - **3-tier Dual-Mode Playback (zero CGo/OpenCV) & `device-quirks` Popup Auto-Retry**: Replay on a single phone or fan out in parallel across a **1-to-N device matrix** using **Structured Locator → Pure-Go Element Snapshot Image Fallback → AI Self-Healing**, with automatic **`device-quirks` ROM popup dismissal & retry** before step failure plus an **install-time popup guard**.
 - **From one recording to batch automation & CI gates**: Drive parallel multi-device regression suites, 24/7 scheduled Cron patrols, strict 3-state release gates (`passed / failed / not_tested`), pure-Go visual baselines, and Feishu/DingTalk/WeCom/Slack alerts.
 
-![4-Stage Test Engineering Studio](./docs-site/public/screenshots/en/02-engineering-studio.png)
+![4-Stage Test Engineering Studio](https://yingshuaichen.github.io/aerotest/screenshots/en/02-engineering-studio.png)
 
 ### 3. Multi-Platform Device Hub & Adaptive Live Wall
 Manage physical Android (4.4–15+), iOS (including **iOS 17–26 native sessions & Xcode Simulators**), and HarmonyOS NEXT devices in one workspace with sub-40ms H.264 remote control, **multi-tab seamless stream pooling & multi-viewer control arbitration**, **persistent screenshot & recording capture with 1-click sharing**, **built-in Device File Manager** (browse, upload & download files), concurrent installs with **install-time popup guard**, an **adaptive 2/3/4-column multi-device live wall with 1-to-N semantic sync**, and self-healing hardware watchdogs.
 
-![Multi-Platform Device Hub](./docs-site/public/screenshots/en/03-device-hub.png)
+![Multi-Platform Device Hub](https://yingshuaichen.github.io/aerotest/screenshots/en/03-device-hub.png)
 
 ### 4. Deep Diagnostics Lab
 Zero-root live CPU, PSS memory, render FPS/Jank, and battery thermal curves synchronized with USB zero-config HTTP/HTTPS capture, natural-language API mocking, 6 overseas weak-network presets, and 1-click redacted Bug Forensics bundles.
 
-![Deep Diagnostics Lab](./docs-site/public/screenshots/en/04-diagnostics-lab.png)
+![Deep Diagnostics Lab](https://yingshuaichen.github.io/aerotest/screenshots/en/04-diagnostics-lab.png)
 
 ---
 
@@ -299,11 +299,11 @@ Scan either QR code below to join the **Feishu (Lark) Discussion Group** (perman
 <table>
   <tr>
     <td align="center">
-      <img src="./docs-site/public/feishu-group-qr.png" alt="AeroTest Feishu Discussion Group QR Code" width="210" /><br />
+      <img src="https://yingshuaichen.github.io/aerotest/feishu-group-qr.png" alt="AeroTest Feishu Discussion Group QR Code" width="210" /><br />
       <strong>Feishu Discussion Group (Permanent)</strong>
     </td>
     <td align="center">
-      <img src="./docs-site/public/wechat-contact-qr.jpg" alt="AeroTest Author WeChat QR Code" width="210" /><br />
+      <img src="https://yingshuaichen.github.io/aerotest/wechat-contact-qr.jpg" alt="AeroTest Author WeChat QR Code" width="210" /><br />
       <strong>WeChat Contact (Add for Group / Support)</strong>
     </td>
   </tr>

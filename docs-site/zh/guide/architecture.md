@@ -14,7 +14,7 @@
 
 ## 2. 低延迟流媒体与多端通道（Trident 驱动三叉戟）
 
-| 平台 / 层级 | 实现机制（`v1.5.2`） |
+| 平台 / 层级 | 实现机制（`v1.5.3`） |
 | :--- | :--- |
 | **Android（`aero-android v0.3.2`）** | 纯 Go ADB 5037 Smart Socket（`localabstract` 直拨）+ 内嵌 **`scrcpy-server v2.7`** 硬件 **H.264 最高 60fps + 48kHz 音频**，经浏览器 **WebCodecs GPU** 硬解（支持 HTTP 环境 **MSE/JMuxer** 兜底与纯 Go **WebRTC P2P** 直连），搭配零装包 **14 KB `aero-u2.dex`**（`waitIdle=0` 毫秒控件树与 Toast 流）、内嵌中文 IME 及 **Chrome WebView CDP** |
 | **iOS（`aero-ios v0.3.3`，`15–27+` 与模拟器）** | 纯 Go `usbmuxd`/`lockdownd` USB 复用通道；**macOS 宿主机**通过免签名 **CoreMediaIO 60fps H.264 + 48kHz 音频**写入多标签流池，**Linux/Windows 宿主机**自动回落至经 `usbmuxd`/RSD 传输的 **WDA MJPEG（约 20–30fps、无音频）**；触控与控件树按需协商托管 macOS `WebDriverAgent`、**iOS 27+ CoreDevice `UniversalHID` / RSD / `axAuditDaemon`**、**Xcode 模拟器**或开源零签名 **ESP32-S3 USB HID**（`hardware/esp32-s3-hid/`，`aerotest-hid/1`），并支持 Safari/WKWebView CDP 检视 |

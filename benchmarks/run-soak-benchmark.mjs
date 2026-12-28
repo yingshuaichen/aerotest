@@ -280,7 +280,7 @@ function summarizeSoakRun({ mode, serverUrl, serial, iterations, intervalMs, tim
 
   return {
     benchmark: "aerotest-soak-reliability",
-    version: "1.5.2",
+    version: "1.5.3",
     mode,
     measurementType: mode === "dry-run" ? "synthetic-ci-validation" : "live-hardware",
     ...(mode === "dry-run"

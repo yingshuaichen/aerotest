@@ -4,6 +4,20 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.3
+
+**Theme: Recorder & Authoring Full English Parity, Unified 3-Tier `<DiagnosticErrorCard>` Wave 2 & Transfer Transport Hardening**
+
+### Internationalization & Diagnostic Experience
+- **Complete Recorder & Authoring English Parity**: Made recorder step summaries, swipe direction labels, touch/long-press/permission-dialog step builders, and starter script templates fully locale-aware (`zh` / `en`), eliminating leftover Chinese text in English authoring and recording sessions.
+- **Unified 3-Tier `<DiagnosticErrorCard>` Rollout (Wave 2)**: Upgraded error banners across WebView Inspection, Scheduled Patrols, Live Recorder, Dual-Habitat Skills Library, and Alert Channels to unified 3-tier diagnostic cards with module/device context, retry/dismiss controls, copyable diagnostics, and AI error diagnosis.
+
+### Reliability & Maintenance
+- **Bounded Transfer Transport & Repository Slug Alignment**: Replaced the default HTTP client fallback in the distributed agent file-transfer bridge with bounded dial, TLS handshake, response-header, and idle timeouts (while keeping streaming downloads uncapped for large packages), and aligned Sentinel's default target repository slug to `yingshuaichen/aerotest-core`.
+- **Regression Coverage**: Added dedicated unit tests covering Wave 2 `<DiagnosticErrorCard>` retry/dismiss/EN zero-CJK guarantees, EN/ZH recorder helper parity, and agent transfer transport/cancellation resilience.
+
+---
+
 ## v1.5.2
 
 **Theme: Hardened 8-Pack Built-in `device-quirks` Safety Guards, Web Studio Modular API Architecture, Unified 3-Tier `<DiagnosticErrorCard>` & Expanded UI Test Coverage**

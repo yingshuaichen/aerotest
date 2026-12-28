@@ -22,10 +22,10 @@ AeroTest 同时提供**原生桌面客户端安装包**（`.dmg` / `.exe` / `.Ap
 
 | 平台架构 | 推荐安装包 | 便携包 / Linux 安装包 | 校验文件 |
 | :--- | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.5.2-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/AeroTest-Desktop-1.5.2-mac-arm64.dmg) | [AeroTest-Desktop-1.5.2-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/AeroTest-Desktop-1.5.2-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
-| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.5.2-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/AeroTest-Desktop-1.5.2-mac-x64.dmg) | [AeroTest-Desktop-1.5.2-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/AeroTest-Desktop-1.5.2-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
-| **Windows (`x64`)** | [AeroTest-Desktop-1.5.2-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/AeroTest-Desktop-1.5.2-win-x64.exe) | [AeroTest-Desktop-1.5.2-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/AeroTest-Desktop-1.5.2-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
-| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.5.2-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/AeroTest-Desktop-1.5.2-linux-x86_64.AppImage) | [AeroTest-Desktop-1.5.2-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/AeroTest-Desktop-1.5.2-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.5.3-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/AeroTest-Desktop-1.5.3-mac-arm64.dmg) | [AeroTest-Desktop-1.5.3-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/AeroTest-Desktop-1.5.3-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
+| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.5.3-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/AeroTest-Desktop-1.5.3-mac-x64.dmg) | [AeroTest-Desktop-1.5.3-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/AeroTest-Desktop-1.5.3-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
+| **Windows (`x64`)** | [AeroTest-Desktop-1.5.3-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/AeroTest-Desktop-1.5.3-win-x64.exe) | [AeroTest-Desktop-1.5.3-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/AeroTest-Desktop-1.5.3-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
+| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.5.3-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/AeroTest-Desktop-1.5.3-linux-x86_64.AppImage) | [AeroTest-Desktop-1.5.3-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/AeroTest-Desktop-1.5.3-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
 
 > 说明：`.zip` 为免安装便携压缩包，解压即用；`AppImage` 为 Linux 通用单文件免安装格式（赋予执行权限后双击即可运行）；`.deb` 为 Debian/Ubuntu 系统安装包。
 
@@ -70,16 +70,16 @@ scoop install aerotest/aerotest && aerotest up
 
 ## 其他部署方式（手动下载二进制 / Docker）
 
-### 6 平台单文件二进制（`v1.5.2`）
+### 6 平台单文件二进制（`v1.5.3`）
 
 | 平台架构 | 二进制压缩包 | 校验文件 |
 | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.5.2-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/aerotest-v1.5.2-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
-| **macOS Intel (`amd64`)** | [aerotest-v1.5.2-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/aerotest-v1.5.2-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
-| **Linux (`amd64`)** | [aerotest-v1.5.2-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/aerotest-v1.5.2-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
-| **Linux (`arm64`)** | [aerotest-v1.5.2-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/aerotest-v1.5.2-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
-| **Windows x64 (`amd64`)** | [aerotest-v1.5.2-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/aerotest-v1.5.2-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
-| **Windows ARM64 (`arm64`)** | [aerotest-v1.5.2-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/aerotest-v1.5.2-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.2/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.5.3-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/aerotest-v1.5.3-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
+| **macOS Intel (`amd64`)** | [aerotest-v1.5.3-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/aerotest-v1.5.3-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
+| **Linux (`amd64`)** | [aerotest-v1.5.3-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/aerotest-v1.5.3-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
+| **Linux (`arm64`)** | [aerotest-v1.5.3-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/aerotest-v1.5.3-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
+| **Windows x64 (`amd64`)** | [aerotest-v1.5.3-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/aerotest-v1.5.3-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
+| **Windows ARM64 (`arm64`)** | [aerotest-v1.5.3-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/aerotest-v1.5.3-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.3/SHA256SUMS.txt) |
 
 ### Docker 单容器 *（Linux 实验室主机 · `amd64` / `arm64`）*
 
@@ -90,7 +90,7 @@ docker run -d \
   -p 8080:8080 \
   -v /dev/bus/usb:/dev/bus/usb \
   -v aerotest-data:/data \
-  ghcr.io/yingshuaichen/aerotest:v1.5.2
+  ghcr.io/yingshuaichen/aerotest:v1.5.3
 ```
 
 > **USB 透传说明**：`--privileged` 与 `-v /dev/bus/usb:/dev/bus/usb` 用于在 Linux 宿主机上直接发现 USB 真机；macOS 与 Windows 的 Docker Desktop 无法直接将宿主机 USB 设备透传进容器，在这两个平台推荐直接使用原生桌面客户端或单文件二进制（`aerotest up`）。

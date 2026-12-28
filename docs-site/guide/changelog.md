@@ -4,6 +4,21 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.2
+
+**Theme: Hardened 8-Pack Built-in `device-quirks` Safety Guards, Web Studio Modular API Architecture, Unified 3-Tier `<DiagnosticErrorCard>` & Expanded UI Test Coverage**
+
+### Built-in `device-quirks` Safety & Platform Coverage
+- **All 8 Official Platform & ROM Rule Packs Embedded**: Upgraded AeroTest's built-in offline `device-quirks` rule library from 5 to all **8 official packs**, adding Samsung One UI, Transsion HiOS/XOS, and Google Pixel / AOSP alongside Xiaomi HyperOS, Huawei HarmonyOS/EMUI & Honor MagicOS, OPPO/vivo/OnePlus/Realme, HarmonyOS NEXT, and iOS 17–26.
+- **Anti-False-Tap Safety Guards (`excludeTitlePattern` & `caseInsensitive`)**: Added native Go runtime support and schema validation for `excludeTitlePattern` and `caseInsensitive` across rule loading, automated popup dismissal, and plugin creation templates — ensuring auto-tap matchers never misfire on payment, transfer, OAuth, or uninstall dialogs (guarded by a Go adversarial safety corpus and recall regression tests).
+- **Strict Title Verification**: Enforced explicit title matching whenever a popup matcher declares `titlePattern` without resource-ID suffixes, eliminating install/uninstall dialog ambiguity on shared system packages.
+
+### Web Studio Engineering, Error Diagnostics & Quality
+- **Unified 3-Tier `<DiagnosticErrorCard>` Across Core Workspaces**: Upgraded top-level error banners across Automation Engineering, Enterprise Cloud Governance, Diagnostics Lab, Omni AI Workbench (Chat & Harness), and Visual Regression to unified 3-tier diagnostic cards with device context, 1-click retry/copy, and AI error diagnosis.
+- **Modular Web Studio API Architecture & Expanded Regression Suite**: Decomposed the monolithic Web Studio API client into 8 cohesive domain modules with zero circular dependencies and 100% API compatibility, and added dedicated automated tests covering Enterprise Cloud RBAC/approvals/SSO/audit, Device File Manager drag-and-drop & dark-mode text preview, and 1-Click AI Page Capture.
+
+---
+
 ## v1.5.1
 
 **Theme: WebRTC Local Connectivity Hardening, Complete English Web Studio Parity, Unified Destructive Confirmation & Open-Source Trident Convergence**

@@ -4,6 +4,19 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.5
+
+**Theme: Result Oracle `ERROR`/`TIMEOUT` Convergence, Patrol Graceful-Shutdown Guard & Unified `<DiagnosticErrorCard>` Wave 4**
+
+### Reliability & Automation Accuracy
+- **Result Oracle Terminal-Status Convergence**: Updated test run and test suite run verdict evaluators (and legacy backfill helpers shared by SQLite and PostgreSQL) to treat `ERROR` and `TIMEOUT` alongside `FAILED`, preventing runs that terminated abnormally after passing earlier steps from falsely reporting `passed`. Zero-step `ERROR`/`TIMEOUT` terminations remain `not_tested` with explicit status-specific reasons.
+- **Scheduled Patrol Graceful-Shutdown Guard**: Converged in-flight patrol executions aborted during server shutdown or restart cleanly to `skipped` with an empty error, preventing spurious failure notifications and preserving the previous real `LastRunStatus` for accurate failure/recovery tracking.
+
+### Unified Diagnostic Experience
+- **Unified 3-Tier `<DiagnosticErrorCard>` Rollout (Wave 4)**: Upgraded the remaining authenticated raw error banners across Page Capture, UI Inspector, Updater & Diagnostics, Desktop Engine Console, Page & Element Library, Unified Run Details, and External Access Governance to `<DiagnosticErrorCard>` with raw error forwarding, module/device context, context-aware retry (`capture`/`save`, `check`/`diag`, `load`/`save`) and dismiss actions, copyable diagnostics, and AI error diagnosis. Also fixed retry clearing in External Access Governance on policy reload.
+
+---
+
 ## v1.5.4
 
 **Theme: Patrol Terminal-Status Convergence, Accurate iOS Preflight Probing, Full EN Diagnostic Guidance & Unified `<DiagnosticErrorCard>` Wave 3**

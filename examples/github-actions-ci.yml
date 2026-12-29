@@ -35,7 +35,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  AEROTEST_VERSION: v1.5.3
+  AEROTEST_VERSION: v1.5.4
   AEROTEST_SERVER_URL: ${{ secrets.AEROTEST_SERVER_URL }}
   AEROTEST_API_TOKEN: ${{ secrets.AEROTEST_API_TOKEN }}
   APP_ARTIFACT_PATH: ./app/build/outputs/apk/release/app-release.apk

@@ -4,6 +4,20 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.4
+
+**Theme: Patrol Terminal-Status Convergence, Accurate iOS Preflight Probing, Full EN Diagnostic Guidance & Unified `<DiagnosticErrorCard>` Wave 3**
+
+### Reliability & Hardware Diagnostics
+- **Scheduled Patrol Terminal-Status Convergence**: Aligned scheduled patrol polling loops with all terminal run states (`PASSED`, `FAILED`, `ERROR`, `CANCELLED`, `CANCELED`, `TIMEOUT`) and propagated request cancellation context so cancelled or errored sub-runs never wait until the 20–30 minute timeout. Empty device-run dispatches now return immediately.
+- **Accurate iOS First-Run Preflight Probing**: Fixed physical iOS preflight checks so failed control-status probes downgrade video/control readiness to `warn` and surface the underlying error and remediation guidance rather than showing a false green light from stale cached URLs.
+
+### Internationalization & Unified Diagnostic Experience
+- **Full English Diagnostic Localization**: Localized all 15 built-in hardware and connectivity diagnostic classification branches inside `<DiagnosticErrorCard>` (WebSocket proxy/Origin, WebCodecs HTTP fallback, empty UI tree / custom engines, screen stream encoding, HarmonyOS `.hap`/HDC, iOS Developer Mode / pairing / WDA, Android USB debugging, APK install codes, OEM ROM dialogs, offline/busy/approval states) so English sessions show zero hardcoded Chinese error text.
+- **Unified 3-Tier `<DiagnosticErrorCard>` Rollout (Wave 3)**: Upgraded error banners across iOS Preflight Wizard, Environment Doctor, Bug Forensics Bundle, Device File Manager, 1-to-N Sync Group Panel, and AI Log Diagnostics with raw error forwarding, module/device context, retry/dismiss actions, copyable diagnostics, and AI error diagnosis.
+
+---
+
 ## v1.5.3
 
 **Theme: Recorder & Authoring Full English Parity, Unified 3-Tier `<DiagnosticErrorCard>` Wave 2 & Transfer Transport Hardening**

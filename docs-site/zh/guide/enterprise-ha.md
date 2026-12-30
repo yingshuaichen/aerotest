@@ -53,8 +53,8 @@ AeroTest 在授权设计上坚持**默认零外联、订阅显式授权、到期
 | :--- | :--- | :--- |
 | **W3C WebDriver 核心协议** | **原生支持** | 会话管理（`POST /session`、`DELETE /session/{id}`、`/status`、超时配置）、元素定位与源码（`id`、`accessibility id`、`xpath`、`class name`、`GET /source`）、点击/清空/输入、W3C Actions API 触控与滑动手势、截图、窗口/元素坐标与状态查询 |
 | **标准 `appium:` 能力与移动通用命令** | **原生支持** | 标准 W3C `appium:` 前缀能力（`platformName`、`appium:udid`、`appium:deviceName`、`appium:app`、`appium:appPackage`/`appActivity`、`appium:bundleId`、`appium:noReset`）、应用安装/启停、横竖屏、物理按键与剪贴板 |
-| **旧版 JWP 与废弃 `TouchAction`** | **不支持** | 已废弃的 Selenium 3 JSON Wire Protocol 接口及旧版 `TouchAction` / `MultiAction` 端点——请升级客户端为标准 W3C WebDriver Actions API |
-| **Appium 驱动私有厂商扩展** | **建议使用 AeroTest 原生 API** | 驱动专属 `mobile:*` 指令（如 `mobile: shell`、UiAutomator2/XCUITest/Espresso 私有 Hook）、Appium Server 插件以及厂商专属定位器（`-android uiautomator`、`-ios predicate string`、`-ios class chain`）——建议迁移至 AeroTest 原生 REST/CLI/YAML/MCP 接口或 `ATDP v1` 驱动 |
+| **旧版 JWP 与废弃 `TouchAction`** | **不支持** | 已废弃的旧版 JSON Wire Protocol 接口及旧版 `TouchAction` / `MultiAction` 端点——请升级客户端为标准 W3C WebDriver Actions API |
+| **驱动私有厂商扩展** | **建议使用 AeroTest 原生 API** | 驱动专属 `mobile:*` 指令（如 `mobile: shell`、UiAutomator2/XCUITest 私有 Hook）、第三方服务插件以及厂商专属定位器（`-android uiautomator`、`-ios predicate string`、`-ios class chain`）——建议迁移至 AeroTest 原生 REST/CLI/YAML/MCP 接口或 `ATDP v1` 驱动 |
 
 ---
 

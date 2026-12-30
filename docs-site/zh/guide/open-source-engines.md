@@ -8,7 +8,7 @@ AeroTest 将三端底层真机控制引擎剥离并以 **AGPLv3 + 商业双授�
 | :--- | :--- | :--- | :---: | :---: |
 | **[aero-android](https://github.com/yingshuaichen/aero-android)** | **Android 5–16+** | 纯 Go ADB 5037 Smart Socket（`localabstract` 直拨零端口转发）、内嵌 `scrcpy-server v2.7` 60fps H.264 + 48kHz 音频多标签流池、**零装包常驻 `aero-u2.dex`（14 KB）** `waitIdle=0` 毫秒抓树与 Toast 捕获、内嵌中文 IME、WebView/Chrome CDP | ~7.7 MB | **24 工具** |
 | **[aero-harmony](https://github.com/yingshuaichen/aero-harmony)** | **HarmonyOS NEXT (API 12+)** | 纯 Go `hdc` 自动寻址与一键无线切换、`uitest start-daemon` TCP `8012` 长连接 RPC + 流式推帧 + 自动降级 CLI、**独家 ArkWeb CDP H5 调试**、折叠屏/三折叠自适应、`.hap`/`.hsp`/`.app` 多模块安装 | ~7.4 MB | **23 工具** |
-| **[aero-ios](https://github.com/yingshuaichen/aero-ios)** | **iOS 15–27+ 与模拟器** | 纯 Go `usbmuxd`/`lockdownd`、免签名 macOS CoreMediaIO 60fps H.264 + 48kHz 音频多标签流池、iOS 27+ CoreDevice `UniversalHID`/RSD/`axAuditDaemon`、托管 WDA、`.ips` 崩溃拉取、Safari/WKWebView 检视、ESP32-S3 硬件 HID 固件 | ~8.3 MB | **23 工具** |
+| **[aero-ios](https://github.com/yingshuaichen/aero-ios)** | **iOS 15–27+ 与模拟器** | 纯 Go `usbmuxd`/`lockdownd`、免签名 macOS CoreMediaIO 60fps H.264 + 48kHz 音频多标签流池、iOS 27+ CoreDevice `UniversalHID`/RSD/`axAuditDaemon`、托管 WDA、`.ips` 崩溃拉取、Safari/WKWebView 检视、ESP32-S3 硬件 HID 固件 | ~8.3 MB | **24 工具** |
 
 ## 三端统一体验设计
 

@@ -168,7 +168,7 @@ test("Live HTTP modes for both benchmark runners work cleanly against a local Ae
   const server = http.createServer((req, res) => {
     if (req.url === "/api/v1/health") {
       res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ ok: true, version: "1.5.6" }));
+      res.end(JSON.stringify({ ok: true, version: "1.5.7" }));
       return;
     }
     if (req.url === "/api/v1/devices/TEST-DEV-01/ui-hierarchy") {
@@ -274,17 +274,34 @@ test("Benchmark docs, compare matrix, VitePress sidebar registration, and README
   }
 
   const compareMatrix = fs.readFileSync(path.join(ROOT, "benchmarks/compare-matrix.md"), "utf8");
-  for (const tool of [
+  for (const paradigm of [
     "AeroTest",
+    "Traditional WebDriver Script Stack",
+    "Declarative Local Flow CLI",
+    "Pure-Vision VLM Runner",
+    "Lightweight Protocol-Only MCP Bridge",
+    "Image-Template & Game-RPC Tooling",
+    "Multi-Service Self-Hosted Device Wall",
+    "Public Cloud Device Farm SaaS",
+  ]) {
+    assert.ok(compareMatrix.includes(paradigm), `compare-matrix.md must cover ${paradigm}`);
+  }
+  for (const forbiddenCompetitor of [
     "Appium 2",
     "Maestro",
     "Midscene.js",
     "mobile-mcp",
     "Airtest",
     "Sonic Cloud",
+    "OpenSTF",
     "BrowserStack",
+    "Sauce Labs",
   ]) {
-    assert.ok(compareMatrix.includes(tool), `compare-matrix.md must cover ${tool}`);
+    assert.equal(
+      compareMatrix.includes(forbiddenCompetitor),
+      false,
+      `compare-matrix.md must not name third-party competitor ${forbiddenCompetitor}`
+    );
   }
 
   const vpConfig = fs.readFileSync(path.join(ROOT, "docs-site/.vitepress/config.mts"), "utf8");

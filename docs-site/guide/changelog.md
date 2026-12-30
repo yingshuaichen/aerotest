@@ -4,6 +4,22 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.7
+
+**Theme: End-to-End Security Hardening, ATDP & Runtime Stability, Commercial Tier Alignment & Unified `<DiagnosticErrorCard>` Wave 6**
+
+### Security & Sandbox Hardening
+- **Unified Outbound SSRF Protection**: Added unified outbound dial/HTTP safeguards across automation `httpRequest` steps, alert webhooks, AI gateways, and device-quirk sync, blocking cloud metadata, link-local, multicast, unspecified, CGNAT, and private/loopback targets unless explicitly allowed, disabling implicit proxy traversal by default, stripping cross-origin auth headers on redirects, and requiring `https://` for remote device-quirk sync URLs.
+- **RBAC, Archive Import & Sandbox Controls**: Restricted HTTP plugin archive imports from registering executable `script-runner` plugins (disk-only provisioning), elevated device file listing/download (`PermShellAccess`) and admin governance/driver trust/stdio MCP endpoints (`PermSystemAdmin`), constrained inline file downloads to a safe MIME allowlist with `nosniff` and `CSP: sandbox`, and enforced borrow-approval / `BUSY` lease checks and session ownership checks.
+- **ATDP v1 Driver & Desktop/Web Sandbox Hardening**: Enforced strict ATDP external driver runtime allowlists (`node`, `python3`, `python`, `binary`), stripped host secrets from driver subprocess environments, added process-group isolation with bounded teardown, tightened Electron Desktop navigation/IPC origin checks (`0o600` config permissions, `will-attach-webview` block, permission guard, crash recovery), and narrowed Web Studio custom plugin sandbox URLs and capabilities.
+
+### Reliability, Reporting & Edition Alignment
+- **ATDP Driver Convergence & Runtime Resilience**: Unified external driver bindings onto `driver-bindings.json` with live disk reload, wired agent health monitors and clean teardown into runtime lifecycle, stabilized iOS Simulator sessions and WebRTC disconnect grace windows (5s), synchronized install-time ROM popup guards to prevent missed auto-dismiss telemetry, and added SQLite/PostgreSQL cascade deletes with ordered graceful shutdown draining.
+- **4-Tier Quota Alignment & Standalone HTML Triage Reports**: Aligned `Personal` tier engineering suite execution with the published free guarantee while enforcing `Pro+` gates consistently across AI self-heal, `assertAI`, subflows, and multi-row data-driven imports; fixed standalone HTML triage report status badge classes and auto-expanded/filtered `ERROR` & `TIMEOUT` steps alongside `FAIL`.
+- **Web Studio Stream Pool, Wave 6 Localization & Packaging**: Fixed concurrent `deviceStreamPool` ref-count and takeover leaks, eliminated remaining hardcoded Chinese strings in English mode, migrated remaining primary error banners to 3-tier `<DiagnosticErrorCard>`, added macOS `aerotest-ios-cmio` helper support to `install.sh` and `npx aerotest`, and aligned binary archive EULA & hardened Docker/Helm deployment defaults.
+
+---
+
 ## v1.5.6
 
 **Theme: Stability & HTML Report `ERROR`/`TIMEOUT` Convergence, AI Smoke Patrol Polling Hygiene, Helper EN Localization & Unified `<DiagnosticErrorCard>` Wave 5**
@@ -54,7 +70,7 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 - **Unified 3-Tier `<DiagnosticErrorCard>` Rollout (Wave 2)**: Upgraded error banners across WebView Inspection, Scheduled Patrols, Live Recorder, Dual-Habitat Skills Library, and Alert Channels to unified 3-tier diagnostic cards with module/device context, retry/dismiss controls, copyable diagnostics, and AI error diagnosis.
 
 ### Reliability & Maintenance
-- **Bounded Transfer Transport & Repository Slug Alignment**: Replaced the default HTTP client fallback in the distributed agent file-transfer bridge with bounded dial, TLS handshake, response-header, and idle timeouts (while keeping streaming downloads uncapped for large packages), and aligned Sentinel's default target repository slug to `yingshuaichen/aerotest-core`.
+- **Bounded Transfer Transport**: Replaced the default HTTP client fallback in the distributed agent file-transfer bridge with bounded dial, TLS handshake, response-header, and idle timeouts (while keeping streaming downloads uncapped for large packages).
 - **Regression Coverage**: Added dedicated unit tests covering Wave 2 `<DiagnosticErrorCard>` retry/dismiss/EN zero-CJK guarantees, EN/ZH recorder helper parity, and agent transfer transport/cancellation resilience.
 
 ---

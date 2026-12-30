@@ -53,8 +53,8 @@ AeroTest's licensing architecture is built on three strict commitments — **off
 | :--- | :--- | :--- |
 | **W3C WebDriver Core** | **Supported** | Session lifecycle (`POST /session`, `DELETE /session/{id}`, `/status`, timeouts), element queries (`id`, `accessibility id`, `xpath`, `class name`, `GET /source`), click/clear/sendKeys, W3C Actions API touch/swipe gestures, screenshots, window/element rect & state inspection |
 | **Standard `appium:` Capabilities & Mobile Helpers** | **Supported** | W3C-prefixed capabilities (`platformName`, `appium:udid`, `appium:deviceName`, `appium:app`, `appium:appPackage`/`appActivity`, `appium:bundleId`, `appium:noReset`), app install/launch/terminate, orientation, keycodes & clipboard |
-| **Legacy JWP & Deprecated `TouchAction`** | **Not Supported** | Legacy Selenium 3 JSON Wire Protocol endpoints and deprecated `TouchAction` / `MultiAction` endpoints — upgrade clients to standard W3C WebDriver Actions API |
-| **Appium Driver-Internal Vendor Extensions** | **Use Native AeroTest APIs** | Driver-specific `mobile:*` commands (`mobile: shell`, custom UiAutomator2/XCUITest/Espresso hooks), Appium Server plugins, and vendor-only locators (`-android uiautomator`, `-ios predicate string`, `-ios class chain`) — migrate to AeroTest REST/CLI/YAML/MCP APIs or `ATDP v1` drivers |
+| **Legacy JWP & Deprecated `TouchAction`** | **Not Supported** | Legacy JSON Wire Protocol endpoints and deprecated `TouchAction` / `MultiAction` endpoints — upgrade clients to standard W3C WebDriver Actions API |
+| **Driver-Internal Vendor Extensions** | **Use Native AeroTest APIs** | Vendor-specific `mobile:*` commands (`mobile: shell`, driver-private UiAutomator2/XCUITest hooks), third-party server plugins, and vendor-only locators (`-android uiautomator`, `-ios predicate string`, `-ios class chain`) — migrate to AeroTest REST/CLI/YAML/MCP APIs or `ATDP v1` drivers |
 
 ---
 

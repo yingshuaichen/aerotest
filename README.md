@@ -44,7 +44,7 @@
 
 ### Option 1: Download Native Desktop App (Recommended, Double-Click to Launch)
 
-Download the installer for your OS from [Desktop App Installers (v1.5.6)](#desktop-app-installers-v155) below (or [GitHub Releases](https://github.com/yingshuaichen/aerotest/releases)) and launch it directly — no terminal required.
+Download the installer for your OS from [Desktop App Installers (v1.5.7)](#desktop-app-installers-v155) below (or [GitHub Releases](https://github.com/yingshuaichen/aerotest/releases)) and launch it directly — no terminal required.
 
 ### Option 2: 1-Line Install & Launch (`curl` / `irm`, Auto-Opens Browser)
 
@@ -203,32 +203,32 @@ AeroTest uses a **Core-Closed, Ecosystem-Open** model: **one unified single-file
 
 > Read the full breakdown of dual-mode licensing (`offline` zero-egress vs. opt-in `subscription` 35-day offline leases), instance fingerprints (`fp_...`), Kubernetes HA architecture, and AGPL-3.0 commercial exception licensing for the open-source engines in **[Editions & Enterprise HA](https://yingshuaichen.github.io/aerotest/guide/enterprise-ha)**.
 
-### Desktop App Installers (`v1.5.6`)
+### Desktop App Installers (`v1.5.7`)
 
 | Platform | Primary Installer | Portable / Linux Package | Checksum |
 | :--- | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.5.6-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/AeroTest-Desktop-1.5.6-mac-arm64.dmg) | [AeroTest-Desktop-1.5.6-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/AeroTest-Desktop-1.5.6-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
-| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.5.6-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/AeroTest-Desktop-1.5.6-mac-x64.dmg) | [AeroTest-Desktop-1.5.6-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/AeroTest-Desktop-1.5.6-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
-| **Windows (`x64`)** | [AeroTest-Desktop-1.5.6-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/AeroTest-Desktop-1.5.6-win-x64.exe) | [AeroTest-Desktop-1.5.6-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/AeroTest-Desktop-1.5.6-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
-| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.5.6-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/AeroTest-Desktop-1.5.6-linux-x86_64.AppImage) | [AeroTest-Desktop-1.5.6-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/AeroTest-Desktop-1.5.6-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.5.7-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/AeroTest-Desktop-1.5.7-mac-arm64.dmg) | [AeroTest-Desktop-1.5.7-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/AeroTest-Desktop-1.5.7-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
+| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.5.7-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/AeroTest-Desktop-1.5.7-mac-x64.dmg) | [AeroTest-Desktop-1.5.7-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/AeroTest-Desktop-1.5.7-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
+| **Windows (`x64`)** | [AeroTest-Desktop-1.5.7-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/AeroTest-Desktop-1.5.7-win-x64.exe) | [AeroTest-Desktop-1.5.7-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/AeroTest-Desktop-1.5.7-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
+| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.5.7-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/AeroTest-Desktop-1.5.7-linux-x86_64.AppImage) | [AeroTest-Desktop-1.5.7-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/AeroTest-Desktop-1.5.7-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
 
 > Note: `.zip` is a portable archive (unzip and run, no installer required); `AppImage` is a universal single-file Linux format (mark executable and double-click to run); `.deb` is the standard Debian/Ubuntu system package.
 
-### 6-Platform Single-File Binaries (`v1.5.6`)
+### 6-Platform Single-File Binaries (`v1.5.7`)
 
 | Platform | Binary Archive | Checksum |
 | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.5.6-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/aerotest-v1.5.6-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
-| **macOS Intel (`amd64`)** | [aerotest-v1.5.6-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/aerotest-v1.5.6-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
-| **Linux (`amd64`)** | [aerotest-v1.5.6-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/aerotest-v1.5.6-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
-| **Linux (`arm64`)** | [aerotest-v1.5.6-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/aerotest-v1.5.6-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
-| **Windows x64 (`amd64`)** | [aerotest-v1.5.6-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/aerotest-v1.5.6-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
-| **Windows ARM64 (`arm64`)** | [aerotest-v1.5.6-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/aerotest-v1.5.6-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.6/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.5.7-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/aerotest-v1.5.7-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
+| **macOS Intel (`amd64`)** | [aerotest-v1.5.7-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/aerotest-v1.5.7-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
+| **Linux (`amd64`)** | [aerotest-v1.5.7-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/aerotest-v1.5.7-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
+| **Linux (`arm64`)** | [aerotest-v1.5.7-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/aerotest-v1.5.7-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
+| **Windows x64 (`amd64`)** | [aerotest-v1.5.7-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/aerotest-v1.5.7-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
+| **Windows ARM64 (`arm64`)** | [aerotest-v1.5.7-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/aerotest-v1.5.7-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.7/SHA256SUMS.txt) |
 
 ### Docker Container (`linux/amd64` & `linux/arm64`)
 
 ```bash
-docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingshuaichen/aerotest:v1.5.6
+docker run -d --name aerotest -p 8080:8080 -v aerotest-data:/data ghcr.io/yingshuaichen/aerotest:v1.5.7
 ```
 
 ---
@@ -243,7 +243,7 @@ In addition to the MIT plugin, Skill, and quirk packs in this repository, AeroTe
 | :--- | :--- | :--- |
 | **[`aero-android`](https://github.com/yingshuaichen/aero-android)** | **Android 5–16+** | Pure-Go ADB Smart Socket + 60fps Scrcpy + zero-install `aero-u2.dex` (14 KB) + embedded CJK IME + WebView CDP + 24-tool MCP |
 | **[`aero-harmony`](https://github.com/yingshuaichen/aero-harmony)** | **HarmonyOS NEXT (API 12+)** | Pure-Go `hdc` + `uitest` daemon RPC + streaming capture + ArkWeb CDP + foldable adaptation + `.hap/.app` install + 23-tool MCP |
-| **[`aero-ios`](https://github.com/yingshuaichen/aero-ios)** | **iOS 15–27+ & Simulators** | Pure-Go `usbmuxd` + CoreMediaIO 60fps H.264/48kHz audio pool + RSD/DTX + WDA + WebKit + ESP32-S3 HID + 23-tool MCP |
+| **[`aero-ios`](https://github.com/yingshuaichen/aero-ios)** | **iOS 15–27+ & Simulators** | Pure-Go `usbmuxd` + CoreMediaIO 60fps H.264/48kHz audio pool + RSD/DTX + WDA + WebKit + ESP32-S3 HID + 24-tool MCP |
 
 ### Plugins, Device Drivers, Dual-Habitat Skills & Quirk Packs
 
@@ -282,7 +282,7 @@ This public repository (`yingshuaichen/aerotest`) hosts the MIT-licensed open ec
   - **Crash Forensics & 1-to-N Regression Triage (2)**: `crash-network-root-cause-triage`, `ci-smoke-regression-triage`
 - **8 Open Device Compatibility Rule Packs ([`device-quirks/`](./device-quirks/))** — Declarative compatibility packs covering Xiaomi HyperOS/MIUI, Huawei EMUI/Honor MagicOS, OPPO ColorOS/vivo OriginOS, Samsung One UI, Google Pixel/Stock AOSP & Emulators, Transsion HiOS/XOS, HarmonyOS NEXT, and iOS 17–26. Supports **local hot-reload from `<dataDir>/quirks/` (default `~/.aerotest/data/quirks/`)** with zero rebuild or restart, automatic playback popup dismissal retries, install-time popup guards, and community PR contributions.
 - **CI & Embed Examples** ([`examples/`](./examples/)) — GitHub Actions CI gates, full-site & chromeless embed demo page, and declarative YAML test cases.
-- **Reproducible Benchmarks & Competitive Comparison** ([`benchmarks/`](./benchmarks/) · [Official Docs](https://yingshuaichen.github.io/aerotest/guide/benchmarks)) — Zero-dependency `#E1` vs. Raw XML vs. Pure-Vision token efficiency runner, live hardware soak/MTBF harness, and transparent Architecture & TCO comparison matrix.
+- **Reproducible Benchmarks & Architecture Evaluation** ([`benchmarks/`](./benchmarks/) · [Official Docs](https://yingshuaichen.github.io/aerotest/guide/benchmarks)) — Zero-dependency `#E1` vs. Raw XML vs. Pure-Vision token efficiency runner, live hardware soak/MTBF harness, and transparent architecture paradigm & TCO evaluation matrix.
 
 ---
 

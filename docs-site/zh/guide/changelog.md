@@ -4,6 +4,22 @@
 
 ---
 
+## v1.5.7
+
+**核心主题：全链路安全加固、ATDP 与运行时稳定性升级、四档位商业配额对齐与三层 `<DiagnosticErrorCard>` 第六波收官**
+
+### 安全与沙箱隔离加固
+- **统一出站 SSRF 防护**：为自动化 `httpRequest` 步骤、告警 Webhook、AI 网关与机型规则远端同步全面接入统一出站拨号与 HTTP 防护层，默认拦截云元数据、链路本地、多播、未指定、CGNAT 及未授权内网/回环目标，默认关闭隐式环境代理穿透，重定向跨源时自动剥离鉴权头，并强制远端机型规则同步使用 `https://`。
+- **RBAC 权限、插件包导入与下载沙箱收紧**：禁止通过 HTTP 归档导入注册可执行 `script-runner` 插件（仅允许本地磁盘预置）；将设备文件列表/拉取提升至 `PermShellAccess`，将插件包导入、外部驱动信任、规则热重载与 stdio MCP 注册提升至 `PermSystemAdmin`；`files/pull?inline=1` 限制为安全 MIME 白名单并附加 `nosniff` 与 `CSP: sandbox`；补齐借机审批 / `BUSY` 租约及 Harness 会话归属校验。
+- **ATDP v1 驱动、桌面端与前端沙箱加固**：为 ATDP 外部驱动启用严格运行时白名单（`node` / `python3` / `python` / `binary`）、脱敏子进程环境变量（剥离宿主敏感密钥）与进程组限时清理；加固 Electron 桌面端导航与 IPC 来源校验（`0o600` 配置文件权限、阻断 `will-attach-webview`、权限拦截与渲染进程崩溃自愈），并收紧 Web Studio 自定义插件槽位的 URL 与最小权限策略。
+
+### 稳定性、报告与版本配额对齐
+- **ATDP 驱动收敛与运行时健壮性**：将外部驱动绑定持久化统一至 `driver-bindings.json` 并支持磁盘变更热重载；接入 Agent 驱动健康巡检与停机清理；修复 iOS 模拟器会话过早取消、WebRTC 断连 5 秒宽限窗与并发上限、安装弹窗守护协程统计竞态；补齐 SQLite 与 PostgreSQL 跨表级联删除并修正服务优雅停机排空顺序。
+- **四档位权益对齐与 HTML 排障报告修复**：将 `Personal` 免费版的测试套件工程执行与官网承诺完全对齐，同时在 AI 自愈、`assertAI`、子流程及多行数据驱动项目导入上统一执行 `Pro+` 档位校验；修复单文件 HTML 排障报告的状态徽章样式，并将 `ERROR` / `TIMEOUT` 与 `FAIL` 一并自动展开和纳入失败筛选。
+- **Web Studio 流池修复、第六波国际化与分发体验升级**：修复 `deviceStreamPool` 并发引用计数与接管泄漏，清零英文模式最后一批硬编码中文，将剩余主界面报错全面升级为三层 `<DiagnosticErrorCard>`；`install.sh` 与 `npx aerotest` 在 macOS 上同步自动安装/解压 `aerotest-ios-cmio` 助手，并全面对齐商业二进制 EULA 与 Docker / Helm 安全默认配置。
+
+---
+
 ## v1.5.6
 
 **核心主题：稳定性看板与 HTML 报告 `ERROR`/`TIMEOUT` 收敛、AI 巡检轮询加固、底层 EN 文案补齐与三层 `<DiagnosticErrorCard>` 第五波收官**
@@ -54,7 +70,7 @@
 - **5 大高频面板升级三层 `<DiagnosticErrorCard>`（第二波）**：WebView 调试面板、定时巡检中心、实时录制器、双栖 Skill 技能库与告警通知渠道全面接入统一三层诊断错误卡片，支持透传模块/真机上下文、一键重试/关闭、原始异常复制与 AI 自动诊断。
 
 ### 可靠性与维护性加固
-- **分布式文件传输客户端超时加固**：将 Agent `wsbridge` 文件传输通道默认的无超时 HTTP 客户端替换为带独立建连（10s）、TLS 握手（10s）、响应头（30s）与空闲连接（90s）超时的专用传输层，并保留流式正文无总时长上限以保障大安装包稳定传输；同步将 Sentinel 默认目标仓库地址修正为 `yingshuaichen/aerotest-core`。
+- **分布式文件传输客户端超时加固**：将 Agent `wsbridge` 文件传输通道默认的无超时 HTTP 客户端替换为带独立建连（10s）、TLS 握手（10s）、响应头（30s）与空闲连接（90s）超时的专用传输层，并保留流式正文无总时长上限以保障大安装包稳定传输。
 - **回归测试扩容**：新增第二波 `<DiagnosticErrorCard>` 5 面板重试/关闭/英文零中文泄露单测、录制引擎双语全覆盖单测及 `wsbridge` 传输层超时与取消测试。
 
 ---

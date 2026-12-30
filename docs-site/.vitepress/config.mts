@@ -80,7 +80,7 @@ const zhSidebar = [
     items: [
       { text: "什么是 AeroTest", link: "/zh/guide/why-aerotest" },
       { text: "30 秒快速上手", link: "/zh/guide/getting-started" },
-      { text: "性能基准与竞品对比", link: "/zh/guide/benchmarks" },
+      { text: "性能基准与架构对比", link: "/zh/guide/benchmarks" },
     ],
   },
   {
@@ -264,14 +264,14 @@ export default defineConfig({
           { text: "Pricing", link: "/guide/pricing" },
           { text: "API", link: "/reference/api-protocol" },
           {
-            text: "v1.5.6",
+            text: "v1.5.7",
             items: [
               {
-                text: "Changelog (v1.5.6)",
+                text: "Changelog (v1.5.7)",
                 link: "/guide/changelog",
               },
               {
-                text: "Download v1.5.6 Releases",
+                text: "Download v1.5.7 Releases",
                 link: "https://github.com/yingshuaichen/aerotest/releases",
               },
               {
@@ -294,7 +294,7 @@ export default defineConfig({
           level: [2, 3],
         },
         footer: {
-          message: 'Core-Closed, Ecosystem-Open (MIT) · AeroTest v1.5.6 · Contact: <a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
+          message: 'Core-Closed, Ecosystem-Open (MIT) · AeroTest v1.5.7 · Contact: <a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
           copyright: "Copyright © 2026 AeroTest Contributors",
         },
       },
@@ -374,14 +374,14 @@ export default defineConfig({
           { text: "定价与购买", link: "/zh/guide/pricing" },
           { text: "API 参考", link: "/zh/reference/api-protocol" },
           {
-            text: "v1.5.6",
+            text: "v1.5.7",
             items: [
               {
-                text: "更新日志（v1.5.6）",
+                text: "更新日志（v1.5.7）",
                 link: "/zh/guide/changelog",
               },
               {
-                text: "下载 v1.5.6 正式版",
+                text: "下载 v1.5.7 正式版",
                 link: "https://github.com/yingshuaichen/aerotest/releases",
               },
               {
@@ -411,7 +411,7 @@ export default defineConfig({
           text: "最后更新于",
         },
         footer: {
-          message: 'Core-Closed, Ecosystem-Open（MIT 开放生态）· AeroTest v1.5.6 · 联系邮箱：<a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
+          message: 'Core-Closed, Ecosystem-Open（MIT 开放生态）· AeroTest v1.5.7 · 联系邮箱：<a href="mailto:yingshuai.chen@gmail.com">yingshuai.chen@gmail.com</a>',
           copyright: "Copyright © 2026 AeroTest Contributors",
         },
       },

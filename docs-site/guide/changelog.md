@@ -4,6 +4,20 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.6
+
+**Theme: Stability & HTML Report `ERROR`/`TIMEOUT` Convergence, AI Smoke Patrol Polling Hygiene, Helper EN Localization & Unified `<DiagnosticErrorCard>` Wave 5**
+
+### Reliability & Reporting Accuracy
+- **Stability Analytics & HTML Report Terminal-Status Convergence**: Updated stability analytics aggregation to classify `ERROR` and `TIMEOUT` alongside `FAILED` across overall, daily-trend, per-case, and per-device metrics (while keeping `CANCELLED`/`CANCELED` out of failure counts), and updated standalone HTML triage report badges so `ERROR` and `TIMEOUT` render with failure styling instead of neutral skip styling.
+- **AI Smoke Patrol Polling Hygiene**: Replaced loop-local timers with a properly stopped ticker during AI smoke patrol polling and captured session lookup errors in the patrol summary instead of dropping them silently.
+
+### Internationalization & Unified Diagnostic Experience
+- **Helper & Store English Localization Parity**: Localized fallback error messages and status labels across video decoder fallback modes, WebView CDP connections, authentication store fallbacks, and client package preflight checks so English sessions emit zero hardcoded Chinese strings.
+- **Unified 3-Tier `<DiagnosticErrorCard>` Rollout (Wave 5 Final)**: Upgraded the remaining authenticated operation error banners across iOS WDA Connect, AI Model Config, First-Run Onboarding, Upgrade Prompt, and License & Plan to `<DiagnosticErrorCard>` with raw error forwarding, module/device context, retry/dismiss actions, copyable diagnostics, and AI error diagnosis.
+
+---
+
 ## v1.5.5
 
 **Theme: Result Oracle `ERROR`/`TIMEOUT` Convergence, Patrol Graceful-Shutdown Guard & Unified `<DiagnosticErrorCard>` Wave 4**

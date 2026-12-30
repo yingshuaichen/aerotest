@@ -4,6 +4,20 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.8
+
+**Theme: Media Store Symlink/Atomic/CSP Sandbox Hardening & Unified `<DiagnosticErrorCard>` Completion Wave 6**
+
+### Security & Sandbox Hardening
+- **Media Store Symlink Containment & Atomic Temp Files**: Every segment inside the device media store is now checked via `os.Lstat` to reject symlinks (including dangling symlinks) before read, list, upload, delete, or shared-link access, preventing path escape outside the media root.
+- **Collision-Free Atomic Media Writes & Inline CSP Sandbox**: Replaced fixed `.tmp` staging filenames with unique `os.CreateTemp` + `fsync` + `chmod` + atomic rename (with error cleanup) to eliminate concurrent write collisions and symlink-overwrite hazards, and added `Content-Security-Policy: sandbox` alongside `X-Content-Type-Options: nosniff` on direct and shared media responses.
+
+### Web Studio UX & Diagnostics
+- **Unified 3-Tier `<DiagnosticErrorCard>` Wave 6 Completion**: Upgraded the remaining 5 interactive error banners across **Device Hub** (batch app installation modal & device borrow request modal) and **AI Workbench** (AI test-case preview generation, high-risk confirmation execution, and package preflight install errors) to `<DiagnosticErrorCard>` with raw error forwarding, target device metadata for ROM quirk/plugin recommendations, retry/dismiss actions, copyable diagnostics, and AI error diagnosis.
+- **Regression Coverage**: Added backend symlink/concurrency/CSP media tests and frontend Wave 6 diagnostic card tests verifying retry, dismiss, and zero CJK leaks in English mode.
+
+---
+
 ## v1.5.7
 
 **Theme: End-to-End Security Hardening, ATDP & Runtime Stability, Commercial Tier Alignment & Unified `<DiagnosticErrorCard>` Wave 6**

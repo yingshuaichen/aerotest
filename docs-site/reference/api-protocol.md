@@ -1,6 +1,6 @@
 # REST API, CLI & Binary Wire Protocol
 
-Quick technical reference for integrating AeroTest `v1.5.7` into scripts, CI pipelines, and internal platforms.
+Quick technical reference for integrating AeroTest `v1.5.8` into scripts, CI pipelines, and internal platforms.
 
 ---
 

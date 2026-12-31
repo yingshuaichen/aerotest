@@ -14,7 +14,7 @@ For engineers curious about what runs under the hood: AeroTest is designed for *
 
 ## 2. Low-Latency Media & Transport Pipeline (Trident Engines)
 
-| Layer | Implementation (`v1.5.9`) |
+| Layer | Implementation (`v1.5.10`) |
 | :--- | :--- |
 | **Android (`aero-android v0.3.2`)** | Pure-Go ADB 5037 Smart Socket (`localabstract` direct dial) + embedded **`scrcpy-server v2.7`** hardware **H.264 up to 60fps + 48kHz audio** decoded via browser **WebCodecs GPU** (with **MSE/JMuxer** fallback on HTTP and pure-Go **WebRTC P2P**), zero-install **14 KB `aero-u2.dex`** (`waitIdle=0` fast UI tree & Toast stream), embedded CJK IME, and **Chrome WebView CDP** |
 | **iOS (`aero-ios v0.3.3`, `15–27+` & Simulators)** | Pure-Go `usbmuxd`/`lockdownd` USB multiplexing; **macOS host** streams zero-signing **CoreMediaIO 60fps H.264 + 48kHz audio** into the multi-tab pool, while **Linux/Windows hosts** fall back to **WDA MJPEG (~20–30fps, no audio)** over `usbmuxd`/RSD; touch & UI control negotiate across managed macOS `WebDriverAgent`, **iOS 27+ CoreDevice `UniversalHID` / RSD / `axAuditDaemon`**, **Xcode Simulators**, or open-source zero-signing **ESP32-S3 USB HID** (`hardware/esp32-s3-hid/`, `aerotest-hid/1`), plus Safari/WKWebView CDP inspection |

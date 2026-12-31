@@ -22,10 +22,10 @@ Download the installer for your OS and launch AeroTest Desktop directly — zero
 
 | Platform | Primary Installer | Portable / Linux Package | Checksum |
 | :--- | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.5.9-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/AeroTest-Desktop-1.5.9-mac-arm64.dmg) | [AeroTest-Desktop-1.5.9-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/AeroTest-Desktop-1.5.9-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
-| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.5.9-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/AeroTest-Desktop-1.5.9-mac-x64.dmg) | [AeroTest-Desktop-1.5.9-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/AeroTest-Desktop-1.5.9-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
-| **Windows (`x64`)** | [AeroTest-Desktop-1.5.9-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/AeroTest-Desktop-1.5.9-win-x64.exe) | [AeroTest-Desktop-1.5.9-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/AeroTest-Desktop-1.5.9-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
-| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.5.9-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/AeroTest-Desktop-1.5.9-linux-x86_64.AppImage) | [AeroTest-Desktop-1.5.9-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/AeroTest-Desktop-1.5.9-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [AeroTest-Desktop-1.5.10-mac-arm64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/AeroTest-Desktop-1.5.10-mac-arm64.dmg) | [AeroTest-Desktop-1.5.10-mac-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/AeroTest-Desktop-1.5.10-mac-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
+| **macOS Intel (`x64`)** | [AeroTest-Desktop-1.5.10-mac-x64.dmg](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/AeroTest-Desktop-1.5.10-mac-x64.dmg) | [AeroTest-Desktop-1.5.10-mac-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/AeroTest-Desktop-1.5.10-mac-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
+| **Windows (`x64`)** | [AeroTest-Desktop-1.5.10-win-x64.exe](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/AeroTest-Desktop-1.5.10-win-x64.exe) | [AeroTest-Desktop-1.5.10-win-x64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/AeroTest-Desktop-1.5.10-win-x64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
+| **Linux (`x86_64` / `amd64`)** | [AeroTest-Desktop-1.5.10-linux-x86_64.AppImage](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/AeroTest-Desktop-1.5.10-linux-x86_64.AppImage) | [AeroTest-Desktop-1.5.10-linux-amd64.deb](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/AeroTest-Desktop-1.5.10-linux-amd64.deb) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
 
 > Note: `.zip` is a portable archive (unzip and run, no installer required); `AppImage` is a universal single-file Linux format (mark executable and double-click to run); `.deb` is the standard Debian/Ubuntu system package.
 
@@ -69,16 +69,16 @@ scoop install aerotest/aerotest && aerotest up
 
 ## Other Deployment Options (Standalone Binary / Docker)
 
-### 6-Platform Single-File Binaries (`v1.5.9`)
+### 6-Platform Single-File Binaries (`v1.5.10`)
 
 | Platform | Binary Archive | Checksum |
 | :--- | :--- | :--- |
-| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.5.9-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/aerotest-v1.5.9-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
-| **macOS Intel (`amd64`)** | [aerotest-v1.5.9-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/aerotest-v1.5.9-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
-| **Linux (`amd64`)** | [aerotest-v1.5.9-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/aerotest-v1.5.9-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
-| **Linux (`arm64`)** | [aerotest-v1.5.9-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/aerotest-v1.5.9-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
-| **Windows x64 (`amd64`)** | [aerotest-v1.5.9-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/aerotest-v1.5.9-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
-| **Windows ARM64 (`arm64`)** | [aerotest-v1.5.9-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/aerotest-v1.5.9-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.9/SHA256SUMS.txt) |
+| **macOS Apple Silicon (`arm64`)** | [aerotest-v1.5.10-darwin-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/aerotest-v1.5.10-darwin-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
+| **macOS Intel (`amd64`)** | [aerotest-v1.5.10-darwin-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/aerotest-v1.5.10-darwin-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
+| **Linux (`amd64`)** | [aerotest-v1.5.10-linux-amd64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/aerotest-v1.5.10-linux-amd64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
+| **Linux (`arm64`)** | [aerotest-v1.5.10-linux-arm64.tar.gz](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/aerotest-v1.5.10-linux-arm64.tar.gz) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
+| **Windows x64 (`amd64`)** | [aerotest-v1.5.10-windows-amd64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/aerotest-v1.5.10-windows-amd64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
+| **Windows ARM64 (`arm64`)** | [aerotest-v1.5.10-windows-arm64.zip](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/aerotest-v1.5.10-windows-arm64.zip) | [SHA256SUMS.txt](https://github.com/yingshuaichen/aerotest/releases/download/v1.5.10/SHA256SUMS.txt) |
 
 ### Docker Container *(Linux Lab Hosts · `amd64` / `arm64`)*
 
@@ -89,7 +89,7 @@ docker run -d \
   -p 8080:8080 \
   -v /dev/bus/usb:/dev/bus/usb \
   -v aerotest-data:/data \
-  ghcr.io/yingshuaichen/aerotest:v1.5.9
+  ghcr.io/yingshuaichen/aerotest:v1.5.10
 ```
 
 > **USB Passthrough Note**: `--privileged` and `-v /dev/bus/usb:/dev/bus/usb` enable direct USB device discovery on Linux hosts; Docker Desktop on macOS/Windows does not pass host USB devices directly into Linux containers, so use the native Desktop App or standalone binary (`aerotest up`) there.

@@ -4,6 +4,20 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.10
+
+**Theme: Sentinel & License Outbound SSRF/Proxy Hardening, Disk Plugin & Driver Manifest Symlink Guards, and Web Sandbox DOM Hygiene**
+
+### Security & Integrity Hardening
+- **Sentinel & License Outbound SSRF, Proxy & Redirect Guards**: Outbound issue scanning and online subscription gateway clients now enforce HTTPS-only requests by default via unified SSRF policies (blocking cloud metadata, link-local, multicast, unspecified, private, and loopback targets unless explicitly opted in), disable ambient proxy bypass by default, block HTTPS-to-HTTP downgrades, and strip `Authorization` headers across cross-origin redirects (with redirects strictly disabled on subscription gateway calls).
+- **Disk Plugin & External Driver Manifest Symlink / Size-Cap Containment**: Local plugin and external driver manifest discovery now inspects paths via `os.Lstat`, rejects symlinked `plugins/` and `drivers/` root directories and non-regular manifest files, re-verifies opened file descriptors against TOCTOU swaps, and enforces a strict manifest size limit instead of unbounded reads.
+
+### Web Studio Security Hygiene
+- **Sandbox DOM Sink Hygiene & External Link Parity**: Replaced `innerHTML` string interpolation inside the sandboxed test-data helper iframe with safe `textContent` DOM nodes, and standardized `rel="noopener noreferrer"` across external `target="_blank"` anchors.
+- **Regression Coverage**: Added backend security tests covering sentinel and license gateway SSRF/redirect policies, plugin/driver manifest symlink and oversized-file rejection, and frontend security hygiene tests.
+
+---
+
 ## v1.5.9
 
 **Theme: Updater SSRF/Symlink Hardening, Device-Quirks & Plugin Trust-Store Symlink Guards, and `<DiagnosticErrorCard>` Wave 7**

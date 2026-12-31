@@ -168,7 +168,7 @@ test("Live HTTP modes for both benchmark runners work cleanly against a local Ae
   const server = http.createServer((req, res) => {
     if (req.url === "/api/v1/health") {
       res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ ok: true, version: "1.5.9" }));
+      res.end(JSON.stringify({ ok: true, version: "1.5.10" }));
       return;
     }
     if (req.url === "/api/v1/devices/TEST-DEV-01/ui-hierarchy") {

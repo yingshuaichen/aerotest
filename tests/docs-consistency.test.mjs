@@ -30,7 +30,7 @@ test("Single-source version consistency across docs config, READMEs, and install
   }
 });
 
-test("LICENSE matches v1.5.8 4-tier edition quotas, topology, and MIT ecosystem scope", () => {
+test("LICENSE matches v1.5.9 4-tier edition quotas, topology, and MIT ecosystem scope", () => {
   const lic = fs.readFileSync(path.join(ROOT, "LICENSE"), "utf8");
   const normalized = lic.replace(/\s+/g, " ");
   for (const dir of ["`sdk/`", "`plugins/`", "`skills/`", "`device-quirks/`", "`drivers/`", "`hardware/`"]) {

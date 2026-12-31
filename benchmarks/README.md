@@ -22,7 +22,7 @@ Every output produced by this suite explicitly declares its `mode` and `measurem
 
 - [`run-token-benchmark.mjs`](./run-token-benchmark.mjs) — Deterministic 3-scenario token efficiency benchmark (`#E1` Compact UI Tree vs Raw XML Dump vs Pure-Vision 720p/1080p + 10-step journey cost) plus `--live` real-handset measurement mode.
 - [`run-soak-benchmark.mjs`](./run-soak-benchmark.mjs) — Live device health & UI hierarchy soak runner recording `p50`/`p95`/`p99`/`max` latency, success rate, categorized error breakdown (`timeout`, `stale_snapshot`, `http_5xx`, `http_4xx`, `network`), consecutive failure streaks, and empirical MTBF (with `--dry-run` for offline CI).
-- [`compare-matrix.md`](./compare-matrix.md) — Transparent architectural, runtime-dependency, platform-coverage, grounding-strategy, and TCO evaluation matrix comparing AeroTest (`v1.5.8`) across mainstream mobile testing paradigms, plus a lab recording template.
+- [`compare-matrix.md`](./compare-matrix.md) — Transparent architectural, runtime-dependency, platform-coverage, grounding-strategy, and TCO evaluation matrix comparing AeroTest (`v1.5.9`) across mainstream mobile testing paradigms, plus a lab recording template.
 - **Official Docs**: [Benchmarks & Architecture Evaluation (EN)](https://yingshuaichen.github.io/aerotest/guide/benchmarks) · [性能基准与架构评测 (ZH)](https://yingshuaichen.github.io/aerotest/zh/guide/benchmarks)
 
 ---

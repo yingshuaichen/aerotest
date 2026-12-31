@@ -808,7 +808,7 @@ function evaluateFixtureMode(journeySteps = DEFAULT_JOURNEY_STEPS) {
 
   return {
     benchmark: "aerotest-token-efficiency",
-    version: "1.5.8",
+    version: "1.5.9",
     mode: "fixture",
     measurementType: "deterministic-structural",
     disclaimer:
@@ -992,7 +992,7 @@ async function evaluateLiveMode({ serverUrl, serial, token, journeySteps }) {
 
   return {
     benchmark: "aerotest-token-efficiency",
-    version: "1.5.8",
+    version: "1.5.9",
     mode: "live",
     measurementType: "live-hardware",
     generatedAt: new Date().toISOString(),

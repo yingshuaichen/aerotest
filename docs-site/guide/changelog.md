@@ -4,6 +4,20 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.9
+
+**Theme: Updater SSRF/Symlink Hardening, Device-Quirks & Plugin Trust-Store Symlink Guards, and `<DiagnosticErrorCard>` Wave 7**
+
+### Security & Integrity Hardening
+- **Updater Outbound SSRF, Redirect & Symlink Containment**: Default update checks and self-upgrades now enforce HTTPS-only outbound requests via hardened SSRF policies (blocking cloud metadata, link-local, multicast, unspecified, private, and loopback targets unless explicitly opted in), strip `Authorization` headers across cross-origin redirects, reject oversized `Content-Length` responses before streaming, and verify every segment under the AeroTest home directory with `os.Lstat` to reject symlink targets before staging or atomic replacement.
+- **Device-Quirks & Plugin Trust-Store Symlink Guards**: Device-quirk remote sync now enforces unified outbound URL/SSRF validation (including metadata hostname and userinfo credential rejection and redirect header stripping), blocks symlinked quirk directories and pack files on both reload and atomic sync, and bounds reads with `io.LimitReader` against TOCTOU file growth. Plugin driver trust and binding stores (`trusted-drivers.json` and `driver-bindings.json`) now reject symlinked paths on both read and atomic write.
+
+### Web Studio UX & Diagnostics
+- **Unified 3-Tier `<DiagnosticErrorCard>` Wave 7**: Upgraded the workspace default entry-mode save error banner in **Extensions → Enterprise** and the rule validation banner in the **Diagnostics Lab Mock Rules Drawer** to `<DiagnosticErrorCard>` with raw error forwarding, retry/dismiss actions, copyable diagnostics, and AI error diagnosis.
+- **Regression Coverage**: Added backend security regression tests for updater SSRF/symlink/oversized-length guards, quirks symlink and metadata blocking, plugin trust/binding symlink rejection, and frontend Wave 7 diagnostic card tests verifying retry, dismiss, and zero CJK leaks in English mode.
+
+---
+
 ## v1.5.8
 
 **Theme: Media Store Symlink/Atomic/CSP Sandbox Hardening & Unified `<DiagnosticErrorCard>` Completion Wave 6**

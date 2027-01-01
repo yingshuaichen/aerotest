@@ -4,6 +4,17 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.11
+
+**Theme: Sentinel/Thermal/SSO Outbound SSRF & Downgrade Hardening and TOCTOU Symlink-Safe Bounded File IO**
+
+### Security & Integrity Hardening
+- **Unified Outbound SSRF, Proxy & Downgrade Guards**: Issue-sentinel webhook notifications, thermal/smart-PDU webhooks, and enterprise SSO outbound HTTP clients now share the unified outbound safety layer—unconditionally blocking cloud metadata (`169.254.169.254`, `100.100.100.200`, `metadata.google.internal`), link-local, unspecified, and multicast targets even when private networks are enabled (while preserving on-prem RFC1918/ULA smart PDU and internal corporate IdP connectivity), disabling ambient proxy bypass, blocking HTTPS-to-HTTP redirect downgrades, and stripping sensitive signature/auth headers across cross-origin redirects.
+- **TOCTOU Symlink-Safe Bounded File IO**: Hardened local file reading and atomic persistence across sentinel state checkpoints, remote MCP stdio uploads, Diagnostics Root CA bundles, device media metadata indexes, and plugin driver trust/binding stores with `os.Lstat` symlink rejection, open-descriptor `os.SameFile` checks, `O_CREATE|O_EXCL` atomic staging, and strict byte-size caps.
+- **Regression Coverage**: Added backend security tests covering unconditional metadata blocking, smart PDU RFC1918 compatibility, cross-origin signature stripping, HTTPS→HTTP redirect downgrade rejection, symlinked CA bundle rejection, and oversized trust-store rejection.
+
+---
+
 ## v1.5.10
 
 **Theme: Sentinel & License Outbound SSRF/Proxy Hardening, Disk Plugin & Driver Manifest Symlink Guards, and Web Sandbox DOM Hygiene**

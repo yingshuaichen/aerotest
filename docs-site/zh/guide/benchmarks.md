@@ -47,9 +47,9 @@ AeroTest **绝不伪造任何「看似在真机上跑出来的」实验室榜单
 
 ## 2. 架构范式、平台覆盖与 TCO 评测矩阵
 
-下表基于**可公开核验的架构属性、运行时依赖、协议能力与 TCO 成本模型**，客观对比 AeroTest `v1.5.11` 与主流移动测试技术范式（完整选型建议与真机实测记录表见 [`benchmarks/compare-matrix.md`](https://github.com/yingshuaichen/aerotest/blob/main/benchmarks/compare-matrix.md)）：
+下表基于**可公开核验的架构属性、运行时依赖、协议能力与 TCO 成本模型**，客观对比 AeroTest `v1.5.12` 与主流移动测试技术范式（完整选型建议与真机实测记录表见 [`benchmarks/compare-matrix.md`](https://github.com/yingshuaichen/aerotest/blob/main/benchmarks/compare-matrix.md)）：
 
-| 对比维度 | **AeroTest（`v1.5.11`）** | **传统 WebDriver 脚本栈** | **声明式本地流程 CLI** | **纯视觉 VLM 方案** | **轻量纯协议 MCP 桥接** | **图像模板与游戏 RPC 工具** | **多服务自建设备墙** | **公有云真机 SaaS** |
+| 对比维度 | **AeroTest（`v1.5.12`）** | **传统 WebDriver 脚本栈** | **声明式本地流程 CLI** | **纯视觉 VLM 方案** | **轻量纯协议 MCP 桥接** | **图像模板与游戏 RPC 工具** | **多服务自建设备墙** | **公有云真机 SaaS** |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **部署体积与运行依赖** | **纯 Go 单文件二进制**或原生桌面端；内置 SQLite（`Personal`/`Pro`/`Team`），零 JVM/Node/Python 依赖；Enterprise 支持 PG + Redis + Helm 高可用。 | 多层重型运行时（控制服务 + 各端驱动 + Android SDK/JDK + Xcode/WDA + 客户端 SDK）。 | JVM/Node CLI + 本地 `adb` / Xcode 工具链。 | Node.js/Python 调度器 + 设备桥接 + 外部多模态 VLM API Key。 | Node.js/Python MCP 服务 + 本地 `adb`/`simctl`/WDA。 | Python + 原生计算机视觉库 + 可选桌面 IDE。 | 多服务集群（微服务 + 外部数据库 + 消息队列 + Redis + 各端 Agent）。 | 公有云 SaaS（零本地硬件）；访问内网测试环境需公网出站与代理隧道。 |
 | **系统与国产 ROM 覆盖** | **Android（4.4–16+）**、**iOS（15–26+ 与模拟器）**、**HarmonyOS NEXT（API 12+）**；内置 8 份 `device-quirks` 规则包覆盖小米 HyperOS、华为 EMUI、荣耀 MagicOS、OPPO/vivo 等装包与权限弹窗自动放行。 | Android 与 iOS 为主；鸿蒙依赖社区适配；国产 ROM 弹窗需自行编写适配逻辑。 | Android 与 iOS 标准流程流畅；暂无原生 HarmonyOS NEXT 与国产 ROM 装包弹窗规则库。 | 凡能截图的平台皆可运行；弹窗依赖 VLM 提示词而非确定性规则处理。 | 本地 Android 与 iOS 真机/模拟器；无 HarmonyOS NEXT 及国产 ROM 规则库。 | Android、iOS 与桌面端；依赖应用内嵌 SDK 在游戏生态表现成熟。 | Android 与 iOS（部分支持鸿蒙）；适合自建机墙，但跨端多服务运维较重。 | 海外 Android/iOS 真机库存庞大；HarmonyOS NEXT 与国内定制 ROM 机型覆盖稀缺。 |

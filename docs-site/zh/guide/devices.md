@@ -69,11 +69,11 @@
 
 ## 三端技术能力与前置依赖矩阵
 
-底层由 **`v1.5.11` 随包发布的开源三叉戟引擎**（[开源移动底层驱动引擎矩阵](/zh/guide/open-source-engines)）提供单一事实来源驱动：**`aero-android v0.3.2`**、**`aero-ios v0.3.3`**、**`aero-harmony v0.3.2`**。
+底层由 **`v1.5.12` 随包发布的开源三叉戟引擎**（[开源移动底层驱动引擎矩阵](/zh/guide/open-source-engines)）提供单一事实来源驱动：**`aero-android v0.3.2`**、**`aero-ios v0.3.3`**、**`aero-harmony v0.3.2`**。
 
 | 对比维度 | Android（`4.4 ~ 16+`） | iOS（`15 ~ 27+` 与模拟器） | 纯血鸿蒙 HarmonyOS NEXT（`API 12+ / 5.x+`） |
 | :--- | :--- | :--- | :--- |
-| **内置驱动引擎（`v1.5.11`）** | `aero-android v0.3.2` | `aero-ios v0.3.3` | `aero-harmony v0.3.2` |
+| **内置驱动引擎（`v1.5.12`）** | `aero-android v0.3.2` | `aero-ios v0.3.3` | `aero-harmony v0.3.2` |
 | **音视频流与典型帧率** | 硬件 **H.264 最高 60fps + 48kHz 音频**（`scrcpy-server v2.7`，亚 40ms；老旧/受限 ROM 自动降级 JPEG 或启用 `driver-android-mjpeg-fallback`） | **macOS 宿主机**：免签名 **CoreMediaIO 60fps H.264 + 48kHz 音频**多标签流池（Xcode 模拟器原生直出）；**Linux/Windows 宿主机回落**：经 `usbmuxd` / RSD 传输的 **WDA MJPEG 约 20–30fps**（无音频） | 原生 **H.264 约 30fps**（通过 `hdc` 走 `startCaptureScreen` 流式推帧并支持 CLI 自动降级） |
 | **控制通道与外部系统工具前置依赖** | macOS/Linux 零配置（纯 Go ADB 5037 Smart Socket / `adb`）；Windows 需安装厂商或 Google USB 驱动 | **macOS 观看/音频**：CoreMediaIO 零签名直出；**触控/控制**：支持托管 WDA（macOS + Xcode 一键签名或 iOS 17–27+ `xcrun devicectl` RSD）、**iOS 27+ CoreDevice `UniversalHID` / RSD / `axAuditDaemon`**，或开源零签名 **ESP32-S3 USB HID**（`hardware/esp32-s3-hid/`）；Linux/Windows 宿主机可对接 WDA / 远端 Mac WDA 或 ESP32-S3 HID | 宿主机 `PATH` 中需具备华为 Command Line Tools / DevEco Studio 提供的 **`hdc`** |
 | **控件树与 WebView CDP** | 零装包 14 KB **`aero-u2.dex`**（`waitIdle=0` 毫秒控件树 + Toast 捕获）/ UIAutomator2 + **Chrome WebView CDP** | WDA XCTest 控件树与 iOS 27+ `axAuditDaemon` + **Safari / WKWebView CDP 检视** | **`uitest start-daemon` TCP `8012` 常驻 RPC** 控件树 + **ArkWeb WebView CDP** |

@@ -4,6 +4,18 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.12
+
+**Theme: Agent Root CA & External Driver Symlink-Safe Bounded IO, Transfer Redirect Blocking, and CLI Downgrade / Atomic Writer Hardening**
+
+### Security & Integrity Hardening
+- **Agent Root CA & External Driver TOCTOU / Symlink-Safe File IO**: Hardened local Diagnostics Root CA locking, certificate/key loading, and atomic writes (`os.Lstat` symlink and directory rejection on data/lock/file paths, open-descriptor `os.SameFile` checks, 64 KiB read caps, fd-level `0600` key permission tightening, and `os.CreateTemp` staging without post-rename symlink-following `Chmod`), and applied bounded symlink-safe reading/atomic writing across external driver trust stores, manifests, and device-driver bindings (primary and legacy paths).
+- **Agent Transfer Redirect Blocking**: Explicitly blocked HTTP redirects on Agent artifact transfer downloads (`http.ErrUseLastResponse`), safely cloning caller-supplied HTTP clients when `CheckRedirect` is unset without mutating caller state and failing closed on unexpected `3xx` responses.
+- **CLI Downgrade Redirect & Atomic Writer Hardening**: Upgraded the CLI HTTP client to block HTTPS-to-HTTP redirect downgrades and strip sensitive headers (including workspace, cookie, and auth headers) across cross-origin redirects; added 4 MiB read caps and `os.SameFile` checks on MCP config parsing, rejected symlinked `SKILL.md` targets, preserved safe atomic symlink replacement on `.bak` backups without modifying symlink targets, and migrated JUnit XML exports to symlink-safe atomic writes.
+- **Regression Coverage**: Added unit and regression tests covering symlinked CA directories/keys/locks, oversized manifests and configs, external driver trust-store/binding symlink rejection, transfer redirect blocking, HTTPS→HTTP downgrade blocking, and JUnit XML atomic symlink guards.
+
+---
+
 ## v1.5.11
 
 **Theme: Sentinel/Thermal/SSO Outbound SSRF & Downgrade Hardening and TOCTOU Symlink-Safe Bounded File IO**

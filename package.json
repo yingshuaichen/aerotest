@@ -1,6 +1,6 @@
 {
   "name": "@aerotest/ecosystem",
-  "version": "1.5.12",
+  "version": "1.5.13",
   "private": true,
   "type": "module",
   "description": "AeroTest open ecosystem (MIT): TypeScript Plugin SDK, sandbox UI plugins, dual-habitat skills, device quirks, install scripts, examples, and docs.",

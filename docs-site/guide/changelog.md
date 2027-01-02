@@ -4,6 +4,18 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.13
+
+**Theme: MCP Stdio Redirect & Auto-Start Symlink/TOCTOU Hardening, Plugin Archive Collision Guards, and CLI / Updater File-Safety Checks**
+
+### Security & Integrity Hardening
+- **MCP Stdio Proxy Redirect & Auto-Start Symlink/TOCTOU Hardening**: Added redirect enforcement on the MCP stdio HTTP client (5-hop cap, blocking HTTPS-to-HTTP downgrade redirects, and stripping sensitive and workspace headers across cross-origin redirects). Added platform-aware `O_NOFOLLOW` descriptor opening (`syscall.O_NOFOLLOW` on Unix) across remote inline file reads and auto-start log handling, switched stale-lock checks to `os.Lstat` (failing fast on symlink or non-regular lock files), and added leaf-component symlink/regular-file/`os.SameFile` checks plus `O_CREATE|O_EXCL` log creation.
+- **Plugin Archive Extraction Duplicate, Collision & Exclusive-Write Hardening**: Offline `.atplugin`/`.zip` imports now reject case-insensitive duplicate file/directory entries (including after single wrapper-folder stripping) and file-vs-directory prefix collisions before touching disk, extract files with `O_CREATE|O_WRONLY|O_EXCL`, and re-verify the destination directory is not a symlink immediately before replacement rename.
+- **CLI Bounded File IO TOCTOU & Updater Zip Entry Guards**: Hardened multipart package uploads and bounded YAML bundle reads with regular-file enforcement, `f.Stat()` + `os.SameFile` TOCTOU rechecks, post-open size checks, and streaming `io.LimitReader` caps; updated self-upgrade zip extraction to skip non-regular entries (`f.Mode()&os.ModeType != 0`) so symlink or special entries cannot be extracted as executables.
+- **Regression Coverage**: Added unit and regression tests covering MCP stdio redirect/symlink/FIFO guards, plugin archive duplicate/collision rejection, CLI non-regular upload/YAML rejection, and updater zip symlink entry skipping.
+
+---
+
 ## v1.5.12
 
 **Theme: Agent Root CA & External Driver Symlink-Safe Bounded IO, Transfer Redirect Blocking, and CLI Downgrade / Atomic Writer Hardening**

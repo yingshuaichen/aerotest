@@ -69,11 +69,11 @@ Only physically USB-attached iOS devices are listed by default so nearby macOS C
 
 ## Tri-Platform Technical Capability & Prerequisites Matrix
 
-Powered by the shipped **`v1.5.13` Trident engines** ([Open-Source Mobile Control Engines](/guide/open-source-engines)): **`aero-android v0.3.2`**, **`aero-ios v0.3.3`**, and **`aero-harmony v0.3.2`**.
+Powered by the shipped **`v1.5.14` Trident engines** ([Open-Source Mobile Control Engines](/guide/open-source-engines)): **`aero-android v0.3.2`**, **`aero-ios v0.3.3`**, and **`aero-harmony v0.3.2`**.
 
 | Dimension | Android (`4.4 – 16+`) | iOS (`15 – 27+` & Simulators) | HarmonyOS NEXT (`API 12+ / 5.x+`) |
 | :--- | :--- | :--- | :--- |
-| **Shipped Engine (`v1.5.13`)** | `aero-android v0.3.2` | `aero-ios v0.3.3` | `aero-harmony v0.3.2` |
+| **Shipped Engine (`v1.5.14`)** | `aero-android v0.3.2` | `aero-ios v0.3.3` | `aero-harmony v0.3.2` |
 | **Video Stream, Audio & Target FPS** | Hardware **H.264 up to 60fps + 48kHz audio** (`scrcpy-server v2.7`, sub-40ms; automatic JPEG fallback or `driver-android-mjpeg-fallback` for restricted ROMs) | **macOS host**: zero-signing **CoreMediaIO 60fps H.264 + 48kHz audio** multi-tab stream pool (Xcode Simulators stream natively); **Linux/Windows host fallback**: **WDA MJPEG ~20–30fps** (no audio) over `usbmuxd` / RSD | Native **H.264 ~30fps** (`startCaptureScreen` push stream over `hdc` with CLI auto-fallback) |
 | **Control & External OS Tooling Prerequisites** | Zero-config on macOS/Linux (pure-Go ADB 5037 Smart Socket / `adb`); Windows requires OEM or Google USB driver | **macOS live view/audio**: zero signing via CoreMediaIO; **Touch/control**: managed WDA (macOS + Xcode 1-click signing or iOS 17–27+ `xcrun devicectl` RSD), **iOS 27+ CoreDevice `UniversalHID` / RSD / `axAuditDaemon`**, or zero-signing open-source **ESP32-S3 USB HID** (`hardware/esp32-s3-hid/`); Linux/Windows hosts use WDA / remote Mac WDA or ESP32-S3 HID | Huawei Command Line Tools / DevEco Studio **`hdc`** available in host `PATH` |
 | **UI Tree & WebView CDP** | Zero-install 14 KB **`aero-u2.dex`** (`waitIdle=0` fast UI tree + Toast stream) / UIAutomator2 + **Chrome WebView CDP** | WDA XCTest hierarchy & iOS 27+ `axAuditDaemon` + **Safari / WKWebView CDP Inspector** | Persistent **`uitest start-daemon` TCP `8012` RPC** hierarchy + **ArkWeb WebView CDP** |

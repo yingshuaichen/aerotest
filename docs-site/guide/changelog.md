@@ -4,6 +4,18 @@ Track official AeroTest releases, new capabilities, and reliability hardening. U
 
 ---
 
+## v1.5.14
+
+**Theme: Updater Archive Bomb & TOCTOU Hardening, CLI / Server Symlink-Safe File IO, and Desktop External URL & Config/Log Safety**
+
+### Security & Integrity Hardening
+- **Self-Updater Archive Extraction Hardening**: Opened `.tar.gz` and `.zip` release archives using non-blocking no-follow descriptors (`O_NOFOLLOW | O_NONBLOCK` on Unix with open-descriptor `SameFile` verification across platforms), enforced entry-count limits (2,048 entries), capped `.tar.gz` decompressed stream and cumulative payload sizes (512 MiB), and rejected oversized zip-bomb payloads before extracting the binary.
+- **CLI & Server Symlink / FIFO / TOCTOU Reader Hardening**: Eliminated check-then-open TOCTOU windows and FIFO hang risks across CLI config loading, MCP config inspection, multipart package uploads, and bounded YAML file reading; hardened server device-media metadata/file serving and agent transfer artifact downloads to refuse symlinks and non-regular files with `403 Forbidden`.
+- **Desktop External URL & Config/Log Symlink Safety**: Upgraded external link navigation and window-open handling to strict URL parsing (`http:`/`https:` only, rejecting embedded credentials, ASCII control characters, and leading/trailing whitespace); hardened Desktop config loading/saving and rotating log appends with symlink/regular-file guards, random exclusive atomic temp files (`O_CREAT|O_EXCL` + `fsync`), and strict `http:` validation before health probes.
+- **Regression Coverage**: Added unit and regression tests covering updater symlink/FIFO/bomb archive rejection, CLI/server non-regular file rejection, desktop external URL validation, and desktop symlinked config/log refusal.
+
+---
+
 ## v1.5.13
 
 **Theme: MCP Stdio Redirect & Auto-Start Symlink/TOCTOU Hardening, Plugin Archive Collision Guards, and CLI / Updater File-Safety Checks**
